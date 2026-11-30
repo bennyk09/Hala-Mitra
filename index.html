@@ -65,14 +65,15 @@
     import {
       signInWithEmailAndPassword,
       createUserWithEmailAndPassword,
-      onAuthStateChanged
-    } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-auth.js";
+      onAuthStateChanged,
+      signOut
+    } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
     import {
       doc,
       setDoc,
       getDoc,
       serverTimestamp
-    } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-firestore.js";
+    } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 
     const tabLogin = document.getElementById("tab-login");
     const tabRegister = document.getElementById("tab-register");
@@ -97,16 +98,17 @@
     };
 
     async function redirectByRole(uid) {
-      const snap = await getDoc(doc(db, "users", uid));
-      if (!snap.exists()) {
-        errorEl.textContent = "User profile not found in database.";
-        return;
-      }
-      const { role } = snap.data();
-      if (role === "vendor") {
-        window.location.href = "./client/dashboard.html";
-      } else {
-        window.location.href = "./user/dashboard.html";
+      try {
+        const snap = await getDoc(doc(db, "users", uid));
+        if (!snap.exists()) {
+          await signOut(auth);
+          errorEl.textContent = "Profile not found. Please register a new account.";
+          return;
+        }
+        const { role } = snap.data();
+        window.location.href = role === "vendor" ? "./client/dashboard.html" : "./user/dashboard.html";
+      } catch (err) {
+        errorEl.textContent = "Database error: " + err.message;
       }
     }
 

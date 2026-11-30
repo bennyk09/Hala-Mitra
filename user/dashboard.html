@@ -18,7 +18,7 @@
   <main class="container">
     <h2>Available Machinery</h2>
     <div id="machines-grid" class="grid">
-      <p class="meta">Loading approved machines...</p>
+      <p class="meta">Loading machines...</p>
     </div>
 
     <h2 style="margin-top: 2.5rem;">My Bookings</h2>
@@ -29,7 +29,7 @@
 
   <script type="module">
     import { auth, db } from "../firebase-config.js";
-    import { onAuthStateChanged, signOut } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-auth.js";
+    import { onAuthStateChanged, signOut } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
     import {
       collection,
       query,
@@ -39,7 +39,7 @@
       doc,
       addDoc,
       serverTimestamp
-    } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-firestore.js";
+    } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 
     let currentUser = null;
     let userProfile = null;
@@ -52,108 +52,125 @@
     onAuthStateChanged(auth, async (user) => {
       if (!user) return (window.location.href = "../index.html");
       currentUser = user;
-      const snap = await getDoc(doc(db, "users", user.uid));
-      userProfile = snap.data();
-      if (userProfile.role !== "farmer") return (window.location.href = "../client/dashboard.html");
+      try {
+        const snap = await getDoc(doc(db, "users", user.uid));
+        if (!snap.exists()) return (window.location.href = "../index.html");
+        userProfile = snap.data();
+        if (userProfile.role !== "farmer") return (window.location.href = "../client/dashboard.html");
 
-      document.getElementById("user-name").textContent = `${userProfile.name} (${userProfile.village})`;
-      loadMachines();
-      loadMyBookings();
+        document.getElementById("user-name").textContent = `${userProfile.name} (${userProfile.village})`;
+        loadMachines();
+        loadMyBookings();
+      } catch (err) {
+        alert("Error loading profile: " + err.message);
+      }
     });
 
     async function loadMachines() {
       const grid = document.getElementById("machines-grid");
-      const q = query(collection(db, "machines"), where("status", "==", "APPROVED"));
-      const snapshot = await getDocs(q);
+      try {
+        const q = query(collection(db, "machines"), where("status", "==", "APPROVED"));
+        const snapshot = await getDocs(q);
 
-      if (snapshot.empty) {
-        grid.innerHTML = `<p class="meta">No approved machines available yet.</p>`;
-        return;
-      }
+        if (snapshot.empty) {
+          grid.innerHTML = `<p class="meta">No machines listed yet. Ask a vendor to add one!</p>`;
+          return;
+        }
 
-      grid.innerHTML = "";
-      snapshot.forEach((docSnap) => {
-        const m = docSnap.data();
-        const id = docSnap.id;
-        const card = document.createElement("div");
-        card.className = "card";
-        card.innerHTML = `
-          <h3>${m.name}</h3>
-          <p class="meta">${m.category} • ${m.horsepower} HP</p>
-          <p class="meta">Location: ${m.location} | Vendor: ${m.vendorName}</p>
-          <div class="price">₹${m.hourlyRate} / hour</div>
+        grid.innerHTML = "";
+        snapshot.forEach((docSnap) => {
+          const m = docSnap.data();
+          const id = docSnap.id;
+          const card = document.createElement("div");
+          card.className = "card";
+          card.innerHTML = `
+            <h3>${m.name}</h3>
+            <p class="meta">${m.category} • ${m.horsepower} HP</p>
+            <p class="meta">Location: ${m.location} | Vendor: ${m.vendorName}</p>
+            <div class="price">₹${m.hourlyRate} / hour</div>
 
-          <label>Rental Date</label>
-          <input type="date" id="date-${id}" required />
+            <label>Rental Date</label>
+            <input type="date" id="date-${id}" required />
 
-          <label>Hours Needed</label>
-          <input type="number" id="hours-${id}" min="1" max="24" value="2" />
+            <label>Hours Needed</label>
+            <input type="number" id="hours-${id}" min="1" max="24" value="2" />
 
-          <p class="meta" style="margin-top: 0.5rem;">
-            Estimated Total: <strong id="total-${id}">₹${m.hourlyRate * 2}</strong>
-          </p>
-          <button id="book-${id}" style="width: 100%;">Request Booking</button>
-        `;
-        grid.appendChild(card);
+            <p class="meta" style="margin-top: 0.5rem;">
+              Estimated Total: <strong id="total-${id}">₹${m.hourlyRate * 2}</strong>
+            </p>
+            <button id="book-${id}" style="width: 100%;">Request Booking</button>
+          `;
+          grid.appendChild(card);
 
-        const hoursInput = document.getElementById(`hours-${id}`);
-        const totalEl = document.getElementById(`total-${id}`);
-        hoursInput.addEventListener("input", () => {
-          const hrs = Math.max(1, Number(hoursInput.value) || 1);
-          totalEl.textContent = `₹${hrs * m.hourlyRate}`;
-        });
-
-        document.getElementById(`book-${id}`).addEventListener("click", async () => {
-          const date = document.getElementById(`date-${id}`).value;
-          const hours = Math.max(1, Number(hoursInput.value) || 1);
-          if (!date) return alert("Please select a rental date.");
-
-          await addDoc(collection(db, "bookings"), {
-            machineId: id,
-            machineName: m.name,
-            vendorId: m.vendorId,
-            farmerId: currentUser.uid,
-            farmerName: userProfile.name,
-            farmerPhone: userProfile.phone,
-            date,
-            hours,
-            hourlyRate: m.hourlyRate,
-            totalAmount: hours * m.hourlyRate,
-            status: "REQUESTED",
-            createdAt: serverTimestamp()
+          const hoursInput = document.getElementById(`hours-${id}`);
+          const totalEl = document.getElementById(`total-${id}`);
+          hoursInput.addEventListener("input", () => {
+            const hrs = Math.max(1, Number(hoursInput.value) || 1);
+            totalEl.textContent = `₹${hrs * m.hourlyRate}`;
           });
 
-          alert("Booking request sent to vendor!");
-          loadMyBookings();
+          document.getElementById(`book-${id}`).addEventListener("click", async () => {
+            const date = document.getElementById(`date-${id}`).value;
+            const hours = Math.max(1, Number(hoursInput.value) || 1);
+            if (!date) return alert("Please select a rental date.");
+
+            try {
+              await addDoc(collection(db, "bookings"), {
+                machineId: id,
+                machineName: m.name,
+                vendorId: m.vendorId,
+                farmerId: currentUser.uid,
+                farmerName: userProfile.name,
+                farmerPhone: userProfile.phone,
+                date,
+                hours,
+                hourlyRate: m.hourlyRate,
+                totalAmount: hours * m.hourlyRate,
+                status: "REQUESTED",
+                createdAt: serverTimestamp()
+              });
+
+              alert("Booking request sent to vendor!");
+              loadMyBookings();
+            } catch (err) {
+              alert("Booking failed: " + err.message);
+            }
+          });
         });
-      });
+      } catch (err) {
+        grid.innerHTML = `<p class="error-msg">Error: ${err.message}</p>`;
+      }
     }
 
     async function loadMyBookings() {
       const container = document.getElementById("bookings-list");
-      const q = query(collection(db, "bookings"), where("farmerId", "==", currentUser.uid));
-      const snapshot = await getDocs(q);
+      try {
+        const q = query(collection(db, "bookings"), where("farmerId", "==", currentUser.uid));
+        const snapshot = await getDocs(q);
 
-      if (snapshot.empty) {
-        container.innerHTML = `<p class="meta">You have no bookings yet.</p>`;
-        return;
+        if (snapshot.empty) {
+          container.innerHTML = `<p class="meta">You have no bookings yet.</p>`;
+          return;
+        }
+
+        container.innerHTML = "";
+        snapshot.forEach((docSnap) => {
+          const b = docSnap.data();
+          const badgeClass = `badge-${b.status.toLowerCase()}`;
+          const card = document.createElement("div");
+          card.className = "card";
+          card.innerHTML = `
+            <h3>${b.machineName}</h3>
+            <span class="badge ${badgeClass}">${b.status}</span>
+            <p class="meta" style="margin-top: 0.5rem;">Date: ${b.date}</p>
+            <p class="meta">Duration: ${b.hours} hrs × ₹${b.hourlyRate}/hr</p>
+            <div class="price">Total: ₹${b.totalAmount}</div>
+          `;
+          container.appendChild(card);
+        });
+      } catch (err) {
+        container.innerHTML = `<p class="error-msg">Error: ${err.message}</p>`;
       }
-
-      container.innerHTML = "";
-      snapshot.forEach((docSnap) => {
-        const b = docSnap.data();
-        const badgeClass = `badge-${b.status.toLowerCase()}`;
-        const card = document.createElement("div");
-        card.className = "card";
-        card.innerHTML = `
-          <h3>${b.machineName}</h3>
-          <span class="badge ${badgeClass}">${b.status}</span>
-          <p class="meta" style="margin-top: 0.5rem;">Date: ${b.date}</p>
-          <p class="meta">Duration: ${b.hours} hrs × ₹${b.hourlyRate}/hr</p>
-          <div class="price">Total: ₹${b.totalAmount}</div>
-        `;
-        container.appendChild(card);
-      });
     }
   </script>
 </body>

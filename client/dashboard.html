@@ -47,20 +47,24 @@
             <input id="m-location" required placeholder="e.g. Pamarru, Krishna" />
           </div>
         </div>
-        <button type="submit">Submit Machine for Admin Approval</button>
+        <button type="submit">Publish Machine</button>
       </form>
     </div>
 
     <h2>My Listed Machines</h2>
-    <div id="my-machines" class="grid"></div>
+    <div id="my-machines" class="grid">
+      <p class="meta">Loading your machines...</p>
+    </div>
 
     <h2 style="margin-top: 2.5rem;">Incoming Booking Requests</h2>
-    <div id="vendor-bookings" class="grid"></div>
+    <div id="vendor-bookings" class="grid">
+      <p class="meta">Loading booking requests...</p>
+    </div>
   </main>
 
   <script type="module">
     import { auth, db } from "../firebase-config.js";
-    import { onAuthStateChanged, signOut } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-auth.js";
+    import { onAuthStateChanged, signOut } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
     import {
       collection,
       query,
@@ -70,8 +74,9 @@
       doc,
       addDoc,
       updateDoc,
+      deleteDoc,
       serverTimestamp
-    } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-firestore.js";
+    } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 
     let currentUser = null;
     let vendorProfile = null;
@@ -84,101 +89,136 @@
     onAuthStateChanged(auth, async (user) => {
       if (!user) return (window.location.href = "../index.html");
       currentUser = user;
-      const snap = await getDoc(doc(db, "users", user.uid));
-      vendorProfile = snap.data();
-      if (vendorProfile.role !== "vendor") return (window.location.href = "../user/dashboard.html");
+      try {
+        const snap = await getDoc(doc(db, "users", user.uid));
+        if (!snap.exists()) return (window.location.href = "../index.html");
+        vendorProfile = snap.data();
+        if (vendorProfile.role !== "vendor") return (window.location.href = "../user/dashboard.html");
 
-      document.getElementById("vendor-name").textContent = vendorProfile.name;
-      loadVendorMachines();
-      loadVendorBookings();
+        document.getElementById("vendor-name").textContent = vendorProfile.name;
+        loadVendorMachines();
+        loadVendorBookings();
+      } catch (err) {
+        alert("Error loading profile: " + err.message);
+      }
     });
 
     document.getElementById("machine-form").addEventListener("submit", async (e) => {
       e.preventDefault();
-      await addDoc(collection(db, "machines"), {
-        vendorId: currentUser.uid,
-        vendorName: vendorProfile.name,
-        name: document.getElementById("m-name").value.trim(),
-        category: document.getElementById("m-category").value,
-        horsepower: Number(document.getElementById("m-hp").value),
-        hourlyRate: Number(document.getElementById("m-rate").value),
-        location: document.getElementById("m-location").value.trim(),
-        status: "PENDING",
-        createdAt: serverTimestamp()
-      });
-      e.target.reset();
-      alert("Machine submitted! Waiting for Admin approval.");
-      loadVendorMachines();
+      try {
+        await addDoc(collection(db, "machines"), {
+          vendorId: currentUser.uid,
+          vendorName: vendorProfile.name,
+          vendorPhone: vendorProfile.phone,
+          name: document.getElementById("m-name").value.trim(),
+          category: document.getElementById("m-category").value,
+          horsepower: Number(document.getElementById("m-hp").value),
+          hourlyRate: Number(document.getElementById("m-rate").value),
+          location: document.getElementById("m-location").value.trim(),
+          status: "APPROVED",
+          createdAt: serverTimestamp()
+        });
+        e.target.reset();
+        loadVendorMachines();
+      } catch (err) {
+        alert("Failed to add machine: " + err.message);
+      }
     });
 
     async function loadVendorMachines() {
       const container = document.getElementById("my-machines");
-      const q = query(collection(db, "machines"), where("vendorId", "==", currentUser.uid));
-      const snap = await getDocs(q);
+      try {
+        const q = query(collection(db, "machines"), where("vendorId", "==", currentUser.uid));
+        const snap = await getDocs(q);
 
-      if (snap.empty) {
-        container.innerHTML = `<p class="meta">No machines added yet.</p>`;
-        return;
+        if (snap.empty) {
+          container.innerHTML = `<p class="meta">No machines added yet.</p>`;
+          return;
+        }
+
+        container.innerHTML = "";
+        snap.forEach((docSnap) => {
+          const m = docSnap.data();
+          const id = docSnap.id;
+          const isLive = m.status === "APPROVED";
+          const card = document.createElement("div");
+          card.className = "card";
+          card.innerHTML = `
+            <h3>${m.name}</h3>
+            <span class="badge ${isLive ? "badge-approved" : "badge-pending"}">${isLive ? "LIVE" : "PAUSED"}</span>
+            <p class="meta" style="margin-top: 0.5rem;">${m.category} • ${m.horsepower} HP</p>
+            <p class="meta">${m.location}</p>
+            <div class="price">₹${m.hourlyRate} / hr</div>
+            <div style="display: flex; gap: 0.5rem;">
+              <button id="toggle-${id}" class="btn-outline" style="margin-top: 0.75rem;">
+                ${isLive ? "Pause" : "Make Live"}
+              </button>
+              <button id="del-${id}" class="btn-danger" style="margin-top: 0.75rem;">Delete</button>
+            </div>
+          `;
+          container.appendChild(card);
+
+          document.getElementById(`toggle-${id}`).onclick = async () => {
+            await updateDoc(doc(db, "machines", id), { status: isLive ? "PAUSED" : "APPROVED" });
+            loadVendorMachines();
+          };
+
+          document.getElementById(`del-${id}`).onclick = async () => {
+            await deleteDoc(doc(db, "machines", id));
+            loadVendorMachines();
+          };
+        });
+      } catch (err) {
+        container.innerHTML = `<p class="error-msg">Error: ${err.message}</p>`;
       }
-
-      container.innerHTML = "";
-      snap.forEach((docSnap) => {
-        const m = docSnap.data();
-        const card = document.createElement("div");
-        card.className = "card";
-        card.innerHTML = `
-          <h3>${m.name}</h3>
-          <span class="badge badge-${m.status.toLowerCase()}">${m.status}</span>
-          <p class="meta" style="margin-top: 0.5rem;">${m.category} • ${m.horsepower} HP</p>
-          <p class="meta">${m.location}</p>
-          <div class="price">₹${m.hourlyRate} / hr</div>
-        `;
-        container.appendChild(card);
-      });
     }
 
     async function loadVendorBookings() {
       const container = document.getElementById("vendor-bookings");
-      const q = query(collection(db, "bookings"), where("vendorId", "==", currentUser.uid));
-      const snap = await getDocs(q);
+      try {
+        const q = query(collection(db, "bookings"), where("vendorId", "==", currentUser.uid));
+        const snap = await getDocs(q);
 
-      if (snap.empty) {
-        container.innerHTML = `<p class="meta">No booking requests yet.</p>`;
-        return;
-      }
-
-      container.innerHTML = "";
-      snap.forEach((docSnap) => {
-        const b = docSnap.data();
-        const id = docSnap.id;
-        const card = document.createElement("div");
-        card.className = "card";
-        card.innerHTML = `
-          <h3>${b.machineName}</h3>
-          <span class="badge badge-${b.status.toLowerCase()}">${b.status}</span>
-          <p class="meta" style="margin-top: 0.5rem;">Farmer: ${b.farmerName} (${b.farmerPhone})</p>
-          <p class="meta">Date: ${b.date} | ${b.hours} hrs</p>
-          <div class="price">₹${b.totalAmount}</div>
-          ${b.status === "REQUESTED" ? `
-            <div style="display: flex; gap: 0.5rem;">
-              <button id="acc-${id}">Accept</button>
-              <button id="rej-${id}" class="btn-danger">Reject</button>
-            </div>
-          ` : ""}
-        `;
-        container.appendChild(card);
-
-        if (b.status === "REQUESTED") {
-          document.getElementById(`acc-${id}`).onclick = async () => {
-            await updateDoc(doc(db, "bookings", id), { status: "CONFIRMED" });
-            loadVendorBookings();
-          };
-          document.getElementById(`rej-${id}`).onclick = async () => {
-            await updateDoc(doc(db, "bookings", id), { status: "REJECTED" });
-            loadVendorBookings();
-          };
+        if (snap.empty) {
+          container.innerHTML = `<p class="meta">No booking requests yet.</p>`;
+          return;
         }
-      });
+
+        container.innerHTML = "";
+        snap.forEach((docSnap) => {
+          const b = docSnap.data();
+          const id = docSnap.id;
+          const card = document.createElement("div");
+          card.className = "card";
+          card.innerHTML = `
+            <h3>${b.machineName}</h3>
+            <span class="badge badge-${b.status.toLowerCase()}">${b.status}</span>
+            <p class="meta" style="margin-top: 0.5rem;">Farmer: ${b.farmerName} (${b.farmerPhone})</p>
+            <p class="meta">Date: ${b.date} | ${b.hours} hrs</p>
+            <div class="price">₹${b.totalAmount}</div>
+            ${b.status === "REQUESTED" ? `
+              <div style="display: flex; gap: 0.5rem;">
+                <button id="acc-${id}">Accept</button>
+                <button id="rej-${id}" class="btn-danger">Reject</button>
+              </div>
+            ` : ""}
+          `;
+          container.appendChild(card);
+
+          if (b.status === "REQUESTED") {
+            document.getElementById(`acc-${id}`).onclick = async () => {
+              await updateDoc(doc(db, "bookings", id), { status: "CONFIRMED" });
+              loadVendorBookings();
+            };
+            document.getElementById(`rej-${id}`).onclick = async () => {
+              await updateDoc(doc(db, "bookings", id), { status: "REJECTED" });
+              loadVendorBookings();
+            };
+          }
+        });
+      } catch (err) {
+        container.innerHTML = `<p class="error-msg">Error: ${err.message}</p>`;
+      }
     }
   </script>
 </body>
