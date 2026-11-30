@@ -3,62 +3,634 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>HALA-MITRA | Agricultural Machinery Rental</title>
-  <link rel="stylesheet" href="./styles/main.css" />
+  <meta name="theme-color" content="#173f2b" />
+  <title>HALA-MITRA | Farm Machinery, Within Reach</title>
+  <style>
+    :root {
+      --green: #17452f;
+      --green2: #246b45;
+      --lime: #c9e66b;
+      --cream: #f6f7ef;
+      --ink: #17251c;
+      --muted: #6d796f;
+      --line: #e3e8df;
+      --white: #fff;
+      --orange: #e88c3a;
+      --shadow: 0 12px 32px rgba(23, 63, 43, .08);
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: var(--cream);
+      color: var(--ink);
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+    }
+    button, input, select, textarea { font: inherit; }
+    button { cursor: pointer; }
+    .topbar {
+      height: 72px;
+      background: #fff;
+      border-bottom: 1px solid var(--line);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 max(4vw, 22px);
+      position: sticky;
+      top: 0;
+      z-index: 10;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      font-weight: 900;
+      letter-spacing: .5px;
+      color: var(--green);
+      font-size: 20px;
+    }
+    .brandmark {
+      width: 39px;
+      height: 39px;
+      border-radius: 13px;
+      background: var(--green);
+      display: grid;
+      place-items: center;
+      color: var(--lime);
+      font-size: 22px;
+    }
+    .top-actions { display: flex; align-items: center; gap: 10px; }
+    .pill {
+      border: 1px solid var(--line);
+      border-radius: 99px;
+      padding: 9px 14px;
+      background: #fff;
+      color: var(--ink);
+      font-weight: 650;
+      font-size: 13px;
+    }
+    .pill.green {
+      background: var(--green);
+      color: #fff;
+      border-color: var(--green);
+    }
+    .avatar {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      background: #e8f0df;
+      display: grid;
+      place-items: center;
+      color: var(--green);
+      font-weight: 800;
+      font-size: 13px;
+    }
+    .layout { max-width: 1280px; margin: auto; padding: 30px 24px 70px; }
+    .rolebar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 24px;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .role-switch {
+      display: flex;
+      background: #e9eee6;
+      border-radius: 13px;
+      padding: 4px;
+      gap: 4px;
+    }
+    .role-switch button {
+      border: 0;
+      background: transparent;
+      padding: 10px 16px;
+      border-radius: 10px;
+      color: #607064;
+      font-weight: 750;
+    }
+    .role-switch button.active {
+      background: #fff;
+      color: var(--green);
+      box-shadow: 0 2px 8px #173f2b12;
+    }
+    .eyebrow {
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 1.5px;
+      color: var(--green2);
+      font-weight: 850;
+    }
+    .hero {
+      background: var(--green);
+      border-radius: 24px;
+      padding: 34px 36px;
+      color: white;
+      display: grid;
+      grid-template-columns: 1.25fr .75fr;
+      gap: 20px;
+      overflow: hidden;
+      position: relative;
+    }
+    .hero:after {
+      content: "";
+      position: absolute;
+      width: 360px;
+      height: 360px;
+      border: 1px solid #ffffff20;
+      border-radius: 50%;
+      right: 7%;
+      top: -190px;
+      box-shadow: 0 0 0 35px #ffffff08, 0 0 0 70px #ffffff06;
+    }
+    .hero h1 {
+      font-size: clamp(28px, 4vw, 42px);
+      line-height: 1.08;
+      margin: 10px 0 12px;
+      max-width: 600px;
+      letter-spacing: -1.2px;
+    }
+    .hero p { color: #d7e5d8; line-height: 1.6; max-width: 560px; margin: 0 0 22px; }
+    .hero .eyebrow { color: var(--lime); }
+    .hero-art {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 115px;
+      position: relative;
+      z-index: 1;
+    }
+    .searchbox {
+      background: #fff;
+      border-radius: 16px;
+      padding: 9px;
+      display: grid;
+      grid-template-columns: 1.3fr 1fr 1fr auto;
+      gap: 7px;
+      box-shadow: var(--shadow);
+      max-width: 920px;
+      position: relative;
+      z-index: 2;
+    }
+    .field { padding: 8px 12px; border-right: 1px solid var(--line); }
+    .field label {
+      display: block;
+      font-size: 10px;
+      color: var(--muted);
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: .7px;
+      margin-bottom: 4px;
+    }
+    .field input, .field select {
+      border: 0;
+      outline: 0;
+      width: 100%;
+      color: var(--ink);
+      background: transparent;
+      font-size: 13px;
+      font-weight: 650;
+    }
+    .primary {
+      background: var(--lime);
+      color: #1b3927;
+      border: 0;
+      border-radius: 11px;
+      padding: 0 23px;
+      font-weight: 850;
+    }
+    .primary.dark { background: var(--green); color: #fff; padding: 12px 18px; }
+    .section-head {
+      display: flex;
+      align-items: end;
+      justify-content: space-between;
+      margin: 34px 0 17px;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .section-head h2 { font-size: 22px; margin: 5px 0 0; letter-spacing: -.5px; }
+    .subtle { color: var(--muted); font-size: 13px; }
+    .categories { display: flex; gap: 10px; overflow: auto; padding-bottom: 5px; }
+    .cat {
+      border: 1px solid var(--line);
+      background: #fff;
+      border-radius: 13px;
+      padding: 12px 16px;
+      white-space: nowrap;
+      color: #526157;
+      font-size: 13px;
+      font-weight: 750;
+    }
+    .cat.active { background: #e7f0df; border-color: #c6d9b9; color: var(--green); }
+    .grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 17px; }
+    .card {
+      background: #fff;
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      overflow: hidden;
+      box-shadow: 0 4px 14px #173f2b06;
+      transition: .2s;
+    }
+    .card:hover { transform: translateY(-3px); box-shadow: var(--shadow); }
+    .machine-visual {
+      height: 155px;
+      background: linear-gradient(135deg, #e5efdd, #f3f3e9);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 75px;
+      position: relative;
+    }
+    .badge {
+      position: absolute;
+      top: 13px;
+      left: 13px;
+      background: #fff;
+      border-radius: 99px;
+      padding: 6px 10px;
+      font-size: 10px;
+      font-weight: 850;
+      color: var(--green);
+    }
+    .heart {
+      position: absolute;
+      right: 13px;
+      top: 12px;
+      background: #fff;
+      border: 0;
+      border-radius: 50%;
+      width: 32px;
+      height: 32px;
+      font-size: 16px;
+    }
+    .heart.saved { color: #d9383a; }
+    .cardbody { padding: 16px; }
+    .cardtop { display: flex; justify-content: space-between; gap: 10px; }
+    .card h3 { font-size: 16px; margin: 0 0 5px; }
+    .rating { font-size: 12px; font-weight: 800; color: #8a6420; white-space: nowrap; }
+    .location { font-size: 12px; color: var(--muted); margin: 8px 0 13px; }
+    .tags { display: flex; gap: 6px; flex-wrap: wrap; }
+    .tag {
+      background: #f2f5ef;
+      border-radius: 7px;
+      padding: 5px 8px;
+      font-size: 10px;
+      color: #536257;
+      font-weight: 700;
+    }
+    .cardfoot {
+      border-top: 1px solid var(--line);
+      margin-top: 14px;
+      padding-top: 13px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .price { font-size: 19px; font-weight: 900; color: var(--green); }
+    .price small { font-size: 11px; color: var(--muted); font-weight: 600; }
+    .textbtn { border: 0; background: transparent; color: var(--green2); font-size: 12px; font-weight: 850; }
+    .panel {
+      background: #fff;
+      border: 1px solid var(--line);
+      border-radius: 19px;
+      padding: 23px;
+      box-shadow: 0 4px 16px #173f2b05;
+    }
+    .stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 13px; margin: 20px 0; }
+    .stat { background: #f7f9f4; border: 1px solid var(--line); border-radius: 14px; padding: 16px; }
+    .stat strong { display: block; font-size: 25px; color: var(--green); margin: 7px 0 3px; }
+    .stat span { font-size: 11px; color: var(--muted); font-weight: 700; }
+    .toolbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 14px;
+      flex-wrap: wrap;
+    }
+    .tablewrap { overflow: auto; }
+    table { width: 100%; border-collapse: collapse; min-width: 620px; }
+    th, td { text-align: left; padding: 14px 12px; border-bottom: 1px solid var(--line); font-size: 13px; }
+    th { color: var(--muted); font-size: 10px; text-transform: uppercase; letter-spacing: .8px; }
+    .status {
+      padding: 5px 9px;
+      border-radius: 99px;
+      background: #e8f4e7;
+      color: #28643b;
+      font-size: 10px;
+      font-weight: 850;
+      display: inline-block;
+    }
+    .status.pending { background: #fff2df; color: #9a5b17; }
+    .status.off { background: #fbe9e7; color: #a33d31; }
+    .action {
+      border: 1px solid var(--line);
+      background: #fff;
+      border-radius: 8px;
+      padding: 7px 10px;
+      font-size: 11px;
+      font-weight: 800;
+      color: var(--green);
+      margin-right: 4px;
+    }
+    .action.accept { background: var(--green); color: #fff; border-color: var(--green); }
+    .action.danger { color: #a33d31; border-color: #f3c6c2; }
+    .hidden { display: none !important; }
+    .modalback {
+      position: fixed;
+      inset: 0;
+      background: #10231899;
+      display: grid;
+      place-items: center;
+      padding: 18px;
+      z-index: 30;
+      overflow-y: auto;
+    }
+    .modal {
+      background: #fff;
+      border-radius: 20px;
+      width: min(520px, 100%);
+      padding: 24px;
+      box-shadow: 0 20px 70px #0003;
+    }
+    .modalhead { display: flex; justify-content: space-between; align-items: center; }
+    .close { border: 0; background: #f0f3ed; border-radius: 50%; width: 32px; height: 32px; font-size: 18px; }
+    .modal h2 { margin: 8px 0; }
+    .modalgrid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin: 16px 0; }
+    .modalbox { background: #f5f7f2; border-radius: 11px; padding: 12px; }
+    .modalbox small { display: block; color: var(--muted); font-size: 10px; text-transform: uppercase; font-weight: 800; }
+    .modalbox b { display: block; margin-top: 5px; font-size: 13px; }
+    .form-group { margin-bottom: 12px; }
+    .form-group label {
+      display: block;
+      font-size: 11px;
+      font-weight: 800;
+      color: var(--muted);
+      text-transform: uppercase;
+      margin-bottom: 5px;
+    }
+    .form-group input, .form-group select, .form-group textarea {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      background: #f9faf6;
+      color: var(--ink);
+      font-size: 13px;
+    }
+    .form-group input:focus, .form-group select:focus, .form-group textarea:focus {
+      outline: 2px solid var(--green2);
+      background: #fff;
+    }
+    .notice {
+      background: #fff8e9;
+      border: 1px solid #f3dfb7;
+      border-radius: 11px;
+      padding: 11px;
+      font-size: 12px;
+      color: #79531e;
+      line-height: 1.5;
+    }
+    .modal-actions { display: flex; gap: 10px; margin-top: 18px; }
+    .modal-actions button { padding: 12px; flex: 1; border-radius: 10px; }
+    .secondary { border: 1px solid var(--line); background: #fff; font-weight: 800; }
+    .empty { padding: 45px; text-align: center; color: var(--muted); }
+    .footer {
+      margin-top: 48px;
+      padding: 20px 0;
+      border-top: 1px solid var(--line);
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      color: var(--muted);
+      font-size: 11px;
+    }
+    .toast {
+      position: fixed;
+      bottom: 22px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: #173f2b;
+      color: #fff;
+      padding: 12px 18px;
+      border-radius: 12px;
+      box-shadow: var(--shadow);
+      z-index: 50;
+      font-size: 13px;
+      font-weight: 700;
+    }
+    @media(max-width: 850px) {
+      .hero { grid-template-columns: 1fr; }
+      .hero-art { display: none; }
+      .searchbox { grid-template-columns: 1fr 1fr; }
+      .field:nth-child(2) { border-right: 0; }
+      .searchbox .primary { min-height: 44px; }
+      .grid { grid-template-columns: repeat(2, 1fr); }
+      .stats { grid-template-columns: repeat(2, 1fr); }
+    }
+    @media(max-width: 560px) {
+      .topbar { height: 62px; padding: 0 16px; }
+      .layout { padding: 20px 15px 50px; }
+      .hero { padding: 25px 20px; border-radius: 18px; }
+      .hero h1 { font-size: 30px; }
+      .searchbox { grid-template-columns: 1fr; }
+      .field { border-right: 0; border-bottom: 1px solid var(--line); }
+      .grid { grid-template-columns: 1fr; }
+      .machine-visual { height: 145px; }
+      .role-switch { width: 100%; justify-content: space-between; }
+      .role-switch button { padding: 9px 11px; font-size: 12px; flex: 1; }
+      .stats { gap: 8px; }
+      .stat { padding: 12px; }
+      .stat strong { font-size: 21px; }
+      .footer { flex-direction: column; }
+    }
+  </style>
 </head>
 <body>
-  <nav class="navbar">
-    <div class="brand">HALA-MITRA</div>
-    <span class="meta">Hourly Agricultural Equipment Rental</span>
-  </nav>
+  <header class="topbar">
+    <div class="brand"><div class="brandmark">🌱</div> HALA-MITRA</div>
+    <div class="top-actions">
+      <button class="pill" id="langBtn">తెలుగు</button>
+      <button class="pill green" id="authBtn">Sign in</button>
+      <div class="avatar" id="userAvatar" title="Guest">HM</div>
+    </div>
+  </header>
 
-  <main class="container" style="max-width: 480px;">
-    <div class="card">
-      <div class="tabs">
-        <button id="tab-login" class="active" type="button">Login</button>
-        <button id="tab-register" type="button">Register</button>
+  <main class="layout">
+    <div class="rolebar">
+      <div>
+        <div class="eyebrow" id="t-pilot">Andhra Pradesh pilot · Hourly Equipment Rental</div>
+        <div class="subtle" id="t-subtitle" style="margin-top:5px">One platform. Farmers, machinery owners and trusted hourly rentals.</div>
+      </div>
+      <div class="role-switch" aria-label="Choose portal">
+        <button class="active" data-role="farmer" id="btnRoleFarmer">🌾 Farmer</button>
+        <button data-role="vendor" id="btnRoleVendor">🚜 Vendor</button>
+      </div>
+    </div>
+
+    <!-- FARMER VIEW -->
+    <section id="farmerView">
+      <div class="hero">
+        <div>
+          <div class="eyebrow" id="t-heroEyebrow">The right machine. At the right time.</div>
+          <h1 id="t-heroTitle">Get farm work done, without owning every machine.</h1>
+          <p id="t-heroDesc">Discover suitable farm machinery near your village, compare transparent hourly rental rates and request the equipment you need.</p>
+          <div class="searchbox">
+            <div class="field">
+              <label id="t-lblWork">What work do you need?</label>
+              <select id="operation">
+                <option value="All">All farm operations</option>
+                <option value="Ploughing">Ploughing</option>
+                <option value="Rotavation">Rotavation</option>
+                <option value="Harvesting">Harvesting</option>
+                <option value="Spraying">Spraying</option>
+                <option value="Seeding">Seeding</option>
+              </select>
+            </div>
+            <div class="field">
+              <label id="t-lblPlace">Your village / area</label>
+              <input id="place" placeholder="e.g. Pamarru, Vijayawada" />
+            </div>
+            <div class="field">
+              <label id="t-lblDate">Rental date</label>
+              <input id="date" type="date" />
+            </div>
+            <button class="primary" id="searchBtn">Find machines →</button>
+          </div>
+        </div>
+        <div class="hero-art">🚜</div>
       </div>
 
-      <form id="login-form">
-        <h2>Welcome Back</h2>
-        <label for="login-email">Email</label>
-        <input id="login-email" type="email" required placeholder="you@example.com" />
+      <div class="section-head">
+        <div>
+          <div class="eyebrow" id="t-browseEyebrow">Browse by activity</div>
+          <h2 id="t-browseTitle">What are you planning to do?</h2>
+        </div>
+        <span class="subtle" id="t-chooseOp">Choose an operation</span>
+      </div>
 
-        <label for="login-password">Password</label>
-        <input id="login-password" type="password" required placeholder="••••••••" />
+      <div class="categories" id="categories">
+        <button class="cat active" data-cat="All">🌱 All machines</button>
+        <button class="cat" data-cat="Ploughing">🚜 Ploughing</button>
+        <button class="cat" data-cat="Rotavation">⚙️ Rotavation</button>
+        <button class="cat" data-cat="Harvesting">🌾 Harvesting</button>
+        <button class="cat" data-cat="Spraying">💧 Spraying</button>
+        <button class="cat" data-cat="Seeding">🌰 Seeding</button>
+      </div>
 
-        <button type="submit" style="width: 100%;">Login</button>
-      </form>
+      <div class="section-head">
+        <div>
+          <div class="eyebrow" id="t-invEyebrow">Available inventory · Hourly rates</div>
+          <h2 id="t-invTitle">Machines near your area</h2>
+          <div class="subtle" id="resultCount">Loading machinery...</div>
+        </div>
+        <button class="textbtn" id="resetBtn">Clear filters ↗</button>
+      </div>
 
-      <form id="register-form" style="display: none;">
-        <h2>Create Account</h2>
-        <label for="reg-role">I am a</label>
-        <select id="reg-role" required>
-          <option value="farmer">Farmer (Rent Machines)</option>
-          <option value="vendor">Vendor / CHC (List Machines)</option>
-        </select>
+      <div class="grid" id="machineGrid"></div>
 
-        <label for="reg-name">Full Name / Centre Name</label>
-        <input id="reg-name" type="text" required placeholder="e.g. Ravi Kumar" />
+      <!-- Farmer's Live Bookings Section (shown when signed in as Farmer) -->
+      <div id="farmerBookingsSection" class="hidden" style="margin-top: 42px;">
+        <div class="section-head">
+          <div>
+            <div class="eyebrow">Your activity</div>
+            <h2>My Rental Requests</h2>
+          </div>
+          <span class="subtle" id="farmerBookingCount">0 bookings</span>
+        </div>
+        <div class="panel tablewrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Machine</th>
+                <th>Vendor</th>
+                <th>Date & Hours</th>
+                <th>Total Estimate</th>
+                <th>Status</th>
+              </tr>
+            </thead>
+            <tbody id="farmerBookingsBody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
 
-        <label for="reg-phone">Phone Number</label>
-        <input id="reg-phone" type="tel" required placeholder="e.g. 9876543210" />
+    <!-- VENDOR VIEW -->
+    <section id="vendorView" class="hidden">
+      <div class="section-head">
+        <div>
+          <div class="eyebrow">Vendor workspace</div>
+          <h2 id="vendorGreeting">Welcome, rental partner</h2>
+          <div class="subtle">Manage your fleet, hourly rates and incoming farmer requests.</div>
+        </div>
+        <button class="primary dark" id="openAddMachineBtn">＋ Add machine</button>
+      </div>
 
-        <label for="reg-village">Village / Mandal</label>
-        <input id="reg-village" type="text" required placeholder="e.g. Pamarru" />
+      <div class="stats">
+        <div class="stat"><span>ACTIVE MACHINES</span><strong id="statActive">0</strong><span>Live on marketplace</span></div>
+        <div class="stat"><span>PENDING REQUESTS</span><strong id="statPending">0</strong><span>Awaiting your response</span></div>
+        <div class="stat"><span>CONFIRMED BOOKINGS</span><strong id="statConfirmed">0</strong><span>Scheduled rentals</span></div>
+        <div class="stat"><span>ESTIMATED REVENUE</span><strong id="statRevenue">₹0</strong><span>From confirmed hours</span></div>
+      </div>
 
-        <label for="reg-email">Email</label>
-        <input id="reg-email" type="email" required placeholder="you@example.com" />
+      <div class="panel">
+        <div class="toolbar">
+          <div>
+            <h3 style="margin:0 0 4px">Incoming booking requests</h3>
+            <div class="subtle">Accept or reject farmer hourly rental requests.</div>
+          </div>
+        </div>
+        <div class="tablewrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Farmer</th>
+                <th>Machine</th>
+                <th>Date & Hours</th>
+                <th>Total</th>
+                <th>Status</th>
+                <th>Action</th>
+              </tr>
+            </thead>
+            <tbody id="vendorBookingsBody">
+              <tr><td colspan="6" class="subtle">Sign in as a Vendor to view booking requests.</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
 
-        <label for="reg-password">Password (min 6 chars)</label>
-        <input id="reg-password" type="password" minlength="6" required placeholder="••••••••" />
+      <div class="section-head">
+        <div>
+          <div class="eyebrow">Your fleet</div>
+          <h2>My listed machinery</h2>
+        </div>
+      </div>
+      <div class="panel tablewrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Machine</th>
+              <th>Operation / Spec</th>
+              <th>Centre / Village</th>
+              <th>Hourly Rate</th>
+              <th>Status</th>
+              <th>Manage</th>
+            </tr>
+          </thead>
+          <tbody id="vendorMachinesBody">
+            <tr><td colspan="6" class="subtle">Sign in as a Vendor to manage your machines.</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
 
-        <button type="submit" style="width: 100%;">Create Account</button>
-      </form>
-
-      <p id="auth-error" class="error-msg"></p>
+    <div class="footer">
+      <span>© 2026 HALA-MITRA · Agricultural machinery access, made simpler.</span>
+      <span>Live marketplace connected to Firebase Auth & Cloud Firestore.</span>
     </div>
   </main>
+
+  <div id="modalRoot"></div>
+  <div id="toastRoot"></div>
 
   <script type="module">
     import { auth, db } from "./firebase-config.js";
@@ -69,90 +641,782 @@
       signOut
     } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
     import {
+      collection,
+      query,
+      where,
+      getDocs,
+      getDoc,
       doc,
       setDoc,
-      getDoc,
+      addDoc,
+      updateDoc,
+      deleteDoc,
       serverTimestamp
     } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 
-    const tabLogin = document.getElementById("tab-login");
-    const tabRegister = document.getElementById("tab-register");
-    const loginForm = document.getElementById("login-form");
-    const registerForm = document.getElementById("register-form");
-    const errorEl = document.getElementById("auth-error");
+    // Sample fallback machines shown only if Firestore has 0 listings yet
+    const sampleMachines = [
+      { id: "sample-1", isSample: true, name: "Mahindra 575 DI Tractor", type: "Ploughing", emoji: "🚜", hp: "50 HP", condition: "Ready", centre: "Kanuru Agro Centre", place: "Kanuru, Vijayawada", price: 800, unit: "hour", desc: "Well-maintained 50 HP tractor suitable for ploughing and heavy field preparation." },
+      { id: "sample-2", isSample: true, name: "6 ft Heavy Rotavator", type: "Rotavation", emoji: "⚙️", hp: "6 ft width", condition: "Ready", centre: "Sri Lakshmi CHC", place: "Pamarru, Krishna", price: 950, unit: "hour", desc: "Rotavator attachment for fine seedbed preparation across wet and dry soils." },
+      { id: "sample-3", isSample: true, name: "Paddy Combine Harvester", type: "Harvesting", emoji: "🌾", hp: "75 HP · Paddy", condition: "Ready", centre: "Rythu Machinery Hub", place: "Gudivada", price: 2200, unit: "hour", desc: "High-efficiency paddy harvester with trained operator included." },
+      { id: "sample-4", isSample: true, name: "Tractor Boom Sprayer", type: "Spraying", emoji: "💧", hp: "400 L tank", condition: "Ready", centre: "Green Field Rentals", place: "Poranki", price: 500, unit: "hour", desc: "Wide-coverage boom sprayer for uniform crop protection." }
+    ];
 
-    tabLogin.onclick = () => {
-      tabLogin.classList.add("active");
-      tabRegister.classList.remove("active");
-      loginForm.style.display = "block";
-      registerForm.style.display = "none";
-      errorEl.textContent = "";
+    let allMachines = [];
+    let currentUser = null;
+    let currentProfile = null;
+    let activeCategory = "All";
+    let lang = "en";
+
+    const i18n = {
+      en: {
+        langBtn: "తెలుగు",
+        pilot: "Andhra Pradesh pilot · Hourly Equipment Rental",
+        subtitle: "One platform. Farmers, machinery owners and trusted hourly rentals.",
+        farmerTab: "🌾 Farmer",
+        vendorTab: "🚜 Vendor",
+        heroEyebrow: "The right machine. At the right time.",
+        heroTitle: "Get farm work done, without owning every machine.",
+        heroDesc: "Discover suitable farm machinery near your village, compare transparent hourly rental rates and request the equipment you need.",
+        lblWork: "What work do you need?",
+        lblPlace: "Your village / area",
+        lblDate: "Rental date",
+        searchBtn: "Find machines →",
+        browseEyebrow: "Browse by activity",
+        browseTitle: "What are you planning to do?",
+        chooseOp: "Choose an operation",
+        invEyebrow: "Available inventory · Hourly rates",
+        invTitle: "Machines near your area"
+      },
+      te: {
+        langBtn: "English",
+        pilot: "ఆంధ్రప్రదేశ్ పైలట్ · గంటల వారీ యంత్రాల అద్దె",
+        subtitle: "ఒకే వేదిక. రైతులు, యంత్ర యజమానులు మరియు నమ్మకమైన అద్దె సేవలు.",
+        farmerTab: "🌾 రైతు",
+        vendorTab: "🚜 యజమాని (Vendor)",
+        heroEyebrow: "సరైన యంత్రం. సరైన సమయంలో.",
+        heroTitle: "ప్రతి యంత్రాన్ని కొనకుండానే మీ పొలం పనులు పూర్తి చేసుకోండి.",
+        heroDesc: "మీ గ్రామానికి సమీపంలోని వ్యవసాయ యంత్రాలను కనుగొనండి, గంటల వారీ అద్దె ధరలను పోల్చండి మరియు బుక్ చేసుకోండి.",
+        lblWork: "మీకు ఏ పని కావాలి?",
+        lblPlace: "మీ గ్రామం / ప్రాంతం",
+        lblDate: "అద్దె తేదీ",
+        searchBtn: "యంత్రాలను వెతకండి →",
+        browseEyebrow: "పని ఆధారంగా వెతకండి",
+        browseTitle: "మీరు ఏ పని చేయాలనుకుంటున్నారు?",
+        chooseOp: "ఒక పనిని ఎంచుకోండి",
+        invEyebrow: "అందుబాటులో ఉన్న యంత్రాలు · గంటల వారీ ధరలు",
+        invTitle: "మీ ప్రాంతానికి సమీపంలోని యంత్రాలు"
+      }
     };
 
-    tabRegister.onclick = () => {
-      tabRegister.classList.add("active");
-      tabLogin.classList.remove("active");
-      registerForm.style.display = "block";
-      loginForm.style.display = "none";
-      errorEl.textContent = "";
+    function esc(str) {
+      return String(str ?? "").replace(/[&<>"']/g, (m) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[m]));
+    }
+
+    function toast(msg) {
+      const root = document.getElementById("toastRoot");
+      root.innerHTML = `<div class="toast">${esc(msg)}</div>`;
+      clearTimeout(window._toastTimer);
+      window._toastTimer = setTimeout(() => { root.innerHTML = ""; }, 3400);
+    }
+
+    function closeModal() {
+      document.getElementById("modalRoot").innerHTML = "";
+    }
+
+    function getEmojiForType(type) {
+      return { Ploughing: "🚜", Rotavation: "⚙️", Harvesting: "🌾", Spraying: "💧", Seeding: "🌰" }[type] || "🚜";
+    }
+
+    // Language toggle
+    document.getElementById("langBtn").onclick = () => {
+      lang = lang === "en" ? "te" : "en";
+      const t = i18n[lang];
+      document.getElementById("langBtn").textContent = t.langBtn;
+      document.getElementById("t-pilot").textContent = t.pilot;
+      document.getElementById("t-subtitle").textContent = t.subtitle;
+      document.getElementById("btnRoleFarmer").textContent = t.farmerTab;
+      document.getElementById("btnRoleVendor").textContent = t.vendorTab;
+      document.getElementById("t-heroEyebrow").textContent = t.heroEyebrow;
+      document.getElementById("t-heroTitle").textContent = t.heroTitle;
+      document.getElementById("t-heroDesc").textContent = t.heroDesc;
+      document.getElementById("t-lblWork").textContent = t.lblWork;
+      document.getElementById("t-lblPlace").textContent = t.lblPlace;
+      document.getElementById("t-lblDate").textContent = t.lblDate;
+      document.getElementById("searchBtn").textContent = t.searchBtn;
+      document.getElementById("t-browseEyebrow").textContent = t.browseEyebrow;
+      document.getElementById("t-browseTitle").textContent = t.browseTitle;
+      document.getElementById("t-chooseOp").textContent = t.chooseOp;
+      document.getElementById("t-invEyebrow").textContent = t.invEyebrow;
+      document.getElementById("t-invTitle").textContent = t.invTitle;
     };
 
-    async function redirectByRole(uid) {
-      try {
-        const snap = await getDoc(doc(db, "users", uid));
-        if (!snap.exists()) {
-          await signOut(auth);
-          errorEl.textContent = "Profile not found. Please register a new account.";
-          return;
-        }
-        const { role } = snap.data();
-        window.location.href = role === "vendor" ? "./client/dashboard.html" : "./user/dashboard.html";
-      } catch (err) {
-        errorEl.textContent = "Database error: " + err.message;
+    // Role switcher
+    function setRoleView(role) {
+      document.getElementById("farmerView").classList.toggle("hidden", role !== "farmer");
+      document.getElementById("vendorView").classList.toggle("hidden", role !== "vendor");
+      document.querySelectorAll(".role-switch button").forEach((b) => {
+        b.classList.toggle("active", b.dataset.role === role);
+      });
+      if (role === "vendor" && currentUser && currentProfile?.role === "vendor") {
+        loadVendorWorkspace();
       }
     }
 
-    onAuthStateChanged(auth, (user) => {
-      if (user) redirectByRole(user.uid);
-    });
+    document.getElementById("btnRoleFarmer").onclick = () => setRoleView("farmer");
+    document.getElementById("btnRoleVendor").onclick = () => {
+      if (!currentUser) {
+        toast("Please sign in or register as a Vendor to access the Vendor workspace.");
+        openAuthModal("register", "vendor");
+        return;
+      }
+      if (currentProfile?.role !== "vendor") {
+        toast("You are signed in with a Farmer account. Sign out to register a Vendor account.");
+        return;
+      }
+      setRoleView("vendor");
+    };
 
-    loginForm.addEventListener("submit", async (e) => {
-      e.preventDefault();
-      errorEl.textContent = "";
+    // Auth Modal (Login & Register)
+    function openAuthModal(defaultTab = "login", defaultRole = "farmer") {
+      document.getElementById("modalRoot").innerHTML = `
+        <div class="modalback" id="modalBackdrop">
+          <div class="modal">
+            <div class="modalhead">
+              <span class="eyebrow">HALA-MITRA Account</span>
+              <button class="close" id="closeModalBtn">×</button>
+            </div>
+            <div class="role-switch" style="margin: 14px 0 18px;">
+              <button type="button" id="mTabLogin" class="${defaultTab === "login" ? "active" : ""}" style="flex:1;">Sign In</button>
+              <button type="button" id="mTabRegister" class="${defaultTab === "register" ? "active" : ""}" style="flex:1;">Create Account</button>
+            </div>
+
+            <form id="mLoginForm" class="${defaultTab === "login" ? "" : "hidden"}">
+              <div class="form-group">
+                <label>Email</label>
+                <input id="mLoginEmail" type="email" required placeholder="you@example.com" />
+              </div>
+              <div class="form-group">
+                <label>Password</label>
+                <input id="mLoginPass" type="password" required placeholder="••••••••" />
+              </div>
+              <div class="modal-actions">
+                <button type="submit" class="primary dark">Sign In</button>
+              </div>
+            </form>
+
+            <form id="mRegForm" class="${defaultTab === "register" ? "" : "hidden"}">
+              <div class="form-group">
+                <label>I am registering as</label>
+                <select id="mRegRole">
+                  <option value="farmer" ${defaultRole === "farmer" ? "selected" : ""}>🌾 Farmer (Rent Machinery)</option>
+                  <option value="vendor" ${defaultRole === "vendor" ? "selected" : ""}>🚜 Vendor / CHC (List Machinery)</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label>Full Name / Rental Centre Name</label>
+                <input id="mRegName" required placeholder="e.g. Ravi Kumar / Sri Lakshmi CHC" />
+              </div>
+              <div class="modalgrid" style="margin: 0;">
+                <div class="form-group">
+                  <label>Phone Number</label>
+                  <input id="mRegPhone" type="tel" required placeholder="9876543210" />
+                </div>
+                <div class="form-group">
+                  <label>Village / Mandal</label>
+                  <input id="mRegVillage" required placeholder="e.g. Pamarru" />
+                </div>
+              </div>
+              <div class="form-group">
+                <label>Email</label>
+                <input id="mRegEmail" type="email" required placeholder="you@example.com" />
+              </div>
+              <div class="form-group">
+                <label>Password (min 6 characters)</label>
+                <input id="mRegPass" type="password" minlength="6" required placeholder="••••••••" />
+              </div>
+              <div class="modal-actions">
+                <button type="submit" class="primary dark">Create Account</button>
+              </div>
+            </form>
+          </div>
+        </div>
+      `;
+
+      document.getElementById("modalBackdrop").onclick = (e) => { if (e.target.id === "modalBackdrop") closeModal(); };
+      document.getElementById("closeModalBtn").onclick = closeModal;
+
+      const tLogin = document.getElementById("mTabLogin");
+      const tReg = document.getElementById("mTabRegister");
+      const fLogin = document.getElementById("mLoginForm");
+      const fReg = document.getElementById("mRegForm");
+
+      tLogin.onclick = () => {
+        tLogin.classList.add("active"); tReg.classList.remove("active");
+        fLogin.classList.remove("hidden"); fReg.classList.add("hidden");
+      };
+      tReg.onclick = () => {
+        tReg.classList.add("active"); tLogin.classList.remove("active");
+        fReg.classList.remove("hidden"); fLogin.classList.add("hidden");
+      };
+
+      fLogin.onsubmit = async (e) => {
+        e.preventDefault();
+        try {
+          await signInWithEmailAndPassword(
+            auth,
+            document.getElementById("mLoginEmail").value.trim(),
+            document.getElementById("mLoginPass").value
+          );
+          closeModal();
+          toast("Signed in successfully!");
+        } catch (err) {
+          toast("Sign in failed: " + err.message);
+        }
+      };
+
+      fReg.onsubmit = async (e) => {
+        e.preventDefault();
+        try {
+          const email = document.getElementById("mRegEmail").value.trim();
+          const pass = document.getElementById("mRegPass").value;
+          const cred = await createUserWithEmailAndPassword(auth, email, pass);
+          await setDoc(doc(db, "users", cred.user.uid), {
+            name: document.getElementById("mRegName").value.trim(),
+            phone: document.getElementById("mRegPhone").value.trim(),
+            village: document.getElementById("mRegVillage").value.trim(),
+            role: document.getElementById("mRegRole").value,
+            email,
+            favourites: [],
+            createdAt: serverTimestamp()
+          });
+          closeModal();
+          toast("Account created!");
+        } catch (err) {
+          toast("Registration failed: " + err.message);
+        }
+      };
+    }
+
+    document.getElementById("authBtn").onclick = async () => {
+      if (currentUser) {
+        await signOut(auth);
+        toast("Signed out.");
+      } else {
+        openAuthModal("login");
+      }
+    };
+
+    // Auth State Listener
+    onAuthStateChanged(auth, async (user) => {
+      currentUser = user;
+      const authBtn = document.getElementById("authBtn");
+      const avatar = document.getElementById("userAvatar");
+
+      if (!user) {
+        currentProfile = null;
+        authBtn.textContent = "Sign in";
+        authBtn.classList.add("green");
+        avatar.textContent = "HM";
+        document.getElementById("farmerBookingsSection").classList.add("hidden");
+        setRoleView("farmer");
+        await loadAllMachines();
+        return;
+      }
+
       try {
-        const cred = await signInWithEmailAndPassword(
-          auth,
-          document.getElementById("login-email").value.trim(),
-          document.getElementById("login-password").value
-        );
-        await redirectByRole(cred.user.uid);
+        const snap = await getDoc(doc(db, "users", user.uid));
+        currentProfile = snap.exists() ? snap.data() : { name: user.email, role: "farmer", village: "", phone: "", favourites: [] };
+        authBtn.textContent = "Sign out";
+        authBtn.classList.remove("green");
+        avatar.textContent = (currentProfile.name || "U").slice(0, 2).toUpperCase();
+        avatar.title = `${currentProfile.name} (${currentProfile.role})`;
+
+        await loadAllMachines();
+
+        if (currentProfile.role === "vendor") {
+          document.getElementById("vendorGreeting").textContent = `Good day, ${currentProfile.name}`;
+          setRoleView("vendor");
+        } else {
+          setRoleView("farmer");
+          loadFarmerBookings();
+        }
       } catch (err) {
-        errorEl.textContent = err.message;
+        toast("Profile load error: " + err.message);
       }
     });
 
-    registerForm.addEventListener("submit", async (e) => {
-      e.preventDefault();
-      errorEl.textContent = "";
+    // Load Approved Machines from Firestore
+    async function loadAllMachines() {
       try {
-        const email = document.getElementById("reg-email").value.trim();
-        const password = document.getElementById("reg-password").value;
-        const cred = await createUserWithEmailAndPassword(auth, email, password);
-
-        await setDoc(doc(db, "users", cred.user.uid), {
-          name: document.getElementById("reg-name").value.trim(),
-          phone: document.getElementById("reg-phone").value.trim(),
-          village: document.getElementById("reg-village").value.trim(),
-          role: document.getElementById("reg-role").value,
-          email,
-          createdAt: serverTimestamp()
+        const q = query(collection(db, "machines"), where("status", "==", "APPROVED"));
+        const snap = await getDocs(q);
+        const liveMachines = [];
+        snap.forEach((docSnap) => {
+          const d = docSnap.data();
+          liveMachines.push({
+            id: docSnap.id,
+            isSample: false,
+            vendorId: d.vendorId,
+            vendorName: d.vendorName || "Verified Vendor",
+            name: d.name,
+            type: d.type || d.category || "Ploughing",
+            emoji: d.emoji || getEmojiForType(d.type || d.category),
+            hp: d.hp || `${d.horsepower || 45} HP`,
+            condition: d.condition || "Ready",
+            centre: d.centre || d.vendorName || "Rental Centre",
+            place: d.place || d.location || "Andhra Pradesh",
+            price: Number(d.price || d.hourlyRate || 800),
+            unit: "hour",
+            desc: d.desc || "Verified agricultural equipment available for hourly rental."
+          });
         });
-
-        await redirectByRole(cred.user.uid);
+        allMachines = liveMachines.length ? liveMachines : sampleMachines;
+        filterAndRenderMachines();
       } catch (err) {
-        errorEl.textContent = err.message;
+        console.error(err);
+        allMachines = sampleMachines;
+        filterAndRenderMachines();
       }
+    }
+
+    function renderMachines(list) {
+      const grid = document.getElementById("machineGrid");
+      grid.innerHTML = "";
+      document.getElementById("resultCount").textContent = `Showing ${list.length} listing${list.length === 1 ? "" : "s"}`;
+
+      if (!list.length) {
+        grid.innerHTML = `<div class="empty" style="grid-column:1/-1">No matching machines found.<br><b>Try clearing filters or searching another village.</b></div>`;
+        return;
+      }
+
+      const favs = currentProfile?.favourites || [];
+
+      list.forEach((m) => {
+        const isFav = favs.includes(m.id);
+        const card = document.createElement("article");
+        card.className = "card";
+        card.innerHTML = `
+          <div class="machine-visual">
+            <span class="badge">${m.isSample ? "Preview sample" : "✓ Live listing"}</span>
+            <button class="heart ${isFav ? "saved" : ""}" data-fav="${m.id}" aria-label="Save">${isFav ? "♥" : "♡"}</button>
+            <span>${esc(m.emoji)}</span>
+          </div>
+          <div class="cardbody">
+            <div class="cardtop">
+              <div>
+                <h3>${esc(m.name)}</h3>
+                <div class="subtle">${esc(m.centre)}</div>
+              </div>
+              <div class="rating">★ 4.8</div>
+            </div>
+            <div class="location">📍 ${esc(m.place)}</div>
+            <div class="tags">
+              <span class="tag">${esc(m.hp)}</span>
+              <span class="tag">${esc(m.condition)}</span>
+              <span class="tag">${esc(m.type)}</span>
+            </div>
+            <div class="cardfoot">
+              <div class="price">₹${m.price.toLocaleString("en-IN")} <small>/ ${esc(m.unit)}</small></div>
+              <button class="textbtn" data-open="${m.id}">View & book →</button>
+            </div>
+          </div>
+        `;
+        grid.appendChild(card);
+
+        card.querySelector(`[data-open="${m.id}"]`).onclick = () => openMachineModal(m);
+        card.querySelector(`[data-fav="${m.id}"]`).onclick = () => toggleFavourite(m.id);
+      });
+    }
+
+    async function toggleFavourite(machineId) {
+      if (!currentUser) {
+        toast("Sign in to save favourite machines.");
+        openAuthModal("login");
+        return;
+      }
+      const favs = new Set(currentProfile.favourites || []);
+      if (favs.has(machineId)) {
+        favs.delete(machineId);
+        toast("Removed from favourites.");
+      } else {
+        favs.add(machineId);
+        toast("Saved to favourites!");
+      }
+      currentProfile.favourites = Array.from(favs);
+      await updateDoc(doc(db, "users", currentUser.uid), { favourites: currentProfile.favourites });
+      filterAndRenderMachines();
+    }
+
+    function filterAndRenderMachines() {
+      const op = document.getElementById("operation").value;
+      const placeQ = document.getElementById("place").value.trim().toLowerCase();
+      const filtered = allMachines.filter((m) => {
+        const matchOp = op === "All" || m.type === op;
+        const matchPlace = !placeQ || m.place.toLowerCase().includes(placeQ) || m.centre.toLowerCase().includes(placeQ);
+        return matchOp && matchPlace;
+      });
+      renderMachines(filtered);
+    }
+
+    document.getElementById("searchBtn").onclick = filterAndRenderMachines;
+    document.getElementById("resetBtn").onclick = () => {
+      document.getElementById("operation").value = "All";
+      document.getElementById("place").value = "";
+      activeCategory = "All";
+      document.querySelectorAll(".cat").forEach((c) => c.classList.toggle("active", c.dataset.cat === "All"));
+      filterAndRenderMachines();
+    };
+
+    document.querySelectorAll(".cat").forEach((btn) => {
+      btn.onclick = () => {
+        activeCategory = btn.dataset.cat;
+        document.querySelectorAll(".cat").forEach((c) => c.classList.remove("active"));
+        btn.classList.add("active");
+        document.getElementById("operation").value = activeCategory;
+        filterAndRenderMachines();
+      };
     });
+
+    // Machine Detail & Hourly Booking Modal
+    function openMachineModal(m) {
+      const defaultDate = document.getElementById("date").value || new Date().toISOString().slice(0, 10);
+      document.getElementById("modalRoot").innerHTML = `
+        <div class="modalback" id="modalBackdrop">
+          <div class="modal">
+            <div class="modalhead">
+              <span class="eyebrow">${esc(m.type)} · Hourly Rental</span>
+              <button class="close" id="closeModalBtn">×</button>
+            </div>
+            <h2>${esc(m.emoji)} ${esc(m.name)}</h2>
+            <p class="subtle">${esc(m.desc)}</p>
+
+            <div class="modalgrid">
+              <div class="modalbox"><small>Hourly Rate</small><b>₹${m.price.toLocaleString("en-IN")} / hour</b></div>
+              <div class="modalbox"><small>Location</small><b>${esc(m.place)}</b></div>
+              <div class="modalbox"><small>Specification</small><b>${esc(m.hp)}</b></div>
+              <div class="modalbox"><small>Centre</small><b>${esc(m.centre)}</b></div>
+            </div>
+
+            <div class="modalgrid" style="margin-top: 10px;">
+              <div class="form-group" style="margin:0;">
+                <label>Rental Date</label>
+                <input type="date" id="bookDate" value="${defaultDate}" />
+              </div>
+              <div class="form-group" style="margin:0;">
+                <label>Hours Needed</label>
+                <input type="number" id="bookHours" min="1" max="24" value="2" />
+              </div>
+            </div>
+
+            <div class="notice">
+              Estimated Total: <strong id="bookTotal">₹${(m.price * 2).toLocaleString("en-IN")}</strong>
+              (2 hrs × ₹${m.price.toLocaleString("en-IN")}/hr). Pay upon confirmation/handover.
+            </div>
+
+            <div class="modal-actions">
+              <button class="secondary" id="cancelModalBtn">Back</button>
+              <button class="primary dark" id="confirmBookBtn">Request booking</button>
+            </div>
+          </div>
+        </div>
+      `;
+
+      document.getElementById("modalBackdrop").onclick = (e) => { if (e.target.id === "modalBackdrop") closeModal(); };
+      document.getElementById("closeModalBtn").onclick = closeModal;
+      document.getElementById("cancelModalBtn").onclick = closeModal;
+
+      const hoursInput = document.getElementById("bookHours");
+      const totalEl = document.getElementById("bookTotal");
+      hoursInput.oninput = () => {
+        const hrs = Math.max(1, Math.min(24, Number(hoursInput.value) || 1));
+        totalEl.textContent = `₹${(hrs * m.price).toLocaleString("en-IN")}`;
+      };
+
+      document.getElementById("confirmBookBtn").onclick = async () => {
+        if (!currentUser) {
+          closeModal();
+          toast("Please sign in as a Farmer to request a booking.");
+          openAuthModal("login", "farmer");
+          return;
+        }
+        if (currentProfile?.role === "vendor") {
+          toast("Switch to a Farmer account to rent machinery.");
+          return;
+        }
+
+        const date = document.getElementById("bookDate").value;
+        const hours = Math.max(1, Math.min(24, Number(hoursInput.value) || 1));
+        if (!date) return toast("Please choose a rental date.");
+
+        try {
+          await addDoc(collection(db, "bookings"), {
+            machineId: m.id,
+            machineName: m.name,
+            vendorId: m.vendorId || "sample-vendor",
+            vendorName: m.centre,
+            farmerId: currentUser.uid,
+            farmerName: currentProfile.name || currentUser.email,
+            farmerPhone: currentProfile.phone || "N/A",
+            date,
+            hours,
+            hourlyRate: m.price,
+            totalAmount: hours * m.price,
+            status: "REQUESTED",
+            createdAt: serverTimestamp()
+          });
+          closeModal();
+          toast("Booking request sent! Track status below.");
+          loadFarmerBookings();
+        } catch (err) {
+          toast("Booking error: " + err.message);
+        }
+      };
+    }
+
+    // Load Farmer Bookings
+    async function loadFarmerBookings() {
+      if (!currentUser) return;
+      const section = document.getElementById("farmerBookingsSection");
+      const tbody = document.getElementById("farmerBookingsBody");
+      section.classList.remove("hidden");
+
+      try {
+        const q = query(collection(db, "bookings"), where("farmerId", "==", currentUser.uid));
+        const snap = await getDocs(q);
+        document.getElementById("farmerBookingCount").textContent = `${snap.size} booking${snap.size === 1 ? "" : "s"}`;
+
+        if (snap.empty) {
+          tbody.innerHTML = `<tr><td colspan="5" class="subtle">No rental requests yet. Pick any machine above to book by the hour.</td></tr>`;
+          return;
+        }
+
+        tbody.innerHTML = "";
+        snap.forEach((docSnap) => {
+          const b = docSnap.data();
+          const stClass = b.status === "CONFIRMED" ? "" : b.status === "REJECTED" ? "off" : "pending";
+          const tr = document.createElement("tr");
+          tr.innerHTML = `
+            <td><b>${esc(b.machineName)}</b></td>
+            <td>${esc(b.vendorName || "Rental Centre")}</td>
+            <td>${esc(b.date)} · <b>${b.hours} hrs</b></td>
+            <td><b>₹${Number(b.totalAmount).toLocaleString("en-IN")}</b></td>
+            <td><span class="status ${stClass}">${esc(b.status)}</span></td>
+          `;
+          tbody.appendChild(tr);
+        });
+      } catch (err) {
+        tbody.innerHTML = `<tr><td colspan="5" class="subtle">Error: ${esc(err.message)}</td></tr>`;
+      }
+    }
+
+    // Vendor Add Machine Modal
+    document.getElementById("openAddMachineBtn").onclick = () => {
+      if (!currentUser || currentProfile?.role !== "vendor") {
+        toast("Please sign in with a Vendor account first.");
+        openAuthModal("register", "vendor");
+        return;
+      }
+
+      document.getElementById("modalRoot").innerHTML = `
+        <div class="modalback" id="modalBackdrop">
+          <div class="modal">
+            <div class="modalhead">
+              <span class="eyebrow">Fleet Inventory</span>
+              <button class="close" id="closeModalBtn">×</button>
+            </div>
+            <h2>Add Agricultural Machine</h2>
+            <form id="addMachineForm">
+              <div class="form-group">
+                <label>Machine Name / Model</label>
+                <input id="amName" required placeholder="e.g. Mahindra 575 DI Tractor" />
+              </div>
+              <div class="modalgrid" style="margin:0;">
+                <div class="form-group">
+                  <label>Operation Category</label>
+                  <select id="amType">
+                    <option value="Ploughing">🚜 Ploughing</option>
+                    <option value="Rotavation">⚙️ Rotavation</option>
+                    <option value="Harvesting">🌾 Harvesting</option>
+                    <option value="Spraying">💧 Spraying</option>
+                    <option value="Seeding">🌰 Seeding</option>
+                  </select>
+                </div>
+                <div class="form-group">
+                  <label>Power / Capacity</label>
+                  <input id="amHp" required placeholder="e.g. 50 HP or 6 ft" />
+                </div>
+              </div>
+              <div class="modalgrid" style="margin:0;">
+                <div class="form-group">
+                  <label>Hourly Rate (₹ / hour)</label>
+                  <input id="amPrice" type="number" min="50" required placeholder="e.g. 850" />
+                </div>
+                <div class="form-group">
+                  <label>Centre / Village Location</label>
+                  <input id="amPlace" required value="${esc(currentProfile.village || "")}" placeholder="e.g. Pamarru" />
+                </div>
+              </div>
+              <div class="form-group">
+                <label>Description & Terms</label>
+                <textarea id="amDesc" rows="2" placeholder="Operator included, fuel policy, compatible implements..."></textarea>
+              </div>
+              <div class="modal-actions">
+                <button type="button" class="secondary" id="cancelModalBtn">Cancel</button>
+                <button type="submit" class="primary dark">Publish Machine</button>
+              </div>
+            </form>
+          </div>
+        </div>
+      `;
+
+      document.getElementById("modalBackdrop").onclick = (e) => { if (e.target.id === "modalBackdrop") closeModal(); };
+      document.getElementById("closeModalBtn").onclick = closeModal;
+      document.getElementById("cancelModalBtn").onclick = closeModal;
+
+      document.getElementById("addMachineForm").onsubmit = async (e) => {
+        e.preventDefault();
+        const type = document.getElementById("amType").value;
+        try {
+          await addDoc(collection(db, "machines"), {
+            vendorId: currentUser.uid,
+            vendorName: currentProfile.name,
+            vendorPhone: currentProfile.phone,
+            centre: currentProfile.name,
+            name: document.getElementById("amName").value.trim(),
+            type,
+            emoji: getEmojiForType(type),
+            hp: document.getElementById("amHp").value.trim(),
+            price: Number(document.getElementById("amPrice").value),
+            place: document.getElementById("amPlace").value.trim(),
+            desc: document.getElementById("amDesc").value.trim() || "Available for hourly farm rental.",
+            condition: "Ready",
+            status: "APPROVED",
+            createdAt: serverTimestamp()
+          });
+          closeModal();
+          toast("Machine published to the marketplace!");
+          await loadAllMachines();
+          await loadVendorWorkspace();
+        } catch (err) {
+          toast("Failed to add machine: " + err.message);
+        }
+      };
+    };
+
+    // Load Vendor Workspace (Machines, Bookings, KPI Stats)
+    async function loadVendorWorkspace() {
+      if (!currentUser) return;
+      const mBody = document.getElementById("vendorMachinesBody");
+      const bBody = document.getElementById("vendorBookingsBody");
+
+      try {
+        const mq = query(collection(db, "machines"), where("vendorId", "==", currentUser.uid));
+        const mSnap = await getDocs(mq);
+        let activeCount = 0;
+
+        mBody.innerHTML = "";
+        if (mSnap.empty) {
+          mBody.innerHTML = `<tr><td colspan="6" class="subtle">No machines listed yet. Click "＋ Add machine" above to publish your first machine.</td></tr>`;
+        } else {
+          mSnap.forEach((docSnap) => {
+            const m = docSnap.data();
+            const id = docSnap.id;
+            const isLive = m.status === "APPROVED";
+            if (isLive) activeCount++;
+
+            const tr = document.createElement("tr");
+            tr.innerHTML = `
+              <td><b>${esc(m.emoji || "🚜")} ${esc(m.name)}</b></td>
+              <td>${esc(m.type)} · ${esc(m.hp)}</td>
+              <td>${esc(m.place)}</td>
+              <td><b>₹${Number(m.price).toLocaleString("en-IN")} / hr</b></td>
+              <td><span class="status ${isLive ? "" : "pending"}">${isLive ? "Available" : "Paused"}</span></td>
+              <td>
+                <button class="action" data-toggle="${id}">${isLive ? "Pause" : "Activate"}</button>
+                <button class="action danger" data-del="${id}">Delete</button>
+              </td>
+            `;
+            mBody.appendChild(tr);
+
+            tr.querySelector(`[data-toggle="${id}"]`).onclick = async () => {
+              await updateDoc(doc(db, "machines", id), { status: isLive ? "PAUSED" : "APPROVED" });
+              toast(isLive ? "Machine paused." : "Machine is now live!");
+              await loadAllMachines();
+              await loadVendorWorkspace();
+            };
+
+            tr.querySelector(`[data-del="${id}"]`).onclick = async () => {
+              await deleteDoc(doc(db, "machines", id));
+              toast("Machine deleted.");
+              await loadAllMachines();
+              await loadVendorWorkspace();
+            };
+          });
+        }
+
+        const bq = query(collection(db, "bookings"), where("vendorId", "==", currentUser.uid));
+        const bSnap = await getDocs(bq);
+        let pendingCount = 0;
+        let confirmedCount = 0;
+        let revenue = 0;
+
+        bBody.innerHTML = "";
+        if (bSnap.empty) {
+          bBody.innerHTML = `<tr><td colspan="6" class="subtle">No incoming booking requests yet.</td></tr>`;
+        } else {
+          bSnap.forEach((docSnap) => {
+            const b = docSnap.data();
+            const id = docSnap.id;
+            if (b.status === "REQUESTED") pendingCount++;
+            if (b.status === "CONFIRMED") {
+              confirmedCount++;
+              revenue += Number(b.totalAmount || 0);
+            }
+            const stClass = b.status === "CONFIRMED" ? "" : b.status === "REJECTED" ? "off" : "pending";
+
+            const tr = document.createElement("tr");
+            tr.innerHTML = `
+              <td><b>${esc(b.farmerName)}</b><br><small class="subtle">📞 ${esc(b.farmerPhone)}</small></td>
+              <td>${esc(b.machineName)}</td>
+              <td>${esc(b.date)} · <b>${b.hours} hrs</b></td>
+              <td><b>₹${Number(b.totalAmount).toLocaleString("en-IN")}</b></td>
+              <td><span class="status ${stClass}">${esc(b.status)}</span></td>
+              <td>
+                ${b.status === "REQUESTED"
+                  ? `<button class="action accept" data-acc="${id}">Accept</button><button class="action danger" data-rej="${id}">Reject</button>`
+                  : `<span class="subtle">Completed</span>`}
+              </td>
+            `;
+            bBody.appendChild(tr);
+
+            if (b.status === "REQUESTED") {
+              tr.querySelector(`[data-acc="${id}"]`).onclick = async () => {
+                await updateDoc(doc(db, "bookings", id), { status: "CONFIRMED" });
+                toast("Booking confirmed!");
+                loadVendorWorkspace();
+              };
+              tr.querySelector(`[data-rej="${id}"]`).onclick = async () => {
+                await updateDoc(doc(db, "bookings", id), { status: "REJECTED" });
+                toast("Booking rejected.");
+                loadVendorWorkspace();
+              };
+            }
+          });
+        }
+
+        document.getElementById("statActive").textContent = String(activeCount).padStart(2, "0");
+        document.getElementById("statPending").textContent = String(pendingCount).padStart(2, "0");
+        document.getElementById("statConfirmed").textContent = String(confirmedCount).padStart(2, "0");
+        document.getElementById("statRevenue").textContent = `₹${revenue.toLocaleString("en-IN")}`;
+      } catch (err) {
+        toast("Workspace error: " + err.message);
+      }
+    }
+
+    // Init default date & load machines
+    document.getElementById("date").value = new Date().toISOString().slice(0, 10);
+    loadAllMachines();
   </script>
 </body>
 </html>
