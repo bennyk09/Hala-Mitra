@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Vendor Dashboard | HALA-MITRA</title>
+  <link rel="stylesheet" href="../styles/main.css" />
+</head>
+<body>
+  <nav class="navbar">
+    <div class="brand">HALA-MITRA — Vendor</div>
+    <div>
+      <span id="vendor-name" class="meta" style="margin-right: 1rem;"></span>
+      <button id="logout-btn" class="btn-outline">Logout</button>
+    </div>
+  </nav>
+
+  <main class="container">
+    <div class="card">
+      <h2>Add Agricultural Machine</h2>
+      <form id="machine-form">
+        <div class="grid">
+          <div>
+            <label for="m-name">Machine Name / Model</label>
+            <input id="m-name" required placeholder="e.g. Mahindra 575 DI Tractor" />
+          </div>
+          <div>
+            <label for="m-category">Category</label>
+            <select id="m-category">
+              <option value="Tractor">Tractor</option>
+              <option value="Harvester">Combine Harvester</option>
+              <option value="Rotavator">Rotavator</option>
+              <option value="Sprayer">Boom Sprayer</option>
+              <option value="Seeder">Seed Drill</option>
+            </select>
+          </div>
+          <div>
+            <label for="m-hp">Horsepower (HP)</label>
+            <input id="m-hp" type="number" required placeholder="e.g. 45" />
+          </div>
+          <div>
+            <label for="m-rate">Hourly Rate (₹/hr)</label>
+            <input id="m-rate" type="number" required placeholder="e.g. 800" />
+          </div>
+          <div>
+            <label for="m-location">Centre Location</label>
+            <input id="m-location" required placeholder="e.g. Pamarru, Krishna" />
+          </div>
+        </div>
+        <button type="submit">Submit Machine for Admin Approval</button>
+      </form>
+    </div>
+
+    <h2>My Listed Machines</h2>
+    <div id="my-machines" class="grid"></div>
+
+    <h2 style="margin-top: 2.5rem;">Incoming Booking Requests</h2>
+    <div id="vendor-bookings" class="grid"></div>
+  </main>
+
+  <script type="module">
+    import { auth, db } from "../firebase-config.js";
+    import { onAuthStateChanged, signOut } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-auth.js";
+    import {
+      collection,
+      query,
+      where,
+      getDocs,
+      getDoc,
+      doc,
+      addDoc,
+      updateDoc,
+      serverTimestamp
+    } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-firestore.js";
+
+    let currentUser = null;
+    let vendorProfile = null;
+
+    document.getElementById("logout-btn").onclick = async () => {
+      await signOut(auth);
+      window.location.href = "../index.html";
+    };
+
+    onAuthStateChanged(auth, async (user) => {
+      if (!user) return (window.location.href = "../index.html");
+      currentUser = user;
+      const snap = await getDoc(doc(db, "users", user.uid));
+      vendorProfile = snap.data();
+      if (vendorProfile.role !== "vendor") return (window.location.href = "../user/dashboard.html");
+
+      document.getElementById("vendor-name").textContent = vendorProfile.name;
+      loadVendorMachines();
+      loadVendorBookings();
+    });
+
+    document.getElementById("machine-form").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      await addDoc(collection(db, "machines"), {
+        vendorId: currentUser.uid,
+        vendorName: vendorProfile.name,
+        name: document.getElementById("m-name").value.trim(),
+        category: document.getElementById("m-category").value,
+        horsepower: Number(document.getElementById("m-hp").value),
+        hourlyRate: Number(document.getElementById("m-rate").value),
+        location: document.getElementById("m-location").value.trim(),
+        status: "PENDING",
+        createdAt: serverTimestamp()
+      });
+      e.target.reset();
+      alert("Machine submitted! Waiting for Admin approval.");
+      loadVendorMachines();
+    });
+
+    async function loadVendorMachines() {
+      const container = document.getElementById("my-machines");
+      const q = query(collection(db, "machines"), where("vendorId", "==", currentUser.uid));
+      const snap = await getDocs(q);
+
+      if (snap.empty) {
+        container.innerHTML = `<p class="meta">No machines added yet.</p>`;
+        return;
+      }
+
+      container.innerHTML = "";
+      snap.forEach((docSnap) => {
+        const m = docSnap.data();
+        const card = document.createElement("div");
+        card.className = "card";
+        card.innerHTML = `
+          <h3>${m.name}</h3>
+          <span class="badge badge-${m.status.toLowerCase()}">${m.status}</span>
+          <p class="meta" style="margin-top: 0.5rem;">${m.category} • ${m.horsepower} HP</p>
+          <p class="meta">${m.location}</p>
+          <div class="price">₹${m.hourlyRate} / hr</div>
+        `;
+        container.appendChild(card);
+      });
+    }
+
+    async function loadVendorBookings() {
+      const container = document.getElementById("vendor-bookings");
+      const q = query(collection(db, "bookings"), where("vendorId", "==", currentUser.uid));
+      const snap = await getDocs(q);
+
+      if (snap.empty) {
+        container.innerHTML = `<p class="meta">No booking requests yet.</p>`;
+        return;
+      }
+
+      container.innerHTML = "";
+      snap.forEach((docSnap) => {
+        const b = docSnap.data();
+        const id = docSnap.id;
+        const card = document.createElement("div");
+        card.className = "card";
+        card.innerHTML = `
+          <h3>${b.machineName}</h3>
+          <span class="badge badge-${b.status.toLowerCase()}">${b.status}</span>
+          <p class="meta" style="margin-top: 0.5rem;">Farmer: ${b.farmerName} (${b.farmerPhone})</p>
+          <p class="meta">Date: ${b.date} | ${b.hours} hrs</p>
+          <div class="price">₹${b.totalAmount}</div>
+          ${b.status === "REQUESTED" ? `
+            <div style="display: flex; gap: 0.5rem;">
+              <button id="acc-${id}">Accept</button>
+              <button id="rej-${id}" class="btn-danger">Reject</button>
+            </div>
+          ` : ""}
+        `;
+        container.appendChild(card);
+
+        if (b.status === "REQUESTED") {
+          document.getElementById(`acc-${id}`).onclick = async () => {
+            await updateDoc(doc(db, "bookings", id), { status: "CONFIRMED" });
+            loadVendorBookings();
+          };
+          document.getElementById(`rej-${id}`).onclick = async () => {
+            await updateDoc(doc(db, "bookings", id), { status: "REJECTED" });
+            loadVendorBookings();
+          };
+        }
+      });
+    }
+  </script>
+</body>
+</html>

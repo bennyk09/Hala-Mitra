@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>HALA-MITRA | Agricultural Machinery Rental</title>
+  <link rel="stylesheet" href="./styles/main.css" />
+</head>
+<body>
+  <nav class="navbar">
+    <div class="brand">HALA-MITRA</div>
+    <span class="meta">Hourly Agricultural Equipment Rental</span>
+  </nav>
+
+  <main class="container" style="max-width: 480px;">
+    <div class="card">
+      <div class="tabs">
+        <button id="tab-login" class="active" type="button">Login</button>
+        <button id="tab-register" type="button">Register</button>
+      </div>
+
+      <form id="login-form">
+        <h2>Welcome Back</h2>
+        <label for="login-email">Email</label>
+        <input id="login-email" type="email" required placeholder="you@example.com" />
+
+        <label for="login-password">Password</label>
+        <input id="login-password" type="password" required placeholder="••••••••" />
+
+        <button type="submit" style="width: 100%;">Login</button>
+      </form>
+
+      <form id="register-form" style="display: none;">
+        <h2>Create Account</h2>
+        <label for="reg-role">I am a</label>
+        <select id="reg-role" required>
+          <option value="farmer">Farmer (Rent Machines)</option>
+          <option value="vendor">Vendor / CHC (List Machines)</option>
+        </select>
+
+        <label for="reg-name">Full Name / Centre Name</label>
+        <input id="reg-name" type="text" required placeholder="e.g. Ravi Kumar" />
+
+        <label for="reg-phone">Phone Number</label>
+        <input id="reg-phone" type="tel" required placeholder="e.g. 9876543210" />
+
+        <label for="reg-village">Village / Mandal</label>
+        <input id="reg-village" type="text" required placeholder="e.g. Pamarru" />
+
+        <label for="reg-email">Email</label>
+        <input id="reg-email" type="email" required placeholder="you@example.com" />
+
+        <label for="reg-password">Password (min 6 chars)</label>
+        <input id="reg-password" type="password" minlength="6" required placeholder="••••••••" />
+
+        <button type="submit" style="width: 100%;">Create Account</button>
+      </form>
+
+      <p id="auth-error" class="error-msg"></p>
+    </div>
+  </main>
+
+  <script type="module">
+    import { auth, db } from "./firebase-config.js";
+    import {
+      signInWithEmailAndPassword,
+      createUserWithEmailAndPassword,
+      onAuthStateChanged
+    } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-auth.js";
+    import {
+      doc,
+      setDoc,
+      getDoc,
+      serverTimestamp
+    } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-firestore.js";
+
+    const tabLogin = document.getElementById("tab-login");
+    const tabRegister = document.getElementById("tab-register");
+    const loginForm = document.getElementById("login-form");
+    const registerForm = document.getElementById("register-form");
+    const errorEl = document.getElementById("auth-error");
+
+    tabLogin.onclick = () => {
+      tabLogin.classList.add("active");
+      tabRegister.classList.remove("active");
+      loginForm.style.display = "block";
+      registerForm.style.display = "none";
+      errorEl.textContent = "";
+    };
+
+    tabRegister.onclick = () => {
+      tabRegister.classList.add("active");
+      tabLogin.classList.remove("active");
+      registerForm.style.display = "block";
+      loginForm.style.display = "none";
+      errorEl.textContent = "";
+    };
+
+    async function redirectByRole(uid) {
+      const snap = await getDoc(doc(db, "users", uid));
+      if (!snap.exists()) {
+        errorEl.textContent = "User profile not found in database.";
+        return;
+      }
+      const { role } = snap.data();
+      if (role === "vendor") {
+        window.location.href = "./client/dashboard.html";
+      } else {
+        window.location.href = "./user/dashboard.html";
+      }
+    }
+
+    onAuthStateChanged(auth, (user) => {
+      if (user) redirectByRole(user.uid);
+    });
+
+    loginForm.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      errorEl.textContent = "";
+      try {
+        const cred = await signInWithEmailAndPassword(
+          auth,
+          document.getElementById("login-email").value.trim(),
+          document.getElementById("login-password").value
+        );
+        await redirectByRole(cred.user.uid);
+      } catch (err) {
+        errorEl.textContent = err.message;
+      }
+    });
+
+    registerForm.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      errorEl.textContent = "";
+      try {
+        const email = document.getElementById("reg-email").value.trim();
+        const password = document.getElementById("reg-password").value;
+        const cred = await createUserWithEmailAndPassword(auth, email, password);
+
+        await setDoc(doc(db, "users", cred.user.uid), {
+          name: document.getElementById("reg-name").value.trim(),
+          phone: document.getElementById("reg-phone").value.trim(),
+          village: document.getElementById("reg-village").value.trim(),
+          role: document.getElementById("reg-role").value,
+          email,
+          createdAt: serverTimestamp()
+        });
+
+        await redirectByRole(cred.user.uid);
+      } catch (err) {
+        errorEl.textContent = err.message;
+      }
+    });
+  </script>
+</body>
+</html>
