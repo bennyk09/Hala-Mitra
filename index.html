@@ -10,7 +10,7 @@
   <link rel="manifest" href="./manifest.json" />
   <link rel="icon" type="image/svg+xml" href="./icon.svg" />
   <link rel="apple-touch-icon" href="./icon.svg" />
-  <title>HALA-MITRA | Farm Machinery, Within Reach</title>
+  <title>HALA-MITRA — Farm Machinery Rental</title>
 
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -82,7 +82,7 @@
       transform: scale(0.96);
     }
 
-    /* Offline Connectivity Banner */
+    /* Offline Banner */
     .offline-bar {
       background: #78350f;
       color: #fef3c7;
@@ -95,10 +95,10 @@
       z-index: 35;
     }
 
-    /* Frosted Glass Native App Header */
+    /* Frosted Glass App Header */
     .topbar {
-      min-height: calc(66px + env(safe-area-inset-top));
-      padding: env(safe-area-inset-top) max(4vw, 18px) 0;
+      min-height: calc(68px + env(safe-area-inset-top));
+      padding: env(safe-area-inset-top) max(4vw, 20px) 0;
       background: rgba(255, 255, 255, 0.88);
       backdrop-filter: blur(18px);
       -webkit-backdrop-filter: blur(18px);
@@ -106,7 +106,7 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 8px;
+      gap: 10px;
       position: sticky;
       top: 0;
       z-index: 20;
@@ -119,19 +119,19 @@
       font-weight: 800;
       letter-spacing: -0.3px;
       color: var(--green-900);
-      font-size: 19px;
+      font-size: 20px;
       white-space: nowrap;
     }
 
     .brandmark {
-      width: 36px;
-      height: 36px;
-      border-radius: 11px;
+      width: 38px;
+      height: 38px;
+      border-radius: 12px;
       background: linear-gradient(135deg, var(--green-900), var(--green-700));
       display: grid;
       place-items: center;
       color: var(--lime);
-      font-size: 19px;
+      font-size: 20px;
       box-shadow: 0 4px 12px rgba(20, 61, 41, 0.22);
       flex-shrink: 0;
     }
@@ -139,17 +139,17 @@
     .top-actions {
       display: flex;
       align-items: center;
-      gap: 8px;
+      gap: 10px;
     }
 
     .pill {
       border: 1px solid var(--line);
       border-radius: 99px;
-      padding: 8px 13px;
+      padding: 8px 14px;
       background: var(--surface);
       color: var(--ink);
       font-weight: 700;
-      font-size: 12.5px;
+      font-size: 13px;
       box-shadow: var(--shadow-sm);
       white-space: nowrap;
     }
@@ -182,23 +182,24 @@
       place-items: center;
       color: var(--green-900);
       font-weight: 800;
-      font-size: 12.5px;
+      font-size: 13px;
       flex-shrink: 0;
+      cursor: pointer;
     }
 
     /* Main Container */
     .layout {
       max-width: 1260px;
       margin: auto;
-      padding: 24px 20px 104px;
+      padding: 26px 22px 96px;
     }
 
-    /* Segmented Control Role Switcher */
+    /* Desktop Role Switcher */
     .rolebar {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      margin-bottom: 20px;
+      margin-bottom: 22px;
       gap: 14px;
       flex-wrap: wrap;
     }
@@ -263,7 +264,7 @@
         radial-gradient(circle at 12% 95%, rgba(37, 110, 73, 0.65) 0%, transparent 50%),
         linear-gradient(135deg, var(--green-950) 0%, var(--green-900) 55%, var(--green-800) 100%);
       border-radius: 26px;
-      padding: 34px 36px;
+      padding: 36px 38px;
       color: white;
       display: grid;
       grid-template-columns: 1.3fr 0.7fr;
@@ -275,9 +276,9 @@
     }
 
     .hero h1 {
-      font-size: clamp(26px, 3.8vw, 42px);
+      font-size: clamp(24px, 3.8vw, 42px);
       line-height: 1.12;
-      margin: 10px 0 12px;
+      margin: 8px 0 12px;
       max-width: 600px;
       letter-spacing: -1px;
       font-weight: 800;
@@ -287,8 +288,8 @@
       color: #d6e6d8;
       line-height: 1.6;
       max-width: 540px;
-      margin: 0 0 22px;
-      font-size: 14.5px;
+      margin: 0 0 24px;
+      font-size: 15px;
     }
 
     .hero .eyebrow {
@@ -321,7 +322,7 @@
       50% { transform: translateY(-8px); }
     }
 
-    /* Floating Search Dock */
+    /* Search Dock */
     .searchbox {
       background: rgba(255, 255, 255, 0.98);
       border-radius: 18px;
@@ -435,7 +436,7 @@
       background: var(--surface);
       border-radius: 99px;
       padding: 10px 18px;
-      min-height: 44px;
+      min-height: 42px;
       white-space: nowrap;
       color: #46554b;
       font-size: 13px;
@@ -506,13 +507,13 @@
 
     .badge {
       position: absolute;
-      top: 13px;
-      left: 13px;
+      top: 12px;
+      left: 12px;
       background: rgba(255, 255, 255, 0.94);
       backdrop-filter: blur(8px);
       border: 1px solid rgba(20, 61, 41, 0.08);
       border-radius: 99px;
-      padding: 5px 11px;
+      padding: 5px 10px;
       font-size: 10.5px;
       font-weight: 800;
       color: var(--green-900);
@@ -537,15 +538,15 @@
 
     .heart {
       position: absolute;
-      right: 13px;
-      top: 12px;
+      right: 12px;
+      top: 11px;
       background: rgba(255, 255, 255, 0.94);
       border: 1px solid rgba(20, 61, 41, 0.08);
       border-radius: 50%;
-      width: 40px;
-      height: 40px;
-      min-height: 40px;
-      font-size: 17px;
+      width: 38px;
+      height: 38px;
+      min-height: 38px;
+      font-size: 16px;
       display: grid;
       place-items: center;
       box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
@@ -661,7 +662,7 @@
       padding: 6px 8px;
     }
 
-    /* Shimmer Skeleton Loaders */
+    /* Skeleton Loaders */
     .skeleton-card {
       background: var(--surface);
       border: 1px solid var(--line);
@@ -680,7 +681,7 @@
       100% { background-position: -200% 0; }
     }
 
-    /* Panels, KPI Stats & Responsive Tables */
+    /* Panels, Stats & Tables */
     .panel {
       background: var(--surface);
       border: 1px solid var(--line);
@@ -719,15 +720,6 @@
       font-size: 11px;
       color: var(--muted);
       font-weight: 700;
-    }
-
-    .toolbar {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 12px;
-      margin-bottom: 14px;
-      flex-wrap: wrap;
     }
 
     table {
@@ -1013,56 +1005,176 @@
       to { opacity: 1; transform: translate(-50%, 0) scale(1); }
     }
 
-    /* Native Mobile Bottom Navigation Bar */
     .bottom-nav {
       display: none;
     }
 
     /* Tablet Breakpoint */
-    @media (max-width: 900px) {
+    @media (max-width: 960px) {
       .hero { grid-template-columns: 1fr; }
       .hero-art { display: none; }
       .searchbox { grid-template-columns: 1fr 1fr; }
       .field:nth-child(2) { border-right: 0; }
-      .searchbox .primary { min-height: 48px; }
       .grid { grid-template-columns: repeat(2, 1fr); }
       .stats { grid-template-columns: repeat(2, 1fr); }
     }
 
-    /* Mobile Phone Breakpoint */
-    @media (max-width: 680px) {
+    /* ============================================================
+       CLEAN MOBILE APP LAYOUT (<= 768px) — DECLUTTERED & NATIVE
+       ============================================================ */
+    @media (max-width: 768px) {
+      /* 1. Streamlined Top Bar (Logo + Language + Avatar only) */
       .topbar {
-        min-height: calc(60px + env(safe-area-inset-top));
-        padding: env(safe-area-inset-top) 14px 0;
+        min-height: calc(58px + env(safe-area-inset-top));
+        padding: env(safe-area-inset-top) 16px 0;
       }
       .brand { font-size: 17px; gap: 8px; }
-      .brandmark { width: 32px; height: 32px; font-size: 17px; border-radius: 10px; }
-      .pill { padding: 7px 11px; font-size: 12px; }
-      .avatar { width: 34px; height: 34px; font-size: 11.5px; }
+      .brandmark { width: 32px; height: 32px; font-size: 16px; border-radius: 10px; }
+      .top-actions .pill.install,
+      .top-actions #authBtn {
+        display: none; /* Accessible via Account tab & Avatar sheet */
+      }
+      .pill { padding: 6px 12px; font-size: 12px; min-height: 34px; }
+      .avatar { width: 36px; height: 36px; font-size: 12px; }
 
-      .layout { padding: 16px 14px 102px; }
-      .hero { padding: 22px 18px; border-radius: 22px; }
-      .hero h1 { font-size: 26px; letter-spacing: -0.7px; }
-      .hero p { font-size: 13.5px; margin-bottom: 18px; }
-
-      .searchbox { grid-template-columns: 1fr; gap: 4px; padding: 7px; }
-      .field { border-right: 0; border-bottom: 1px solid var(--line); padding: 8px 12px; }
-
-      /* Prevent iOS Safari Auto-Zoom on Input Focus */
-      .field input, .field select,
-      .form-group input, .form-group select, .form-group textarea {
-        font-size: 16px;
+      /* 2. Hide redundant rolebar (Bottom Tab Bar handles switching) */
+      .rolebar {
+        display: none;
       }
 
-      .grid { grid-template-columns: 1fr; gap: 15px; }
-      .machine-visual { height: 148px; }
-      .role-switch { width: 100%; min-width: 0; }
-      .stats { gap: 10px; }
-      .stat { padding: 14px; }
-      .stat strong { font-size: 22px; }
-      .footer { flex-direction: column; text-align: center; }
+      /* 3. Compact Hero & Single-Row Search Bar so Cards Show Immediately */
+      .layout {
+        padding: 14px 14px 96px;
+      }
+      .hero {
+        padding: 18px 16px;
+        border-radius: 20px;
+      }
+      .hero .eyebrow {
+        font-size: 10px;
+      }
+      .hero h1 {
+        font-size: 21px;
+        line-height: 1.2;
+        margin: 6px 0 14px;
+        letter-spacing: -0.5px;
+      }
+      .hero p {
+        display: none; /* Removes verbose text clutter on small screens */
+      }
 
-      /* Convert Data Tables into Stacked Mobile Cards (Zero Horizontal Scroll) */
+      /* Sleek 2-input + icon button search bar */
+      .searchbox {
+        display: grid;
+        grid-template-columns: 1fr 1fr 48px;
+        gap: 6px;
+        padding: 6px;
+        border-radius: 15px;
+      }
+      .field {
+        padding: 6px 10px;
+        border-right: 1px solid var(--line);
+        border-bottom: 0;
+      }
+      .field:nth-child(2) {
+        border-right: 0;
+      }
+      .field.date-field {
+        display: none; /* Date is chosen inside the booking bottom sheet */
+      }
+      .field label {
+        font-size: 9px;
+        margin-bottom: 2px;
+      }
+      .field input, .field select,
+      .form-group input, .form-group select, .form-group textarea {
+        font-size: 16px; /* Prevents iOS auto-zoom */
+      }
+      .searchbox .primary {
+        padding: 0;
+        min-height: 46px;
+        border-radius: 11px;
+        font-size: 0;
+        display: grid;
+        place-items: center;
+      }
+      .searchbox .primary::after {
+        content: "🔍";
+        font-size: 17px;
+      }
+
+      /* 4. Tighter Section Spacing & Compact Horizontal Chips */
+      .section-head {
+        margin: 22px 0 12px;
+      }
+      .section-head .eyebrow,
+      #t-chooseOp {
+        display: none;
+      }
+      .section-head h2 {
+        font-size: 18px;
+        margin: 0;
+      }
+      .cat {
+        padding: 8px 14px;
+        min-height: 38px;
+        font-size: 12.5px;
+      }
+
+      /* 5. Clean Single-Column Machine Cards */
+      .grid {
+        grid-template-columns: 1fr;
+        gap: 14px;
+      }
+      .card {
+        border-radius: 18px;
+      }
+      .machine-visual {
+        height: 126px;
+        font-size: 58px;
+      }
+      .cardbody {
+        padding: 14px 16px;
+      }
+      .card h3 {
+        font-size: 15.5px;
+      }
+      .location {
+        margin: 5px 0 10px;
+        font-size: 12px;
+      }
+      .cardfoot {
+        margin-top: 12px;
+        padding-top: 12px;
+      }
+      .price {
+        font-size: 18px;
+      }
+      .book-pill {
+        padding: 8px 14px;
+        min-height: 38px;
+        font-size: 12.5px;
+      }
+
+      /* 6. Vendor Mobile KPI Strip */
+      .stats {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 10px;
+        margin: 14px 0;
+      }
+      .stat {
+        padding: 12px 14px;
+        border-radius: 15px;
+      }
+      .stat strong {
+        font-size: 21px;
+        margin: 4px 0 2px;
+      }
+      .stat span {
+        font-size: 10px;
+      }
+
+      /* 7. Mobile Card Tables (Zero Horizontal Scroll) */
       .panel.mobile-cards {
         background: transparent;
         border: 0;
@@ -1079,19 +1191,20 @@
       tbody tr {
         background: var(--surface);
         border: 1px solid var(--line);
-        border-radius: 18px;
-        padding: 14px 16px;
-        margin-bottom: 12px;
+        border-radius: 16px;
+        padding: 12px 14px;
+        margin-bottom: 10px;
         box-shadow: var(--shadow-sm);
       }
       tbody td {
         display: flex;
         justify-content: space-between;
         align-items: center;
-        gap: 12px;
-        padding: 8px 0;
+        gap: 10px;
+        padding: 7px 0;
         border-bottom: 1px solid var(--line);
         text-align: right;
+        font-size: 13px;
       }
       tbody td:last-child {
         border-bottom: 0;
@@ -1099,7 +1212,7 @@
       }
       tbody td::before {
         content: attr(data-label);
-        font-size: 10.5px;
+        font-size: 10px;
         font-weight: 800;
         text-transform: uppercase;
         letter-spacing: 0.5px;
@@ -1110,25 +1223,24 @@
       tbody td.empty-row {
         display: block;
         text-align: center;
-        padding: 22px 12px;
+        padding: 20px 12px;
       }
       tbody td.empty-row::before {
         display: none;
       }
 
-      /* Bottom Sheet Modal on Mobile */
+      /* 8. Bottom Sheet Modals */
       .modalback {
         align-items: end;
         padding: 0;
       }
       .modal {
-        border-radius: 26px 26px 0 0;
+        border-radius: 24px 24px 0 0;
         max-height: 92dvh;
-        padding: 18px 18px calc(24px + env(safe-area-inset-bottom));
+        padding: 16px 18px calc(22px + env(safe-area-inset-bottom));
         animation: sheetUp 0.34s var(--spring) both;
       }
       .modalgrid {
-        grid-template-columns: 1fr 1fr;
         gap: 8px;
       }
       .sheet-handle {
@@ -1139,7 +1251,7 @@
         to { transform: translateY(0); }
       }
 
-      /* Fixed Native App Tab Bar */
+      /* 9. Fixed Native App Bottom Tab Bar */
       .bottom-nav {
         position: fixed;
         bottom: 0;
@@ -1175,15 +1287,20 @@
       .bottom-nav button.active {
         color: var(--green-900);
       }
+      .footer {
+        flex-direction: column;
+        text-align: center;
+        margin-top: 32px;
+      }
       .toast {
-        bottom: 78px;
+        bottom: 76px;
       }
     }
   </style>
 </head>
 <body>
   <div id="offlineBanner" class="offline-bar hidden">
-    📡 You are offline — showing cached listings. Reconnect to book or update machinery.
+    📡 Offline mode — showing cached listings. Reconnect to book or update machinery.
   </div>
 
   <header class="topbar">
@@ -1192,11 +1309,12 @@
       <button class="pill install hidden" id="installBtn">📲 Install</button>
       <button class="pill" id="langBtn">తెలుగు</button>
       <button class="pill green" id="authBtn">Sign in</button>
-      <div class="avatar" id="userAvatar" title="Guest">HM</div>
+      <div class="avatar" id="userAvatar" title="Account">HM</div>
     </div>
   </header>
 
   <main class="layout">
+    <!-- Desktop Role Switcher (Hidden on Mobile where Bottom Nav is used) -->
     <div class="rolebar">
       <div>
         <div class="eyebrow" id="t-pilot">Andhra Pradesh pilot · Hourly Equipment Rental</div>
@@ -1218,9 +1336,9 @@
           <p id="t-heroDesc">Discover suitable farm machinery near your village, compare transparent hourly rental rates and request the equipment you need.</p>
           <div class="searchbox">
             <div class="field">
-              <label id="t-lblWork">What work do you need?</label>
+              <label id="t-lblWork">Work</label>
               <select id="operation">
-                <option value="All">All farm operations</option>
+                <option value="All">All machines</option>
                 <option value="Ploughing">Ploughing</option>
                 <option value="Rotavation">Rotavation</option>
                 <option value="Harvesting">Harvesting</option>
@@ -1229,10 +1347,10 @@
               </select>
             </div>
             <div class="field">
-              <label id="t-lblPlace">Your village / area</label>
-              <input id="place" placeholder="e.g. Pamarru, Vijayawada" />
+              <label id="t-lblPlace">Village / Area</label>
+              <input id="place" placeholder="e.g. Pamarru" />
             </div>
-            <div class="field">
+            <div class="field date-field">
               <label id="t-lblDate">Rental date</label>
               <input id="date" type="date" />
             </div>
@@ -1253,7 +1371,7 @@
       </div>
 
       <div class="categories" id="categories">
-        <button class="cat active" data-cat="All">🌱 All machines</button>
+        <button class="cat active" data-cat="All">🌱 All</button>
         <button class="cat" data-cat="Ploughing">🚜 Ploughing</button>
         <button class="cat" data-cat="Rotavation">⚙️ Rotavation</button>
         <button class="cat" data-cat="Harvesting">🌾 Harvesting</button>
@@ -1267,13 +1385,13 @@
           <h2 id="t-invTitle">Machines near your area</h2>
           <div class="subtle" id="resultCount">Loading machinery...</div>
         </div>
-        <button class="textbtn" id="resetBtn">Clear filters ↗</button>
+        <button class="textbtn" id="resetBtn">Reset ↗</button>
       </div>
 
       <div class="grid" id="machineGrid"></div>
 
       <!-- Farmer's Live Bookings Section -->
-      <div id="farmerBookingsSection" class="hidden" style="margin-top: 42px;">
+      <div id="farmerBookingsSection" class="hidden" style="margin-top: 36px;">
         <div class="section-head">
           <div>
             <div class="eyebrow">Your activity</div>
@@ -1304,16 +1422,16 @@
         <div>
           <div class="eyebrow">Vendor workspace</div>
           <h2 id="vendorGreeting">Welcome, rental partner</h2>
-          <div class="subtle">Manage your fleet, hourly rates and incoming farmer requests.</div>
+          <div class="subtle">Manage your fleet, hourly rates and farmer requests.</div>
         </div>
         <button class="primary dark" id="openAddMachineBtn">＋ Add machine</button>
       </div>
 
       <div class="stats">
         <div class="stat"><span>ACTIVE MACHINES</span><strong id="statActive">00</strong><span>Live on marketplace</span></div>
-        <div class="stat"><span>PENDING REQUESTS</span><strong id="statPending">00</strong><span>Awaiting your response</span></div>
-        <div class="stat"><span>CONFIRMED BOOKINGS</span><strong id="statConfirmed">00</strong><span>Scheduled rentals</span></div>
-        <div class="stat"><span>ESTIMATED REVENUE</span><strong id="statRevenue">₹0</strong><span>From confirmed hours</span></div>
+        <div class="stat"><span>PENDING REQUESTS</span><strong id="statPending">00</strong><span>Needs response</span></div>
+        <div class="stat"><span>CONFIRMED</span><strong id="statConfirmed">00</strong><span>Scheduled rentals</span></div>
+        <div class="stat"><span>REVENUE EST.</span><strong id="statRevenue">₹0</strong><span>Confirmed hours</span></div>
       </div>
 
       <div class="section-head">
@@ -1366,8 +1484,8 @@
     </section>
 
     <div class="footer">
-      <span>© 2026 HALA-MITRA · Agricultural machinery access, made simpler.</span>
-      <span>Live mobile-ready marketplace · Firebase Auth & Firestore</span>
+      <span>© 2026 HALA-MITRA · Farm Machinery Rental</span>
+      <span>Live marketplace · Firebase Auth & Firestore</span>
     </div>
   </main>
 
@@ -1404,14 +1522,14 @@
       serverTimestamp
     } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 
-    // Register Service Worker for Native PWA Support
+    // Register Service Worker
     if ("serviceWorker" in navigator) {
       window.addEventListener("load", () => {
         navigator.serviceWorker.register("./sw.js").catch((err) => console.warn("SW registration failed:", err));
       });
     }
 
-    // Native Install Prompt Handling (Android / Chrome + iOS Safari Guide)
+    // Native Install Prompt Handling
     let deferredInstallPrompt = null;
     const installBtn = document.getElementById("installBtn");
     const isStandalone = window.matchMedia("(display-mode: standalone)").matches || window.navigator.standalone === true;
@@ -1427,7 +1545,7 @@
       if (!isStandalone) installBtn.classList.remove("hidden");
     });
 
-    installBtn.onclick = async () => {
+    async function triggerAppInstall() {
       if (deferredInstallPrompt) {
         deferredInstallPrompt.prompt();
         const { outcome } = await deferredInstallPrompt.userChoice;
@@ -1460,8 +1578,12 @@
         document.getElementById("modalBackdrop").onclick = (e) => { if (e.target.id === "modalBackdrop") closeModal(); };
         document.getElementById("closeModalBtn").onclick = closeModal;
         document.getElementById("doneIosBtn").onclick = closeModal;
+      } else {
+        toast("Open browser menu (⋮) and tap 'Install app' or 'Add to Home Screen'.");
       }
-    };
+    }
+
+    installBtn.onclick = triggerAppInstall;
 
     // Online / Offline Status Indicator
     function updateOnlineStatus() {
@@ -1491,11 +1613,11 @@
         subtitle: "One platform. Farmers, machinery owners and trusted hourly rentals.",
         farmerTab: "🌾 Farmer",
         vendorTab: "🚜 Vendor",
-        heroEyebrow: "The right machine. At the right time.",
+        heroEyebrow: "Hourly Farm Machinery",
         heroTitle: "Get farm work done, without owning every machine.",
         heroDesc: "Discover suitable farm machinery near your village, compare transparent hourly rental rates and request the equipment you need.",
-        lblWork: "What work do you need?",
-        lblPlace: "Your village / area",
+        lblWork: "Work",
+        lblPlace: "Village / Area",
         lblDate: "Rental date",
         searchBtn: "Find machines →",
         browseEyebrow: "Browse by activity",
@@ -1509,19 +1631,19 @@
         pilot: "ఆంధ్రప్రదేశ్ పైలట్ · గంటల వారీ యంత్రాల అద్దె",
         subtitle: "ఒకే వేదిక. రైతులు, యంత్ర యజమానులు మరియు నమ్మకమైన అద్దె సేవలు.",
         farmerTab: "🌾 రైతు",
-        vendorTab: "🚜 యజమాని (Vendor)",
-        heroEyebrow: "సరైన యంత్రం. సరైన సమయంలో.",
+        vendorTab: "🚜 యజమాని",
+        heroEyebrow: "గంటల వారీ వ్యవసాయ యంత్రాలు",
         heroTitle: "ప్రతి యంత్రాన్ని కొనకుండానే మీ పొలం పనులు పూర్తి చేసుకోండి.",
         heroDesc: "మీ గ్రామానికి సమీపంలోని వ్యవసాయ యంత్రాలను కనుగొనండి, గంటల వారీ అద్దె ధరలను పోల్చండి మరియు బుక్ చేసుకోండి.",
-        lblWork: "మీకు ఏ పని కావాలి?",
-        lblPlace: "మీ గ్రామం / ప్రాంతం",
+        lblWork: "పని",
+        lblPlace: "గ్రామం / ప్రాంతం",
         lblDate: "అద్దె తేదీ",
-        searchBtn: "యంత్రాలను వెతకండి →",
+        searchBtn: "వెతకండి →",
         browseEyebrow: "పని ఆధారంగా వెతకండి",
-        browseTitle: "మీరు ఏ పని చేయాలనుకుంటున్నారు?",
+        browseTitle: "ఏ పని చేయాలనుకుంటున్నారు?",
         chooseOp: "ఒక పనిని ఎంచుకోండి",
-        invEyebrow: "అందుబాటులో ఉన్న యంత్రాలు · గంటల వారీ ధరలు",
-        invTitle: "మీ ప్రాంతానికి సమీపంలోని యంత్రాలు"
+        invEyebrow: "అందుబాటులో ఉన్న యంత్రాలు",
+        invTitle: "సమీపంలోని యంత్రాలు"
       }
     };
 
@@ -1548,11 +1670,11 @@
       const grid = document.getElementById("machineGrid");
       grid.innerHTML = Array(3).fill(0).map(() => `
         <div class="skeleton-card">
-          <div class="skel-box" style="height:158px;"></div>
-          <div style="padding:18px;">
-            <div class="skel-box" style="height:18px;width:68%;border-radius:6px;margin-bottom:8px;"></div>
-            <div class="skel-box" style="height:13px;width:45%;border-radius:6px;margin-bottom:16px;"></div>
-            <div class="skel-box" style="height:24px;width:50%;border-radius:8px;"></div>
+          <div class="skel-box" style="height:132px;"></div>
+          <div style="padding:16px;">
+            <div class="skel-box" style="height:16px;width:68%;border-radius:6px;margin-bottom:8px;"></div>
+            <div class="skel-box" style="height:12px;width:45%;border-radius:6px;margin-bottom:14px;"></div>
+            <div class="skel-box" style="height:22px;width:50%;border-radius:8px;"></div>
           </div>
         </div>
       `).join("");
@@ -1609,11 +1731,51 @@
         return;
       }
       if (currentProfile?.role !== "vendor") {
-        toast("You are signed in as a Farmer. Sign out to register a Vendor account.");
+        toast("Signed in as Farmer. Sign out in Account to switch to a Vendor account.");
         return;
       }
       setRoleView("vendor");
     };
+
+    // Mobile Account Sheet (Sign In / Profile / Install App)
+    function openAccountSheet() {
+      if (!currentUser) {
+        openAuthModal("login", "farmer");
+        return;
+      }
+      document.getElementById("modalRoot").innerHTML = `
+        <div class="modalback" id="modalBackdrop">
+          <div class="modal">
+            <div class="sheet-handle"></div>
+            <div class="modalhead">
+              <span class="eyebrow">Account & App</span>
+              <button class="close" id="closeModalBtn">×</button>
+            </div>
+            <h2>${esc(currentProfile?.name || currentUser.email)}</h2>
+            <p class="subtle">${esc(currentUser.email)} · <b>${esc((currentProfile?.role || "farmer").toUpperCase())}</b></p>
+            <div class="modalgrid">
+              <div class="modalbox"><small>Village / Area</small><b>${esc(currentProfile?.village || "Not set")}</b></div>
+              <div class="modalbox"><small>Phone</small><b>${esc(currentProfile?.phone || "Not set")}</b></div>
+            </div>
+            <div class="modal-actions" style="flex-direction: column;">
+              ${!isStandalone ? `<button class="secondary" id="sheetInstallBtn">📲 Install HALA-MITRA App</button>` : ""}
+              <button class="primary dark" style="background:#b91c1c;" id="sheetSignOutBtn">Sign Out</button>
+            </div>
+          </div>
+        </div>
+      `;
+      document.getElementById("modalBackdrop").onclick = (e) => { if (e.target.id === "modalBackdrop") closeModal(); };
+      document.getElementById("closeModalBtn").onclick = closeModal;
+      const sInst = document.getElementById("sheetInstallBtn");
+      if (sInst) sInst.onclick = () => { closeModal(); triggerAppInstall(); };
+      document.getElementById("sheetSignOutBtn").onclick = async () => {
+        closeModal();
+        await signOut(auth);
+        toast("Signed out.");
+      };
+    }
+
+    document.getElementById("userAvatar").onclick = openAccountSheet;
 
     // Mobile bottom navigation
     document.getElementById("mobExplore").onclick = () => {
@@ -1634,7 +1796,7 @@
       }
     };
     document.getElementById("mobVendor").onclick = () => document.getElementById("btnRoleVendor").click();
-    document.getElementById("mobAccount").onclick = () => document.getElementById("authBtn").click();
+    document.getElementById("mobAccount").onclick = openAccountSheet;
 
     // Auth Modal
     function openAuthModal(defaultTab = "login", defaultRole = "farmer") {
@@ -1848,10 +2010,10 @@
     function renderMachines(list) {
       const grid = document.getElementById("machineGrid");
       grid.innerHTML = "";
-      document.getElementById("resultCount").textContent = `Showing ${list.length} listing${list.length === 1 ? "" : "s"}`;
+      document.getElementById("resultCount").textContent = `${list.length} machine${list.length === 1 ? "" : "s"} available`;
 
       if (!list.length) {
-        grid.innerHTML = `<div class="empty" style="grid-column:1/-1">No matching machines found.<br><b>Try clearing filters or searching another village.</b></div>`;
+        grid.innerHTML = `<div class="empty" style="grid-column:1/-1">No matching machines found.<br><b>Try tapping Reset or searching another village.</b></div>`;
         return;
       }
 
@@ -1864,7 +2026,7 @@
         card.style.animationDelay = `${Math.min(idx * 55, 350)}ms`;
         card.innerHTML = `
           <div class="machine-visual">
-            <span class="badge"><span class="live-dot"></span> ${m.isSample ? "Preview sample" : "Verified live"}</span>
+            <span class="badge"><span class="live-dot"></span> ${m.isSample ? "Preview sample" : "Live"}</span>
             <button class="heart ${isFav ? "saved" : ""}" data-fav="${m.id}" aria-label="Save">${isFav ? "♥" : "♡"}</button>
             <span class="machine-emoji">${esc(m.emoji)}</span>
           </div>
@@ -1884,7 +2046,7 @@
             </div>
             <div class="cardfoot">
               <div class="price">₹${m.price.toLocaleString("en-IN")} <small>/ ${esc(m.unit)}</small></div>
-              <button class="book-pill" data-open="${m.id}">View & book →</button>
+              <button class="book-pill" data-open="${m.id}">Book →</button>
             </div>
           </div>
         `;
@@ -2044,7 +2206,7 @@
       };
     }
 
-    // Load Farmer Bookings (Mobile Card Responsive)
+    // Load Farmer Bookings
     async function loadFarmerBookings() {
       if (!currentUser) return;
       const section = document.getElementById("farmerBookingsSection");
@@ -2057,7 +2219,7 @@
         document.getElementById("farmerBookingCount").textContent = `${snap.size} booking${snap.size === 1 ? "" : "s"}`;
 
         if (snap.empty) {
-          tbody.innerHTML = `<tr><td colspan="5" class="empty-row subtle">No rental requests yet. Pick any machine above to book by the hour.</td></tr>`;
+          tbody.innerHTML = `<tr><td colspan="5" class="empty-row subtle">No rental requests yet. Tap any machine above to book by the hour.</td></tr>`;
           return;
         }
 

@@ -1,4 +1,4 @@
-const CACHE_NAME = "hala-mitra-shell-v1";
+const CACHE_NAME = "hala-mitra-shell-v2";
 const SHELL_ASSETS = [
   "./",
   "./index.html",
@@ -30,8 +30,6 @@ self.addEventListener("fetch", (event) => {
   if (request.method !== "GET") return;
 
   const url = new URL(request.url);
-
-  // Never intercept live Firebase Auth or Firestore requests
   if (
     url.hostname.includes("googleapis.com") ||
     url.hostname.includes("firebase") ||
@@ -40,7 +38,6 @@ self.addEventListener("fetch", (event) => {
     return;
   }
 
-  // Network-first for HTML navigation so app updates arrive promptly
   if (request.mode === "navigate") {
     event.respondWith(
       fetch(request)
@@ -54,7 +51,6 @@ self.addEventListener("fetch", (event) => {
     return;
   }
 
-  // Cache-first with network fallback for local static assets
   event.respondWith(
     caches.match(request).then((cached) => {
       if (cached) return cached;
