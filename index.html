@@ -3,10 +3,15 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <meta name="theme-color" content="#133826" />
+  <meta name="theme-color" content="#143d29" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="HALA-MITRA" />
+  <link rel="manifest" href="./manifest.json" />
+  <link rel="icon" type="image/svg+xml" href="./icon.svg" />
+  <link rel="apple-touch-icon" href="./icon.svg" />
   <title>HALA-MITRA | Farm Machinery, Within Reach</title>
 
-  <!-- Modern App Fonts: Plus Jakarta Sans + Inter + Noto Sans Telugu -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+Telugu:wght@500;700;800&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
@@ -26,10 +31,9 @@
       --muted: #627066;
       --line: rgba(20, 61, 41, 0.09);
       --danger: #dc2626;
-      --amber: #d97706;
       --shadow-sm: 0 2px 8px rgba(13, 40, 27, 0.04);
       --shadow-md: 0 10px 28px -4px rgba(13, 40, 27, 0.08), 0 4px 10px -2px rgba(13, 40, 27, 0.04);
-      --shadow-lg: 0 24px 48px -12px rgba(13, 40, 27, 0.22);
+      --shadow-lg: 0 24px 48px -12px rgba(13, 40, 27, 0.24);
       --spring: cubic-bezier(0.22, 1, 0.36, 1);
       --bounce: cubic-bezier(0.34, 1.56, 0.64, 1);
       --font-display: "Plus Jakarta Sans", "Noto Sans Telugu", system-ui, sans-serif;
@@ -43,17 +47,20 @@
 
     html {
       scroll-behavior: smooth;
+      touch-action: manipulation;
     }
 
     body {
       margin: 0;
+      min-height: 100dvh;
       background: var(--cream);
       color: var(--ink);
       font-family: var(--font-sans);
       font-feature-settings: "cv02", "cv03", "cv04", "cv11";
       -webkit-font-smoothing: antialiased;
       -moz-osx-font-smoothing: grayscale;
-      overflow-x: hidden;
+      overflow-x: clip;
+      overscroll-behavior-y: contain;
     }
 
     h1, h2, h3, .brand {
@@ -67,6 +74,7 @@
     button {
       cursor: pointer;
       user-select: none;
+      min-height: 40px;
       transition: transform 0.18s var(--spring), background-color 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
     }
 
@@ -74,17 +82,31 @@
       transform: scale(0.96);
     }
 
+    /* Offline Connectivity Banner */
+    .offline-bar {
+      background: #78350f;
+      color: #fef3c7;
+      text-align: center;
+      font-size: 12px;
+      font-weight: 700;
+      padding: calc(6px + env(safe-area-inset-top)) 12px 6px;
+      position: sticky;
+      top: 0;
+      z-index: 35;
+    }
+
     /* Frosted Glass Native App Header */
     .topbar {
-      height: 70px;
-      background: rgba(255, 255, 255, 0.84);
-      backdrop-filter: blur(16px);
-      -webkit-backdrop-filter: blur(16px);
+      min-height: calc(66px + env(safe-area-inset-top));
+      padding: env(safe-area-inset-top) max(4vw, 18px) 0;
+      background: rgba(255, 255, 255, 0.88);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
       border-bottom: 1px solid var(--line);
       display: flex;
       align-items: center;
       justify-content: space-between;
-      padding: 0 max(4vw, 20px);
+      gap: 8px;
       position: sticky;
       top: 0;
       z-index: 20;
@@ -93,40 +115,43 @@
     .brand {
       display: flex;
       align-items: center;
-      gap: 11px;
+      gap: 10px;
       font-weight: 800;
       letter-spacing: -0.3px;
       color: var(--green-900);
-      font-size: 20px;
+      font-size: 19px;
+      white-space: nowrap;
     }
 
     .brandmark {
-      width: 38px;
-      height: 38px;
-      border-radius: 12px;
+      width: 36px;
+      height: 36px;
+      border-radius: 11px;
       background: linear-gradient(135deg, var(--green-900), var(--green-700));
       display: grid;
       place-items: center;
       color: var(--lime);
-      font-size: 20px;
+      font-size: 19px;
       box-shadow: 0 4px 12px rgba(20, 61, 41, 0.22);
+      flex-shrink: 0;
     }
 
     .top-actions {
       display: flex;
       align-items: center;
-      gap: 10px;
+      gap: 8px;
     }
 
     .pill {
       border: 1px solid var(--line);
       border-radius: 99px;
-      padding: 8px 15px;
+      padding: 8px 13px;
       background: var(--surface);
       color: var(--ink);
-      font-weight: 600;
-      font-size: 13px;
+      font-weight: 700;
+      font-size: 12.5px;
       box-shadow: var(--shadow-sm);
+      white-space: nowrap;
     }
 
     .pill:hover {
@@ -140,8 +165,10 @@
       border-color: var(--green-900);
     }
 
-    .pill.green:hover {
-      background: var(--green-800);
+    .pill.install {
+      background: #ecf7d8;
+      border-color: #b7dc78;
+      color: var(--green-900);
     }
 
     .avatar {
@@ -155,22 +182,23 @@
       place-items: center;
       color: var(--green-900);
       font-weight: 800;
-      font-size: 13px;
+      font-size: 12.5px;
+      flex-shrink: 0;
     }
 
     /* Main Container */
     .layout {
       max-width: 1260px;
       margin: auto;
-      padding: 26px 22px 96px;
+      padding: 24px 20px 104px;
     }
 
-    /* Segmented Control Role Switcher with Sliding Glider */
+    /* Segmented Control Role Switcher */
     .rolebar {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      margin-bottom: 22px;
+      margin-bottom: 20px;
       gap: 14px;
       flex-wrap: wrap;
     }
@@ -208,7 +236,7 @@
       z-index: 1;
       border: 0;
       background: transparent;
-      padding: 9px 16px;
+      padding: 9px 14px;
       border-radius: 10px;
       color: var(--muted);
       font-weight: 700;
@@ -235,7 +263,7 @@
         radial-gradient(circle at 12% 95%, rgba(37, 110, 73, 0.65) 0%, transparent 50%),
         linear-gradient(135deg, var(--green-950) 0%, var(--green-900) 55%, var(--green-800) 100%);
       border-radius: 26px;
-      padding: 36px 38px;
+      padding: 34px 36px;
       color: white;
       display: grid;
       grid-template-columns: 1.3fr 0.7fr;
@@ -243,15 +271,15 @@
       overflow: hidden;
       position: relative;
       box-shadow: var(--shadow-md);
-      animation: fadeSlideUp 0.55s var(--spring) both;
+      animation: fadeSlideUp 0.5s var(--spring) both;
     }
 
     .hero h1 {
-      font-size: clamp(27px, 3.8vw, 42px);
-      line-height: 1.1;
-      margin: 10px 0 14px;
+      font-size: clamp(26px, 3.8vw, 42px);
+      line-height: 1.12;
+      margin: 10px 0 12px;
       max-width: 600px;
-      letter-spacing: -1.1px;
+      letter-spacing: -1px;
       font-weight: 800;
     }
 
@@ -259,8 +287,8 @@
       color: #d6e6d8;
       line-height: 1.6;
       max-width: 540px;
-      margin: 0 0 24px;
-      font-size: 15px;
+      margin: 0 0 22px;
+      font-size: 14.5px;
     }
 
     .hero .eyebrow {
@@ -276,14 +304,14 @@
     }
 
     .hero-orb {
-      width: 190px;
-      height: 190px;
+      width: 185px;
+      height: 185px;
       border-radius: 50%;
       background: rgba(255, 255, 255, 0.06);
       border: 1px solid rgba(255, 255, 255, 0.14);
       display: grid;
       place-items: center;
-      font-size: 98px;
+      font-size: 94px;
       box-shadow: 0 0 0 22px rgba(255, 255, 255, 0.03), 0 20px 40px rgba(0, 0, 0, 0.25);
       animation: floatSlow 5s ease-in-out infinite;
     }
@@ -334,7 +362,7 @@
       width: 100%;
       color: var(--ink);
       background: transparent;
-      font-size: 13.5px;
+      font-size: 14px;
       font-weight: 600;
     }
 
@@ -343,7 +371,8 @@
       color: var(--green-950);
       border: 0;
       border-radius: 13px;
-      padding: 0 24px;
+      padding: 0 22px;
+      min-height: 48px;
       font-weight: 800;
       font-size: 14px;
       box-shadow: 0 4px 14px rgba(200, 235, 103, 0.35);
@@ -370,15 +399,15 @@
       display: flex;
       align-items: flex-end;
       justify-content: space-between;
-      margin: 34px 0 16px;
+      margin: 32px 0 16px;
       gap: 12px;
       flex-wrap: wrap;
     }
 
     .section-head h2 {
-      font-size: 22px;
+      font-size: 21px;
       margin: 4px 0 0;
-      letter-spacing: -0.5px;
+      letter-spacing: -0.4px;
       font-weight: 800;
     }
 
@@ -394,6 +423,7 @@
       overflow-x: auto;
       padding: 2px 2px 8px;
       scrollbar-width: none;
+      -webkit-overflow-scrolling: touch;
     }
 
     .categories::-webkit-scrollbar {
@@ -405,16 +435,12 @@
       background: var(--surface);
       border-radius: 99px;
       padding: 10px 18px;
+      min-height: 44px;
       white-space: nowrap;
       color: #46554b;
       font-size: 13px;
       font-weight: 700;
       box-shadow: var(--shadow-sm);
-    }
-
-    .cat:hover {
-      border-color: rgba(20, 61, 41, 0.25);
-      transform: translateY(-1px);
     }
 
     .cat.active {
@@ -428,7 +454,7 @@
     .grid {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
-      gap: 20px;
+      gap: 18px;
     }
 
     .card {
@@ -442,42 +468,30 @@
     }
 
     .card:hover {
-      transform: translateY(-5px);
+      transform: translateY(-4px);
       box-shadow: var(--shadow-md);
       border-color: rgba(20, 61, 41, 0.18);
     }
 
     @keyframes cardReveal {
-      from {
-        opacity: 0;
-        transform: translateY(16px) scale(0.98);
-      }
-      to {
-        opacity: 1;
-        transform: translateY(0) scale(1);
-      }
+      from { opacity: 0; transform: translateY(16px) scale(0.98); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
     }
 
     @keyframes fadeSlideUp {
-      from {
-        opacity: 0;
-        transform: translateY(12px);
-      }
-      to {
-        opacity: 1;
-        transform: translateY(0);
-      }
+      from { opacity: 0; transform: translateY(12px); }
+      to { opacity: 1; transform: translateY(0); }
     }
 
     .machine-visual {
-      height: 162px;
+      height: 158px;
       background:
         radial-gradient(circle at 80% 20%, rgba(200, 235, 103, 0.35), transparent 55%),
         linear-gradient(145deg, #e7f0df 0%, #f3f5ec 100%);
       display: flex;
       align-items: center;
       justify-content: center;
-      font-size: 74px;
+      font-size: 72px;
       position: relative;
     }
 
@@ -494,7 +508,7 @@
       position: absolute;
       top: 13px;
       left: 13px;
-      background: rgba(255, 255, 255, 0.92);
+      background: rgba(255, 255, 255, 0.94);
       backdrop-filter: blur(8px);
       border: 1px solid rgba(20, 61, 41, 0.08);
       border-radius: 99px;
@@ -525,13 +539,13 @@
       position: absolute;
       right: 13px;
       top: 12px;
-      background: rgba(255, 255, 255, 0.92);
-      backdrop-filter: blur(8px);
+      background: rgba(255, 255, 255, 0.94);
       border: 1px solid rgba(20, 61, 41, 0.08);
       border-radius: 50%;
-      width: 34px;
-      height: 34px;
-      font-size: 16px;
+      width: 40px;
+      height: 40px;
+      min-height: 40px;
+      font-size: 17px;
       display: grid;
       place-items: center;
       box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
@@ -544,7 +558,7 @@
 
     @keyframes heartPop {
       0% { transform: scale(1); }
-      50% { transform: scale(1.32); }
+      50% { transform: scale(1.3); }
       100% { transform: scale(1); }
     }
 
@@ -571,7 +585,7 @@
       font-weight: 800;
       color: #92600a;
       background: #fef6e4;
-      padding: 3px 8px;
+      padding: 4px 8px;
       border-radius: 8px;
       white-space: nowrap;
     }
@@ -605,6 +619,7 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
+      gap: 8px;
     }
 
     .price {
@@ -625,10 +640,11 @@
       border: 0;
       background: #e9f2e1;
       color: var(--green-900);
-      font-size: 12.5px;
+      font-size: 13px;
       font-weight: 800;
-      padding: 8px 14px;
-      border-radius: 10px;
+      padding: 10px 15px;
+      min-height: 42px;
+      border-radius: 11px;
     }
 
     .card:hover .book-pill {
@@ -642,6 +658,7 @@
       color: var(--green-700);
       font-size: 13px;
       font-weight: 700;
+      padding: 6px 8px;
     }
 
     /* Shimmer Skeleton Loaders */
@@ -663,7 +680,7 @@
       100% { background-position: -200% 0; }
     }
 
-    /* Panels, KPI Stats & Tables */
+    /* Panels, KPI Stats & Responsive Tables */
     .panel {
       background: var(--surface);
       border: 1px solid var(--line);
@@ -713,14 +730,9 @@
       flex-wrap: wrap;
     }
 
-    .tablewrap {
-      overflow-x: auto;
-    }
-
     table {
       width: 100%;
       border-collapse: collapse;
-      min-width: 620px;
     }
 
     th, td {
@@ -737,10 +749,6 @@
       text-transform: uppercase;
       letter-spacing: 0.8px;
       font-weight: 800;
-    }
-
-    tbody tr {
-      transition: background-color 0.15s ease;
     }
 
     tbody tr:hover {
@@ -771,12 +779,13 @@
     .action {
       border: 1px solid var(--line);
       background: #fff;
-      border-radius: 9px;
-      padding: 7px 12px;
-      font-size: 11.5px;
+      border-radius: 10px;
+      padding: 8px 13px;
+      min-height: 38px;
+      font-size: 12px;
       font-weight: 700;
       color: var(--green-900);
-      margin-right: 4px;
+      margin-right: 6px;
     }
 
     .action.accept {
@@ -819,29 +828,25 @@
       background: #fff;
       border-radius: 24px;
       width: min(500px, 100%);
+      max-height: 90dvh;
+      overflow-y: auto;
       padding: 26px;
       box-shadow: var(--shadow-lg);
       animation: modalPop 0.32s var(--spring) both;
     }
 
     @keyframes modalPop {
-      from {
-        opacity: 0;
-        transform: translateY(20px) scale(0.96);
-      }
-      to {
-        opacity: 1;
-        transform: translateY(0) scale(1);
-      }
+      from { opacity: 0; transform: translateY(20px) scale(0.96); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
     }
 
     .sheet-handle {
       display: none;
-      width: 40px;
+      width: 42px;
       height: 4px;
       border-radius: 99px;
       background: #d5ddd0;
-      margin: -8px auto 14px;
+      margin: -6px auto 14px;
     }
 
     .modalhead {
@@ -854,9 +859,10 @@
       border: 0;
       background: #f0f4ec;
       border-radius: 50%;
-      width: 34px;
-      height: 34px;
-      font-size: 18px;
+      width: 38px;
+      height: 38px;
+      min-height: 38px;
+      font-size: 19px;
       color: var(--ink);
       display: grid;
       place-items: center;
@@ -864,7 +870,7 @@
 
     .modal h2 {
       margin: 8px 0 6px;
-      font-size: 22px;
+      font-size: 21px;
       letter-spacing: -0.4px;
     }
 
@@ -915,11 +921,12 @@
     .form-group input, .form-group select, .form-group textarea {
       width: 100%;
       padding: 11px 13px;
+      min-height: 46px;
       border: 1px solid var(--line);
       border-radius: 12px;
       background: var(--surface-soft);
       color: var(--ink);
-      font-size: 13.5px;
+      font-size: 14px;
       font-weight: 500;
       transition: border-color 0.2s ease, background-color 0.2s ease, box-shadow 0.2s ease;
     }
@@ -949,6 +956,7 @@
 
     .modal-actions button {
       padding: 13px;
+      min-height: 48px;
       flex: 1;
       border-radius: 12px;
       font-size: 14px;
@@ -962,7 +970,7 @@
     }
 
     .empty {
-      padding: 48px 20px;
+      padding: 44px 20px;
       text-align: center;
       color: var(--muted);
       background: var(--surface);
@@ -995,7 +1003,8 @@
       z-index: 60;
       font-size: 13px;
       font-weight: 600;
-      white-space: nowrap;
+      max-width: calc(100vw - 32px);
+      text-align: center;
       animation: toastUp 0.3s var(--spring) both;
     }
 
@@ -1009,30 +1018,103 @@
       display: none;
     }
 
-    @media (max-width: 850px) {
+    /* Tablet Breakpoint */
+    @media (max-width: 900px) {
       .hero { grid-template-columns: 1fr; }
       .hero-art { display: none; }
       .searchbox { grid-template-columns: 1fr 1fr; }
       .field:nth-child(2) { border-right: 0; }
-      .searchbox .primary { min-height: 46px; }
+      .searchbox .primary { min-height: 48px; }
       .grid { grid-template-columns: repeat(2, 1fr); }
       .stats { grid-template-columns: repeat(2, 1fr); }
     }
 
-    @media (max-width: 600px) {
-      .topbar { height: 62px; padding: 0 16px; }
-      .layout { padding: 18px 15px 96px; }
-      .hero { padding: 24px 20px; border-radius: 22px; }
-      .hero h1 { font-size: 28px; }
-      .searchbox { grid-template-columns: 1fr; }
-      .field { border-right: 0; border-bottom: 1px solid var(--line); }
-      .grid { grid-template-columns: 1fr; gap: 16px; }
-      .machine-visual { height: 150px; }
-      .role-switch { width: 100%; }
+    /* Mobile Phone Breakpoint */
+    @media (max-width: 680px) {
+      .topbar {
+        min-height: calc(60px + env(safe-area-inset-top));
+        padding: env(safe-area-inset-top) 14px 0;
+      }
+      .brand { font-size: 17px; gap: 8px; }
+      .brandmark { width: 32px; height: 32px; font-size: 17px; border-radius: 10px; }
+      .pill { padding: 7px 11px; font-size: 12px; }
+      .avatar { width: 34px; height: 34px; font-size: 11.5px; }
+
+      .layout { padding: 16px 14px 102px; }
+      .hero { padding: 22px 18px; border-radius: 22px; }
+      .hero h1 { font-size: 26px; letter-spacing: -0.7px; }
+      .hero p { font-size: 13.5px; margin-bottom: 18px; }
+
+      .searchbox { grid-template-columns: 1fr; gap: 4px; padding: 7px; }
+      .field { border-right: 0; border-bottom: 1px solid var(--line); padding: 8px 12px; }
+
+      /* Prevent iOS Safari Auto-Zoom on Input Focus */
+      .field input, .field select,
+      .form-group input, .form-group select, .form-group textarea {
+        font-size: 16px;
+      }
+
+      .grid { grid-template-columns: 1fr; gap: 15px; }
+      .machine-visual { height: 148px; }
+      .role-switch { width: 100%; min-width: 0; }
       .stats { gap: 10px; }
       .stat { padding: 14px; }
       .stat strong { font-size: 22px; }
       .footer { flex-direction: column; text-align: center; }
+
+      /* Convert Data Tables into Stacked Mobile Cards (Zero Horizontal Scroll) */
+      .panel.mobile-cards {
+        background: transparent;
+        border: 0;
+        box-shadow: none;
+        padding: 0;
+      }
+      table, thead, tbody, th, td, tr {
+        display: block;
+        width: 100%;
+      }
+      thead {
+        display: none;
+      }
+      tbody tr {
+        background: var(--surface);
+        border: 1px solid var(--line);
+        border-radius: 18px;
+        padding: 14px 16px;
+        margin-bottom: 12px;
+        box-shadow: var(--shadow-sm);
+      }
+      tbody td {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 12px;
+        padding: 8px 0;
+        border-bottom: 1px solid var(--line);
+        text-align: right;
+      }
+      tbody td:last-child {
+        border-bottom: 0;
+        padding-bottom: 2px;
+      }
+      tbody td::before {
+        content: attr(data-label);
+        font-size: 10.5px;
+        font-weight: 800;
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+        color: var(--muted);
+        text-align: left;
+        flex-shrink: 0;
+      }
+      tbody td.empty-row {
+        display: block;
+        text-align: center;
+        padding: 22px 12px;
+      }
+      tbody td.empty-row::before {
+        display: none;
+      }
 
       /* Bottom Sheet Modal on Mobile */
       .modalback {
@@ -1041,8 +1123,13 @@
       }
       .modal {
         border-radius: 26px 26px 0 0;
-        padding: 20px 20px calc(24px + env(safe-area-inset-bottom));
+        max-height: 92dvh;
+        padding: 18px 18px calc(24px + env(safe-area-inset-bottom));
         animation: sheetUp 0.34s var(--spring) both;
+      }
+      .modalgrid {
+        grid-template-columns: 1fr 1fr;
+        gap: 8px;
       }
       .sheet-handle {
         display: block;
@@ -1058,13 +1145,13 @@
         bottom: 0;
         left: 0;
         right: 0;
-        background: rgba(255, 255, 255, 0.92);
+        background: rgba(255, 255, 255, 0.94);
         backdrop-filter: blur(18px);
         -webkit-backdrop-filter: blur(18px);
         border-top: 1px solid var(--line);
         display: grid;
         grid-template-columns: repeat(4, 1fr);
-        padding: 8px 6px calc(8px + env(safe-area-inset-bottom));
+        padding: 6px 4px calc(8px + env(safe-area-inset-bottom));
         z-index: 30;
       }
       .bottom-nav button {
@@ -1073,7 +1160,9 @@
         display: flex;
         flex-direction: column;
         align-items: center;
+        justify-content: center;
         gap: 3px;
+        min-height: 46px;
         font-size: 10.5px;
         font-weight: 700;
         color: var(--muted);
@@ -1093,9 +1182,14 @@
   </style>
 </head>
 <body>
+  <div id="offlineBanner" class="offline-bar hidden">
+    📡 You are offline — showing cached listings. Reconnect to book or update machinery.
+  </div>
+
   <header class="topbar">
     <div class="brand"><div class="brandmark">🌱</div> HALA-MITRA</div>
     <div class="top-actions">
+      <button class="pill install hidden" id="installBtn">📲 Install</button>
       <button class="pill" id="langBtn">తెలుగు</button>
       <button class="pill green" id="authBtn">Sign in</button>
       <div class="avatar" id="userAvatar" title="Guest">HM</div>
@@ -1187,7 +1281,7 @@
           </div>
           <span class="subtle" id="farmerBookingCount">0 bookings</span>
         </div>
-        <div class="panel tablewrap">
+        <div class="panel mobile-cards">
           <table>
             <thead>
               <tr>
@@ -1222,30 +1316,28 @@
         <div class="stat"><span>ESTIMATED REVENUE</span><strong id="statRevenue">₹0</strong><span>From confirmed hours</span></div>
       </div>
 
-      <div class="panel">
-        <div class="toolbar">
-          <div>
-            <h3 style="margin:0 0 4px">Incoming booking requests</h3>
-            <div class="subtle">Accept or reject farmer hourly rental requests.</div>
-          </div>
+      <div class="section-head">
+        <div>
+          <div class="eyebrow">Orders</div>
+          <h2>Incoming booking requests</h2>
         </div>
-        <div class="tablewrap">
-          <table>
-            <thead>
-              <tr>
-                <th>Farmer</th>
-                <th>Machine</th>
-                <th>Date & Hours</th>
-                <th>Total</th>
-                <th>Status</th>
-                <th>Action</th>
-              </tr>
-            </thead>
-            <tbody id="vendorBookingsBody">
-              <tr><td colspan="6" class="subtle">Sign in as a Vendor to view booking requests.</td></tr>
-            </tbody>
-          </table>
-        </div>
+      </div>
+      <div class="panel mobile-cards">
+        <table>
+          <thead>
+            <tr>
+              <th>Farmer</th>
+              <th>Machine</th>
+              <th>Date & Hours</th>
+              <th>Total</th>
+              <th>Status</th>
+              <th>Action</th>
+            </tr>
+          </thead>
+          <tbody id="vendorBookingsBody">
+            <tr><td colspan="6" class="empty-row subtle">Sign in as a Vendor to view booking requests.</td></tr>
+          </tbody>
+        </table>
       </div>
 
       <div class="section-head">
@@ -1254,7 +1346,7 @@
           <h2>My listed machinery</h2>
         </div>
       </div>
-      <div class="panel tablewrap">
+      <div class="panel mobile-cards">
         <table>
           <thead>
             <tr>
@@ -1267,7 +1359,7 @@
             </tr>
           </thead>
           <tbody id="vendorMachinesBody">
-            <tr><td colspan="6" class="subtle">Sign in as a Vendor to manage your machines.</td></tr>
+            <tr><td colspan="6" class="empty-row subtle">Sign in as a Vendor to manage your machines.</td></tr>
           </tbody>
         </table>
       </div>
@@ -1275,7 +1367,7 @@
 
     <div class="footer">
       <span>© 2026 HALA-MITRA · Agricultural machinery access, made simpler.</span>
-      <span>Live marketplace connected to Firebase Auth & Cloud Firestore.</span>
+      <span>Live mobile-ready marketplace · Firebase Auth & Firestore</span>
     </div>
   </main>
 
@@ -1311,6 +1403,73 @@
       deleteDoc,
       serverTimestamp
     } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+
+    // Register Service Worker for Native PWA Support
+    if ("serviceWorker" in navigator) {
+      window.addEventListener("load", () => {
+        navigator.serviceWorker.register("./sw.js").catch((err) => console.warn("SW registration failed:", err));
+      });
+    }
+
+    // Native Install Prompt Handling (Android / Chrome + iOS Safari Guide)
+    let deferredInstallPrompt = null;
+    const installBtn = document.getElementById("installBtn");
+    const isStandalone = window.matchMedia("(display-mode: standalone)").matches || window.navigator.standalone === true;
+    const isIOS = /iphone|ipad|ipod/i.test(window.navigator.userAgent);
+
+    if (!isStandalone && isIOS) {
+      installBtn.classList.remove("hidden");
+    }
+
+    window.addEventListener("beforeinstallprompt", (e) => {
+      e.preventDefault();
+      deferredInstallPrompt = e;
+      if (!isStandalone) installBtn.classList.remove("hidden");
+    });
+
+    installBtn.onclick = async () => {
+      if (deferredInstallPrompt) {
+        deferredInstallPrompt.prompt();
+        const { outcome } = await deferredInstallPrompt.userChoice;
+        if (outcome === "accepted") {
+          installBtn.classList.add("hidden");
+          toast("Installing HALA-MITRA app...");
+        }
+        deferredInstallPrompt = null;
+      } else if (isIOS) {
+        document.getElementById("modalRoot").innerHTML = `
+          <div class="modalback" id="modalBackdrop">
+            <div class="modal">
+              <div class="sheet-handle"></div>
+              <div class="modalhead">
+                <span class="eyebrow">Install Native App</span>
+                <button class="close" id="closeModalBtn">×</button>
+              </div>
+              <h2>Add HALA-MITRA to Home Screen</h2>
+              <p class="subtle">Install HALA-MITRA on your iPhone for full-screen native access:</p>
+              <div class="notice" style="margin-top:12px;">
+                1. Tap the <strong>Share</strong> button (square with arrow) in Safari's bottom bar.<br/>
+                2. Scroll down and tap <strong>Add to Home Screen</strong>.
+              </div>
+              <div class="modal-actions">
+                <button class="primary dark" id="doneIosBtn">Got it</button>
+              </div>
+            </div>
+          </div>
+        `;
+        document.getElementById("modalBackdrop").onclick = (e) => { if (e.target.id === "modalBackdrop") closeModal(); };
+        document.getElementById("closeModalBtn").onclick = closeModal;
+        document.getElementById("doneIosBtn").onclick = closeModal;
+      }
+    };
+
+    // Online / Offline Status Indicator
+    function updateOnlineStatus() {
+      document.getElementById("offlineBanner").classList.toggle("hidden", navigator.onLine);
+    }
+    window.addEventListener("online", () => { updateOnlineStatus(); toast("Back online!"); });
+    window.addEventListener("offline", updateOnlineStatus);
+    updateOnlineStatus();
 
     const sampleMachines = [
       { id: "sample-1", isSample: true, name: "Mahindra 575 DI Tractor", type: "Ploughing", emoji: "🚜", hp: "50 HP", condition: "Ready", centre: "Kanuru Agro Centre", place: "Kanuru, Vijayawada", price: 800, unit: "hour", desc: "Well-maintained 50 HP tractor suitable for ploughing and heavy field preparation." },
@@ -1389,7 +1548,7 @@
       const grid = document.getElementById("machineGrid");
       grid.innerHTML = Array(3).fill(0).map(() => `
         <div class="skeleton-card">
-          <div class="skel-box" style="height:162px;"></div>
+          <div class="skel-box" style="height:158px;"></div>
           <div style="padding:18px;">
             <div class="skel-box" style="height:18px;width:68%;border-radius:6px;margin-bottom:8px;"></div>
             <div class="skel-box" style="height:13px;width:45%;border-radius:6px;margin-bottom:16px;"></div>
@@ -1496,11 +1655,11 @@
             <form id="mLoginForm" class="${defaultTab === "login" ? "" : "hidden"}">
               <div class="form-group">
                 <label>Email</label>
-                <input id="mLoginEmail" type="email" required placeholder="you@example.com" />
+                <input id="mLoginEmail" type="email" autocomplete="email" required placeholder="you@example.com" />
               </div>
               <div class="form-group">
                 <label>Password</label>
-                <input id="mLoginPass" type="password" required placeholder="••••••••" />
+                <input id="mLoginPass" type="password" autocomplete="current-password" required placeholder="••••••••" />
               </div>
               <div class="modal-actions">
                 <button type="submit" class="primary dark">Sign In</button>
@@ -1522,7 +1681,7 @@
               <div class="modalgrid" style="margin: 0;">
                 <div class="form-group">
                   <label>Phone Number</label>
-                  <input id="mRegPhone" type="tel" required placeholder="9876543210" />
+                  <input id="mRegPhone" type="tel" autocomplete="tel" required placeholder="9876543210" />
                 </div>
                 <div class="form-group">
                   <label>Village / Mandal</label>
@@ -1531,11 +1690,11 @@
               </div>
               <div class="form-group">
                 <label>Email</label>
-                <input id="mRegEmail" type="email" required placeholder="you@example.com" />
+                <input id="mRegEmail" type="email" autocomplete="email" required placeholder="you@example.com" />
               </div>
               <div class="form-group">
                 <label>Password (min 6 characters)</label>
-                <input id="mRegPass" type="password" minlength="6" required placeholder="••••••••" />
+                <input id="mRegPass" type="password" autocomplete="new-password" minlength="6" required placeholder="••••••••" />
               </div>
               <div class="modal-actions">
                 <button type="submit" class="primary dark">Create Account</button>
@@ -1813,7 +1972,7 @@
               </div>
               <div class="form-group" style="margin:0;">
                 <label>Hours Needed</label>
-                <input type="number" id="bookHours" min="1" max="24" value="2" />
+                <input type="number" id="bookHours" inputmode="numeric" min="1" max="24" value="2" />
               </div>
             </div>
 
@@ -1842,6 +2001,9 @@
       };
 
       document.getElementById("confirmBookBtn").onclick = async () => {
+        if (!navigator.onLine) {
+          return toast("You are offline. Reconnect to send a booking request.");
+        }
         if (!currentUser) {
           closeModal();
           toast("Please sign in as a Farmer to request a booking.");
@@ -1882,7 +2044,7 @@
       };
     }
 
-    // Load Farmer Bookings
+    // Load Farmer Bookings (Mobile Card Responsive)
     async function loadFarmerBookings() {
       if (!currentUser) return;
       const section = document.getElementById("farmerBookingsSection");
@@ -1895,7 +2057,7 @@
         document.getElementById("farmerBookingCount").textContent = `${snap.size} booking${snap.size === 1 ? "" : "s"}`;
 
         if (snap.empty) {
-          tbody.innerHTML = `<tr><td colspan="5" class="subtle">No rental requests yet. Pick any machine above to book by the hour.</td></tr>`;
+          tbody.innerHTML = `<tr><td colspan="5" class="empty-row subtle">No rental requests yet. Pick any machine above to book by the hour.</td></tr>`;
           return;
         }
 
@@ -1905,16 +2067,16 @@
           const stClass = b.status === "CONFIRMED" ? "" : b.status === "REJECTED" ? "off" : "pending";
           const tr = document.createElement("tr");
           tr.innerHTML = `
-            <td><b>${esc(b.machineName)}</b></td>
-            <td>${esc(b.vendorName || "Rental Centre")}</td>
-            <td>${esc(b.date)} · <b>${b.hours} hrs</b></td>
-            <td><b>₹${Number(b.totalAmount).toLocaleString("en-IN")}</b></td>
-            <td><span class="status ${stClass}">${esc(b.status)}</span></td>
+            <td data-label="Machine"><b>${esc(b.machineName)}</b></td>
+            <td data-label="Vendor">${esc(b.vendorName || "Rental Centre")}</td>
+            <td data-label="Schedule">${esc(b.date)} · <b>${b.hours} hrs</b></td>
+            <td data-label="Total"><b>₹${Number(b.totalAmount).toLocaleString("en-IN")}</b></td>
+            <td data-label="Status"><span class="status ${stClass}">${esc(b.status)}</span></td>
           `;
           tbody.appendChild(tr);
         });
       } catch (err) {
-        tbody.innerHTML = `<tr><td colspan="5" class="subtle">Error: ${esc(err.message)}</td></tr>`;
+        tbody.innerHTML = `<tr><td colspan="5" class="empty-row subtle">Error: ${esc(err.message)}</td></tr>`;
       }
     }
 
@@ -1959,7 +2121,7 @@
               <div class="modalgrid" style="margin:0;">
                 <div class="form-group">
                   <label>Hourly Rate (₹ / hour)</label>
-                  <input id="amPrice" type="number" min="50" required placeholder="e.g. 850" />
+                  <input id="amPrice" type="number" inputmode="numeric" min="50" required placeholder="e.g. 850" />
                 </div>
                 <div class="form-group">
                   <label>Centre / Village Location</label>
@@ -1985,6 +2147,7 @@
 
       document.getElementById("addMachineForm").onsubmit = async (e) => {
         e.preventDefault();
+        if (!navigator.onLine) return toast("You are offline. Reconnect to publish.");
         const type = document.getElementById("amType").value;
         try {
           await addDoc(collection(db, "machines"), {
@@ -2026,7 +2189,7 @@
 
         mBody.innerHTML = "";
         if (mSnap.empty) {
-          mBody.innerHTML = `<tr><td colspan="6" class="subtle">No machines listed yet. Click "＋ Add machine" above to publish your first machine.</td></tr>`;
+          mBody.innerHTML = `<tr><td colspan="6" class="empty-row subtle">No machines listed yet. Tap "＋ Add machine" above to publish your first machine.</td></tr>`;
         } else {
           mSnap.forEach((docSnap) => {
             const m = docSnap.data();
@@ -2036,14 +2199,16 @@
 
             const tr = document.createElement("tr");
             tr.innerHTML = `
-              <td><b>${esc(m.emoji || "🚜")} ${esc(m.name)}</b></td>
-              <td>${esc(m.type)} · ${esc(m.hp)}</td>
-              <td>${esc(m.place)}</td>
-              <td><b>₹${Number(m.price).toLocaleString("en-IN")} / hr</b></td>
-              <td><span class="status ${isLive ? "" : "pending"}">${isLive ? "Available" : "Paused"}</span></td>
-              <td>
-                <button class="action" data-toggle="${id}">${isLive ? "Pause" : "Activate"}</button>
-                <button class="action danger" data-del="${id}">Delete</button>
+              <td data-label="Machine"><b>${esc(m.emoji || "🚜")} ${esc(m.name)}</b></td>
+              <td data-label="Spec">${esc(m.type)} · ${esc(m.hp)}</td>
+              <td data-label="Location">${esc(m.place)}</td>
+              <td data-label="Rate"><b>₹${Number(m.price).toLocaleString("en-IN")} / hr</b></td>
+              <td data-label="Status"><span class="status ${isLive ? "" : "pending"}">${isLive ? "Available" : "Paused"}</span></td>
+              <td data-label="Manage">
+                <div>
+                  <button class="action" data-toggle="${id}">${isLive ? "Pause" : "Activate"}</button>
+                  <button class="action danger" data-del="${id}">Delete</button>
+                </div>
               </td>
             `;
             mBody.appendChild(tr);
@@ -2072,7 +2237,7 @@
 
         bBody.innerHTML = "";
         if (bSnap.empty) {
-          bBody.innerHTML = `<tr><td colspan="6" class="subtle">No incoming booking requests yet.</td></tr>`;
+          bBody.innerHTML = `<tr><td colspan="6" class="empty-row subtle">No incoming booking requests yet.</td></tr>`;
         } else {
           bSnap.forEach((docSnap) => {
             const b = docSnap.data();
@@ -2086,15 +2251,17 @@
 
             const tr = document.createElement("tr");
             tr.innerHTML = `
-              <td><b>${esc(b.farmerName)}</b><br><small class="subtle">📞 ${esc(b.farmerPhone)}</small></td>
-              <td>${esc(b.machineName)}</td>
-              <td>${esc(b.date)} · <b>${b.hours} hrs</b></td>
-              <td><b>₹${Number(b.totalAmount).toLocaleString("en-IN")}</b></td>
-              <td><span class="status ${stClass}">${esc(b.status)}</span></td>
-              <td>
-                ${b.status === "REQUESTED"
-                  ? `<button class="action accept" data-acc="${id}">Accept</button><button class="action danger" data-rej="${id}">Reject</button>`
-                  : `<span class="subtle">Completed</span>`}
+              <td data-label="Farmer"><div><b>${esc(b.farmerName)}</b><br><small class="subtle">📞 ${esc(b.farmerPhone)}</small></div></td>
+              <td data-label="Machine">${esc(b.machineName)}</td>
+              <td data-label="Schedule">${esc(b.date)} · <b>${b.hours} hrs</b></td>
+              <td data-label="Total"><b>₹${Number(b.totalAmount).toLocaleString("en-IN")}</b></td>
+              <td data-label="Status"><span class="status ${stClass}">${esc(b.status)}</span></td>
+              <td data-label="Action">
+                <div>
+                  ${b.status === "REQUESTED"
+                    ? `<button class="action accept" data-acc="${id}">Accept</button><button class="action danger" data-rej="${id}">Reject</button>`
+                    : `<span class="subtle">Completed</span>`}
+                </div>
               </td>
             `;
             bBody.appendChild(tr);
