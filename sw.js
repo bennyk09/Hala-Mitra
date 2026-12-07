@@ -1,4 +1,4 @@
-const CACHE_NAME = "hala-mitra-shell-v2";
+const CACHE_NAME = "hala-mitra-shell-v5";
 const SHELL_ASSETS = [
   "./",
   "./index.html",
