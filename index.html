@@ -14,7 +14,7 @@
 
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+Telugu:wght@500;700;800&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&family=Noto+Sans+Telugu:wght@500;700;800&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
 
   <style>
     :root {
@@ -38,6 +38,7 @@
       --bounce: cubic-bezier(0.34, 1.56, 0.64, 1);
       --font-display: "Plus Jakarta Sans", "Noto Sans Telugu", system-ui, sans-serif;
       --font-sans: "Inter", "Noto Sans Telugu", system-ui, -apple-system, sans-serif;
+      --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
     }
 
     * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
@@ -48,10 +49,8 @@
       background: var(--cream);
       color: var(--ink);
       font-family: var(--font-sans);
-      font-feature-settings: "cv02", "cv03", "cv04", "cv11";
       -webkit-font-smoothing: antialiased;
       overflow-x: clip;
-      overscroll-behavior-y: contain;
     }
 
     h1, h2, h3, .brand { font-family: var(--font-display); }
@@ -60,7 +59,7 @@
       cursor: pointer;
       user-select: none;
       min-height: 40px;
-      transition: transform 0.18s var(--spring), background-color 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+      transition: transform 0.18s var(--spring), background-color 0.2s ease, box-shadow 0.2s ease;
     }
     button:active { transform: scale(0.96); }
 
@@ -92,17 +91,7 @@
       z-index: 20;
     }
 
-    .brand {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      font-weight: 800;
-      letter-spacing: -0.3px;
-      color: var(--green-900);
-      font-size: 20px;
-      white-space: nowrap;
-    }
-
+    .brand { display: flex; align-items: center; gap: 10px; font-weight: 800; color: var(--green-900); font-size: 20px; }
     .brandmark {
       width: 38px;
       height: 38px;
@@ -112,8 +101,6 @@
       place-items: center;
       color: var(--lime);
       font-size: 20px;
-      box-shadow: 0 4px 12px rgba(20, 61, 41, 0.22);
-      flex-shrink: 0;
     }
 
     .top-actions { display: flex; align-items: center; gap: 10px; }
@@ -126,9 +113,7 @@
       font-weight: 700;
       font-size: 13px;
       box-shadow: var(--shadow-sm);
-      white-space: nowrap;
     }
-    .pill:hover { background: var(--surface-soft); border-color: rgba(20, 61, 41, 0.2); }
     .pill.green { background: var(--green-900); color: #fff; border-color: var(--green-900); }
     .pill.install { background: #ecf7d8; border-color: #b7dc78; color: var(--green-900); }
 
@@ -144,20 +129,11 @@
       color: var(--green-900);
       font-weight: 800;
       font-size: 13px;
-      flex-shrink: 0;
       cursor: pointer;
     }
 
     .layout { max-width: 1260px; margin: auto; padding: 26px 22px 96px; }
-
-    .rolebar {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      margin-bottom: 22px;
-      gap: 14px;
-      flex-wrap: wrap;
-    }
+    .rolebar { display: flex; align-items: center; justify-content: space-between; margin-bottom: 22px; gap: 14px; flex-wrap: wrap; }
 
     .role-switch {
       position: relative;
@@ -167,48 +143,28 @@
       border-radius: 14px;
       padding: 4px;
       min-width: 250px;
-      border: 1px solid rgba(20, 61, 41, 0.06);
     }
-
     .role-glider {
       position: absolute;
       top: 4px;
       left: 4px;
       width: calc(50% - 4px);
       height: calc(100% - 8px);
-      background: #ffffff;
+      background: #fff;
       border-radius: 10px;
       box-shadow: 0 3px 10px rgba(13, 40, 27, 0.1);
       transition: transform 0.32s var(--spring);
       pointer-events: none;
     }
-
     .role-switch[data-active="vendor"] .role-glider { transform: translateX(100%); }
-    .role-switch button {
-      position: relative;
-      z-index: 1;
-      border: 0;
-      background: transparent;
-      padding: 9px 14px;
-      border-radius: 10px;
-      color: var(--muted);
-      font-weight: 700;
-      font-size: 13px;
-    }
+    .role-switch button { position: relative; z-index: 1; border: 0; background: transparent; padding: 9px 14px; border-radius: 10px; color: var(--muted); font-weight: 700; font-size: 13px; }
     .role-switch button.active { color: var(--green-900); }
 
-    .eyebrow {
-      font-size: 11px;
-      text-transform: uppercase;
-      letter-spacing: 1.4px;
-      color: var(--green-700);
-      font-weight: 800;
-    }
+    .eyebrow { font-size: 11px; text-transform: uppercase; letter-spacing: 1.4px; color: var(--green-700); font-weight: 800; }
 
     .hero {
       background:
         radial-gradient(circle at 88% 18%, rgba(200, 235, 103, 0.22) 0%, transparent 45%),
-        radial-gradient(circle at 12% 95%, rgba(37, 110, 73, 0.65) 0%, transparent 50%),
         linear-gradient(135deg, var(--green-950) 0%, var(--green-900) 55%, var(--green-800) 100%);
       border-radius: 26px;
       padding: 36px 38px;
@@ -217,23 +173,12 @@
       grid-template-columns: 1.3fr 0.7fr;
       gap: 24px;
       overflow: hidden;
-      position: relative;
       box-shadow: var(--shadow-md);
-      animation: fadeSlideUp 0.5s var(--spring) both;
     }
-
-    .hero h1 {
-      font-size: clamp(24px, 3.8vw, 42px);
-      line-height: 1.12;
-      margin: 8px 0 12px;
-      max-width: 600px;
-      letter-spacing: -1px;
-      font-weight: 800;
-    }
-
+    .hero h1 { font-size: clamp(24px, 3.8vw, 42px); line-height: 1.12; margin: 8px 0 12px; letter-spacing: -1px; font-weight: 800; }
     .hero p { color: #d6e6d8; line-height: 1.6; max-width: 540px; margin: 0 0 24px; font-size: 15px; }
     .hero .eyebrow { color: var(--lime); }
-    .hero-art { display: flex; align-items: center; justify-content: center; position: relative; z-index: 1; }
+    .hero-art { display: flex; align-items: center; justify-content: center; }
     .hero-orb {
       width: 185px;
       height: 185px;
@@ -243,13 +188,6 @@
       display: grid;
       place-items: center;
       font-size: 94px;
-      box-shadow: 0 0 0 22px rgba(255, 255, 255, 0.03), 0 20px 40px rgba(0, 0, 0, 0.25);
-      animation: floatSlow 5s ease-in-out infinite;
-    }
-
-    @keyframes floatSlow {
-      0%, 100% { transform: translateY(0px); }
-      50% { transform: translateY(-8px); }
     }
 
     .searchbox {
@@ -261,99 +199,30 @@
       gap: 6px;
       box-shadow: 0 18px 38px rgba(8, 25, 16, 0.28);
       max-width: 920px;
-      position: relative;
-      z-index: 2;
     }
-
     .field { padding: 8px 14px; border-right: 1px solid var(--line); border-radius: 11px; }
-    .field:focus-within { background: var(--surface-soft); }
-    .field label {
-      display: block;
-      font-size: 10px;
-      color: var(--muted);
-      font-weight: 800;
-      text-transform: uppercase;
-      letter-spacing: 0.75px;
-      margin-bottom: 4px;
-    }
-    .field input, .field select {
-      border: 0;
-      outline: 0;
-      width: 100%;
-      color: var(--ink);
-      background: transparent;
-      font-size: 14px;
-      font-weight: 600;
-    }
+    .field label { display: block; font-size: 10px; color: var(--muted); font-weight: 800; text-transform: uppercase; letter-spacing: 0.75px; margin-bottom: 4px; }
+    .field input, .field select { border: 0; outline: 0; width: 100%; color: var(--ink); background: transparent; font-size: 14px; font-weight: 600; }
 
-    .primary {
-      background: var(--lime);
-      color: var(--green-950);
-      border: 0;
-      border-radius: 13px;
-      padding: 0 22px;
-      min-height: 48px;
-      font-weight: 800;
-      font-size: 14px;
-      box-shadow: 0 4px 14px rgba(200, 235, 103, 0.35);
-    }
-    .primary:hover { background: var(--lime-hover); transform: translateY(-1px); }
-    .primary.dark { background: var(--green-900); color: #fff; padding: 12px 20px; box-shadow: 0 6px 18px rgba(20, 61, 41, 0.22); }
-    .primary.dark:hover { background: var(--green-800); }
+    .primary { background: var(--lime); color: var(--green-950); border: 0; border-radius: 13px; padding: 0 22px; min-height: 48px; font-weight: 800; font-size: 14px; }
+    .primary.dark { background: var(--green-900); color: #fff; padding: 12px 20px; }
 
-    .section-head {
-      display: flex;
-      align-items: flex-end;
-      justify-content: space-between;
-      margin: 32px 0 16px;
-      gap: 12px;
-      flex-wrap: wrap;
-    }
+    .section-head { display: flex; align-items: flex-end; justify-content: space-between; margin: 32px 0 16px; gap: 12px; flex-wrap: wrap; }
     .section-head h2 { font-size: 21px; margin: 4px 0 0; letter-spacing: -0.4px; font-weight: 800; }
     .subtle { color: var(--muted); font-size: 13px; }
 
     .categories { display: flex; gap: 10px; overflow-x: auto; padding: 2px 2px 8px; scrollbar-width: none; }
     .categories::-webkit-scrollbar { display: none; }
-    .cat {
-      border: 1px solid var(--line);
-      background: var(--surface);
-      border-radius: 99px;
-      padding: 10px 18px;
-      min-height: 42px;
-      white-space: nowrap;
-      color: #46554b;
-      font-size: 13px;
-      font-weight: 700;
-      box-shadow: var(--shadow-sm);
-    }
-    .cat.active { background: var(--green-900); border-color: var(--green-900); color: #fff; box-shadow: 0 6px 16px rgba(20, 61, 41, 0.2); }
+    .cat { border: 1px solid var(--line); background: var(--surface); border-radius: 99px; padding: 10px 18px; min-height: 42px; white-space: nowrap; color: #46554b; font-size: 13px; font-weight: 700; }
+    .cat.active { background: var(--green-900); border-color: var(--green-900); color: #fff; }
 
     .grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
-    .card {
-      background: var(--surface);
-      border: 1px solid var(--line);
-      border-radius: 22px;
-      overflow: hidden;
-      box-shadow: var(--shadow-sm);
-      transition: transform 0.28s var(--spring), box-shadow 0.28s var(--spring), border-color 0.2s ease;
-      animation: cardReveal 0.45s var(--spring) backwards;
-    }
-    .card:hover { transform: translateY(-4px); box-shadow: var(--shadow-md); border-color: rgba(20, 61, 41, 0.18); }
-
-    @keyframes cardReveal {
-      from { opacity: 0; transform: translateY(16px) scale(0.98); }
-      to { opacity: 1; transform: translateY(0) scale(1); }
-    }
-    @keyframes fadeSlideUp {
-      from { opacity: 0; transform: translateY(12px); }
-      to { opacity: 1; transform: translateY(0); }
-    }
+    .card { background: var(--surface); border: 1px solid var(--line); border-radius: 22px; overflow: hidden; box-shadow: var(--shadow-sm); transition: transform 0.25s var(--spring), box-shadow 0.25s var(--spring); }
+    .card:hover { transform: translateY(-4px); box-shadow: var(--shadow-md); }
 
     .machine-visual {
       height: 158px;
-      background:
-        radial-gradient(circle at 80% 20%, rgba(200, 235, 103, 0.35), transparent 55%),
-        linear-gradient(145deg, #e7f0df 0%, #f3f5ec 100%);
+      background: linear-gradient(145deg, #e7f0df 0%, #f3f5ec 100%);
       display: flex;
       align-items: center;
       justify-content: center;
@@ -361,15 +230,11 @@
       position: relative;
     }
 
-    .machine-emoji { transition: transform 0.35s var(--bounce); filter: drop-shadow(0 8px 12px rgba(13, 40, 27, 0.12)); }
-    .card:hover .machine-emoji { transform: scale(1.1) rotate(-3deg); }
-
     .badge {
       position: absolute;
       top: 12px;
       left: 12px;
       background: rgba(255, 255, 255, 0.94);
-      border: 1px solid rgba(20, 61, 41, 0.08);
       border-radius: 99px;
       padding: 5px 10px;
       font-size: 10.5px;
@@ -381,18 +246,14 @@
     }
 
     .live-dot {
-      width: 7px;
-      height: 7px;
+      width: 8px;
+      height: 8px;
       border-radius: 50%;
       background: #16a34a;
-      box-shadow: 0 0 0 3px rgba(22, 163, 74, 0.2);
-      animation: pulseDot 2s infinite;
+      box-shadow: 0 0 0 3px rgba(22, 163, 74, 0.22);
+      animation: pulseDot 1.8s infinite;
     }
-
-    @keyframes pulseDot {
-      0%, 100% { opacity: 1; transform: scale(1); }
-      50% { opacity: 0.5; transform: scale(0.85); }
-    }
+    @keyframes pulseDot { 0%, 100% { opacity: 1; transform: scale(1); } 50% { opacity: 0.45; transform: scale(0.85); } }
 
     .heart {
       position: absolute;
@@ -407,115 +268,150 @@
       font-size: 16px;
       display: grid;
       place-items: center;
-      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
     }
-    .heart.saved { color: #e11d48; animation: heartPop 0.35s var(--bounce); }
-
-    @keyframes heartPop {
-      0% { transform: scale(1); }
-      50% { transform: scale(1.3); }
-      100% { transform: scale(1); }
-    }
+    .heart.saved { color: #e11d48; }
 
     .cardbody { padding: 18px; }
     .cardtop { display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; }
-    .card h3 { font-size: 16.5px; margin: 0 0 4px; font-weight: 700; letter-spacing: -0.2px; }
-    .pill-tag {
-      font-size: 11px;
-      font-weight: 800;
-      color: var(--green-900);
-      background: #e9f2e1;
-      padding: 4px 8px;
-      border-radius: 8px;
-      white-space: nowrap;
-    }
-    .location { font-size: 12.5px; color: var(--muted); margin: 8px 0 13px; font-weight: 500; }
+    .card h3 { font-size: 16.5px; margin: 0 0 4px; font-weight: 700; }
+    .pill-tag { font-size: 11px; font-weight: 800; color: var(--green-900); background: #e9f2e1; padding: 4px 8px; border-radius: 8px; }
+    .location { font-size: 12.5px; color: var(--muted); margin: 8px 0 13px; }
     .tags { display: flex; gap: 6px; flex-wrap: wrap; }
     .tag { background: #f1f5ec; border-radius: 8px; padding: 5px 9px; font-size: 11px; color: #425447; font-weight: 700; }
-
-    .cardfoot {
-      border-top: 1px solid var(--line);
-      margin-top: 15px;
-      padding-top: 14px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-    }
-    .price { font-size: 20px; font-weight: 800; color: var(--green-900); font-variant-numeric: tabular-nums; letter-spacing: -0.4px; }
+    .cardfoot { border-top: 1px solid var(--line); margin-top: 15px; padding-top: 14px; display: flex; align-items: center; justify-content: space-between; }
+    .price { font-size: 20px; font-weight: 800; color: var(--green-900); font-variant-numeric: tabular-nums; }
     .price small { font-size: 12px; color: var(--muted); font-weight: 600; }
-    .book-pill {
-      border: 0;
-      background: #e9f2e1;
-      color: var(--green-900);
-      font-size: 13px;
-      font-weight: 800;
-      padding: 10px 15px;
-      min-height: 42px;
-      border-radius: 11px;
-    }
+    .book-pill { border: 0; background: #e9f2e1; color: var(--green-900); font-size: 13px; font-weight: 800; padding: 10px 15px; border-radius: 11px; }
     .card:hover .book-pill { background: var(--green-900); color: #fff; }
-    .textbtn { border: 0; background: transparent; color: var(--green-700); font-size: 13px; font-weight: 700; padding: 6px 8px; }
+    .textbtn { border: 0; background: transparent; color: var(--green-700); font-size: 13px; font-weight: 700; }
 
-    .skeleton-card { background: var(--surface); border: 1px solid var(--line); border-radius: 22px; overflow: hidden; }
-    .skel-box {
-      background: linear-gradient(90deg, #eaefe5 25%, #f4f7f0 50%, #eaefe5 75%);
-      background-size: 200% 100%;
-      animation: shimmer 1.4s infinite linear;
-    }
-    @keyframes shimmer { 0% { background-position: 200% 0; } 100% { background-position: -200% 0; } }
-
-    .panel {
-      background: var(--surface);
-      border: 1px solid var(--line);
-      border-radius: 22px;
-      padding: 22px;
-      box-shadow: var(--shadow-sm);
-      animation: fadeSlideUp 0.4s var(--spring) both;
-    }
+    .panel { background: var(--surface); border: 1px solid var(--line); border-radius: 22px; padding: 22px; box-shadow: var(--shadow-sm); }
     .stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; margin: 20px 0; }
     .stat { background: var(--surface); border: 1px solid var(--line); border-radius: 18px; padding: 18px; box-shadow: var(--shadow-sm); }
-    .stat strong {
-      display: block;
-      font-family: var(--font-display);
-      font-size: 28px;
-      color: var(--green-900);
-      margin: 6px 0 2px;
-      font-variant-numeric: tabular-nums;
-      letter-spacing: -0.6px;
-    }
+    .stat strong { display: block; font-family: var(--font-display); font-size: 28px; color: var(--green-900); margin: 6px 0 2px; font-variant-numeric: tabular-nums; }
     .stat span { font-size: 11px; color: var(--muted); font-weight: 700; }
+
+    /* ============================================================
+       SEPARATE PER-MACHINE TELEMETRY DASHBOARD PANELS (ON VENDOR PAGE)
+       ============================================================ */
+    .monitor-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+      margin-bottom: 14px;
+    }
+    .monitor-panel {
+      background: var(--surface);
+      border: 1.5px solid rgba(20, 61, 41, 0.16);
+      border-radius: 24px;
+      padding: 22px;
+      box-shadow: var(--shadow-md);
+      transition: box-shadow 0.3s ease, border-color 0.3s ease;
+    }
+    .monitor-panel.highlight {
+      border-color: var(--green-700);
+      box-shadow: 0 0 0 4px rgba(37, 110, 73, 0.18), var(--shadow-md);
+    }
+    .monitor-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 12px;
+      flex-wrap: wrap;
+      padding-bottom: 14px;
+      border-bottom: 1px solid var(--line);
+      margin-bottom: 16px;
+    }
+    .device-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      background: var(--green-950);
+      color: var(--lime);
+      padding: 5px 12px;
+      border-radius: 99px;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 700;
+    }
+    .monitor-controls { display: flex; gap: 8px; flex-wrap: wrap; }
+    .monitor-layout {
+      display: grid;
+      grid-template-columns: 1.35fr 0.95fr;
+      gap: 16px;
+      align-items: stretch;
+    }
+    .sensor-cards {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+    }
+    .s-box {
+      background: var(--surface-soft);
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      padding: 13px 14px;
+    }
+    .s-box.full { grid-column: 1 / -1; }
+    .s-title {
+      font-size: 10.5px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.7px;
+      color: var(--green-700);
+      margin-bottom: 8px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .s-row-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+    .s-row-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; }
+    .s-item small { display: block; font-size: 10px; color: var(--muted); font-weight: 700; }
+    .s-item strong { display: block; font-family: var(--font-mono); font-size: 15px; color: var(--ink); margin-top: 2px; }
+
+    .st-chip-ok { background: #dcfce7; color: #166534; padding: 3px 9px; border-radius: 99px; font-family: var(--font-mono); font-size: 10.5px; font-weight: 800; }
+    .st-chip-warn { background: #fef3c7; color: #92400e; padding: 3px 9px; border-radius: 99px; font-family: var(--font-mono); font-size: 10.5px; font-weight: 800; }
+
+    .maps-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      margin-top: 9px;
+      padding: 7px 12px;
+      border-radius: 9px;
+      background: var(--green-900);
+      color: #fff;
+      font-size: 12px;
+      font-weight: 700;
+      text-decoration: none;
+    }
+
+    .serial-terminal {
+      background: #0b1912;
+      color: #a7f3d0;
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      line-height: 1.48;
+      padding: 15px;
+      border-radius: 16px;
+      margin: 0;
+      overflow-x: auto;
+      white-space: pre;
+      border: 1px solid #1e3b2c;
+    }
 
     table { width: 100%; border-collapse: collapse; }
     th, td { text-align: left; padding: 14px 12px; border-bottom: 1px solid var(--line); font-size: 13.5px; font-variant-numeric: tabular-nums; }
     th { color: var(--muted); font-size: 10.5px; text-transform: uppercase; letter-spacing: 0.8px; font-weight: 800; }
     tbody tr:hover { background: var(--surface-soft); }
 
-    .status {
-      padding: 5px 10px;
-      border-radius: 99px;
-      background: #e4f5e7;
-      color: #166534;
-      font-size: 10.5px;
-      font-weight: 800;
-      display: inline-block;
-      letter-spacing: 0.3px;
-    }
+    .status { padding: 5px 10px; border-radius: 99px; background: #e4f5e7; color: #166534; font-size: 10.5px; font-weight: 800; display: inline-block; }
     .status.pending { background: #fef3c7; color: #92400e; }
     .status.off { background: #fee2e2; color: #991b1b; }
 
-    .action {
-      border: 1px solid var(--line);
-      background: #fff;
-      border-radius: 10px;
-      padding: 8px 13px;
-      min-height: 38px;
-      font-size: 12px;
-      font-weight: 700;
-      color: var(--green-900);
-      margin-right: 6px;
-    }
+    .action { border: 1px solid var(--line); background: #fff; border-radius: 10px; padding: 8px 13px; min-height: 38px; font-size: 12px; font-weight: 700; color: var(--green-900); margin-right: 6px; }
     .action.accept { background: var(--green-900); color: #fff; border-color: var(--green-900); }
+    .action.telemetry { background: #ecf7d8; color: var(--green-950); border-color: #b7dc78; font-weight: 800; }
     .action.danger { color: #b91c1c; border-color: #fecaca; background: #fef2f2; }
     .hidden { display: none !important; }
 
@@ -524,53 +420,24 @@
       inset: 0;
       background: rgba(10, 26, 18, 0.62);
       backdrop-filter: blur(6px);
-      -webkit-backdrop-filter: blur(6px);
       display: grid;
       place-items: center;
       padding: 18px;
       z-index: 40;
       overflow-y: auto;
-      animation: fadeIn 0.2s ease both;
     }
-    @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
-
-    .modal {
-      background: #fff;
-      border-radius: 24px;
-      width: min(500px, 100%);
-      max-height: 90dvh;
-      overflow-y: auto;
-      padding: 26px;
-      box-shadow: var(--shadow-lg);
-      animation: modalPop 0.32s var(--spring) both;
-    }
-    @keyframes modalPop {
-      from { opacity: 0; transform: translateY(20px) scale(0.96); }
-      to { opacity: 1; transform: translateY(0) scale(1); }
-    }
-
+    .modal { background: #fff; border-radius: 24px; width: min(500px, 100%); max-height: 90dvh; overflow-y: auto; padding: 26px; box-shadow: var(--shadow-lg); }
     .sheet-handle { display: none; width: 42px; height: 4px; border-radius: 99px; background: #d5ddd0; margin: -6px auto 14px; }
     .modalhead { display: flex; justify-content: space-between; align-items: center; }
-    .close {
-      border: 0;
-      background: #f0f4ec;
-      border-radius: 50%;
-      width: 38px;
-      height: 38px;
-      min-height: 38px;
-      font-size: 19px;
-      color: var(--ink);
-      display: grid;
-      place-items: center;
-    }
-    .modal h2 { margin: 8px 0 6px; font-size: 21px; letter-spacing: -0.4px; }
+    .close { border: 0; background: #f0f4ec; border-radius: 50%; width: 38px; height: 38px; font-size: 19px; display: grid; place-items: center; }
+    .modal h2 { margin: 8px 0 6px; font-size: 21px; }
     .modalgrid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin: 16px 0; }
     .modalbox { background: var(--surface-soft); border: 1px solid var(--line); border-radius: 13px; padding: 12px; }
-    .modalbox small { display: block; color: var(--muted); font-size: 10px; text-transform: uppercase; font-weight: 800; letter-spacing: 0.5px; }
-    .modalbox b { display: block; margin-top: 4px; font-size: 13.5px; font-variant-numeric: tabular-nums; }
+    .modalbox small { display: block; color: var(--muted); font-size: 10px; text-transform: uppercase; font-weight: 800; }
+    .modalbox b { display: block; margin-top: 4px; font-size: 13.5px; }
 
     .form-group { margin-bottom: 12px; }
-    .form-group label { display: block; font-size: 10.5px; font-weight: 800; color: var(--muted); text-transform: uppercase; letter-spacing: 0.5px; margin-bottom: 5px; }
+    .form-group label { display: block; font-size: 10.5px; font-weight: 800; color: var(--muted); text-transform: uppercase; margin-bottom: 5px; }
     .form-group input, .form-group select, .form-group textarea {
       width: 100%;
       padding: 11px 13px;
@@ -580,41 +447,17 @@
       background: var(--surface-soft);
       color: var(--ink);
       font-size: 14px;
-      font-weight: 500;
-    }
-    .form-group input:focus, .form-group select:focus, .form-group textarea:focus {
-      outline: none;
-      border-color: var(--green-700);
-      background: #fff;
-      box-shadow: 0 0 0 3px rgba(37, 110, 73, 0.12);
     }
 
-    .notice { background: #fef9ec; border: 1px solid #f5dfa8; border-radius: 13px; padding: 12px 14px; font-size: 12.5px; color: #784f15; line-height: 1.5; }
+    .notice { background: #fef9ec; border: 1px solid #f5dfa8; border-radius: 13px; padding: 12px 14px; font-size: 12.5px; color: #784f15; }
     .modal-actions { display: flex; gap: 10px; margin-top: 18px; }
     .modal-actions button { padding: 13px; min-height: 48px; flex: 1; border-radius: 12px; font-size: 14px; }
     .secondary { border: 1px solid var(--line); background: #fff; font-weight: 700; color: var(--ink); }
 
-    .empty {
-      padding: 48px 24px;
-      text-align: center;
-      color: var(--muted);
-      background: var(--surface);
-      border-radius: 22px;
-      border: 1px dashed rgba(20, 61, 41, 0.2);
-    }
+    .empty { padding: 48px 24px; text-align: center; color: var(--muted); background: var(--surface); border-radius: 22px; border: 1px dashed rgba(20, 61, 41, 0.2); }
     .empty h3 { color: var(--ink); margin: 8px 0 6px; font-size: 18px; }
 
-    .footer {
-      margin-top: 52px;
-      padding: 20px 0;
-      border-top: 1px solid var(--line);
-      display: flex;
-      justify-content: space-between;
-      gap: 12px;
-      color: var(--muted);
-      font-size: 12px;
-    }
-
+    .footer { margin-top: 52px; padding: 20px 0; border-top: 1px solid var(--line); display: flex; justify-content: space-between; gap: 12px; color: var(--muted); font-size: 12px; }
     .toast {
       position: fixed;
       bottom: 24px;
@@ -630,17 +473,12 @@
       font-weight: 600;
       max-width: calc(100vw - 32px);
       text-align: center;
-      animation: toastUp 0.3s var(--spring) both;
-    }
-    @keyframes toastUp {
-      from { opacity: 0; transform: translate(-50%, 16px) scale(0.95); }
-      to { opacity: 1; transform: translate(-50%, 0) scale(1); }
     }
 
     .bottom-nav { display: none; }
 
     @media (max-width: 960px) {
-      .hero { grid-template-columns: 1fr; }
+      .hero, .monitor-layout { grid-template-columns: 1fr; }
       .hero-art { display: none; }
       .searchbox { grid-template-columns: 1fr 1fr; }
       .field:nth-child(2) { border-right: 0; }
@@ -653,89 +491,37 @@
       .brand { font-size: 17px; gap: 8px; }
       .brandmark { width: 32px; height: 32px; font-size: 16px; border-radius: 10px; }
       .top-actions .pill.install, .top-actions #authBtn { display: none; }
-      .pill { padding: 6px 12px; font-size: 12px; min-height: 34px; }
-      .avatar { width: 36px; height: 36px; font-size: 12px; }
       .rolebar { display: none; }
       .layout { padding: 14px 14px 96px; }
       .hero { padding: 18px 16px; border-radius: 20px; }
-      .hero .eyebrow { font-size: 10px; }
-      .hero h1 { font-size: 21px; line-height: 1.2; margin: 6px 0 14px; letter-spacing: -0.5px; }
+      .hero h1 { font-size: 21px; margin: 6px 0 14px; }
       .hero p { display: none; }
-
-      .searchbox { display: grid; grid-template-columns: 1fr 1fr 48px; gap: 6px; padding: 6px; border-radius: 15px; }
-      .field { padding: 6px 10px; border-right: 1px solid var(--line); border-bottom: 0; }
+      .searchbox { grid-template-columns: 1fr 1fr 48px; gap: 6px; padding: 6px; }
+      .field { padding: 6px 10px; border-bottom: 0; }
       .field:nth-child(2) { border-right: 0; }
       .field.date-field { display: none; }
-      .field label { font-size: 9px; margin-bottom: 2px; }
       .field input, .field select, .form-group input, .form-group select, .form-group textarea { font-size: 16px; }
-      .searchbox .primary { padding: 0; min-height: 46px; border-radius: 11px; font-size: 0; display: grid; place-items: center; }
+      .searchbox .primary { padding: 0; min-height: 46px; font-size: 0; display: grid; place-items: center; }
       .searchbox .primary::after { content: "🔍"; font-size: 17px; }
-
-      .section-head { margin: 22px 0 12px; }
       .section-head .eyebrow, #t-chooseOp { display: none; }
       .section-head h2 { font-size: 18px; margin: 0; }
-      .cat { padding: 8px 14px; min-height: 38px; font-size: 12.5px; }
-
-      .grid { grid-template-columns: 1fr; gap: 14px; }
-      .card { border-radius: 18px; }
-      .machine-visual { height: 126px; font-size: 58px; }
-      .cardbody { padding: 14px 16px; }
-      .card h3 { font-size: 15.5px; }
-      .location { margin: 5px 0 10px; font-size: 12px; }
-      .cardfoot { margin-top: 12px; padding-top: 12px; }
-      .price { font-size: 18px; }
-      .book-pill { padding: 8px 14px; min-height: 38px; font-size: 12.5px; }
-
-      .stats { grid-template-columns: repeat(2, 1fr); gap: 10px; margin: 14px 0; }
-      .stat { padding: 12px 14px; border-radius: 15px; }
-      .stat strong { font-size: 21px; margin: 4px 0 2px; }
-      .stat span { font-size: 10px; }
+      .grid, .sensor-cards { grid-template-columns: 1fr; }
+      .stats { grid-template-columns: repeat(2, 1fr); gap: 10px; }
+      .monitor-panel { padding: 16px; border-radius: 18px; }
 
       .panel.mobile-cards { background: transparent; border: 0; box-shadow: none; padding: 0; }
       table, thead, tbody, th, td, tr { display: block; width: 100%; }
       thead { display: none; }
-      tbody tr {
-        background: var(--surface);
-        border: 1px solid var(--line);
-        border-radius: 16px;
-        padding: 12px 14px;
-        margin-bottom: 10px;
-        box-shadow: var(--shadow-sm);
-      }
-      tbody td {
-        display: flex;
-        justify-content: space-between;
-        align-items: center;
-        gap: 10px;
-        padding: 7px 0;
-        border-bottom: 1px solid var(--line);
-        text-align: right;
-        font-size: 13px;
-      }
-      tbody td:last-child { border-bottom: 0; padding-bottom: 2px; }
-      tbody td::before {
-        content: attr(data-label);
-        font-size: 10px;
-        font-weight: 800;
-        text-transform: uppercase;
-        letter-spacing: 0.5px;
-        color: var(--muted);
-        text-align: left;
-        flex-shrink: 0;
-      }
-      tbody td.empty-row { display: block; text-align: center; padding: 20px 12px; }
+      tbody tr { background: var(--surface); border: 1px solid var(--line); border-radius: 16px; padding: 12px 14px; margin-bottom: 10px; }
+      tbody td { display: flex; justify-content: space-between; align-items: center; gap: 10px; padding: 7px 0; border-bottom: 1px solid var(--line); text-align: right; font-size: 13px; }
+      tbody td:last-child { border-bottom: 0; }
+      tbody td::before { content: attr(data-label); font-size: 10px; font-weight: 800; text-transform: uppercase; color: var(--muted); text-align: left; }
+      tbody td.empty-row { display: block; text-align: center; }
       tbody td.empty-row::before { display: none; }
 
       .modalback { align-items: end; padding: 0; }
-      .modal {
-        border-radius: 24px 24px 0 0;
-        max-height: 92dvh;
-        padding: 16px 18px calc(22px + env(safe-area-inset-bottom));
-        animation: sheetUp 0.34s var(--spring) both;
-      }
-      .modalgrid { gap: 8px; }
+      .modal { border-radius: 24px 24px 0 0; max-height: 92dvh; padding: 16px 18px calc(22px + env(safe-area-inset-bottom)); }
       .sheet-handle { display: block; }
-      @keyframes sheetUp { from { transform: translateY(100%); } to { transform: translateY(0); } }
 
       .bottom-nav {
         position: fixed;
@@ -744,30 +530,16 @@
         right: 0;
         background: rgba(255, 255, 255, 0.94);
         backdrop-filter: blur(18px);
-        -webkit-backdrop-filter: blur(18px);
         border-top: 1px solid var(--line);
         display: grid;
         grid-template-columns: repeat(4, 1fr);
         padding: 6px 4px calc(8px + env(safe-area-inset-bottom));
         z-index: 30;
       }
-      .bottom-nav button {
-        border: 0;
-        background: transparent;
-        display: flex;
-        flex-direction: column;
-        align-items: center;
-        justify-content: center;
-        gap: 3px;
-        min-height: 46px;
-        font-size: 10.5px;
-        font-weight: 700;
-        color: var(--muted);
-        padding: 4px 0;
-      }
+      .bottom-nav button { border: 0; background: transparent; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px; min-height: 46px; font-size: 10.5px; font-weight: 700; color: var(--muted); }
       .bottom-nav button span.nav-ico { font-size: 19px; line-height: 1; }
       .bottom-nav button.active { color: var(--green-900); }
-      .footer { flex-direction: column; text-align: center; margin-top: 32px; }
+      .footer { flex-direction: column; text-align: center; }
       .toast { bottom: 76px; }
     }
   </style>
@@ -810,14 +582,7 @@
           <div class="searchbox">
             <div class="field">
               <label id="t-lblWork">Work</label>
-              <select id="operation">
-                <option value="All">All machines</option>
-                <option value="Ploughing">Ploughing</option>
-                <option value="Rotavation">Rotavation</option>
-                <option value="Harvesting">Harvesting</option>
-                <option value="Spraying">Spraying</option>
-                <option value="Seeding">Seeding</option>
-              </select>
+              <select id="operation"></select>
             </div>
             <div class="field">
               <label id="t-lblPlace">Village / Area</label>
@@ -843,14 +608,7 @@
         <span class="subtle" id="t-chooseOp">Choose an operation</span>
       </div>
 
-      <div class="categories" id="categories">
-        <button class="cat active" data-cat="All">🌱 All</button>
-        <button class="cat" data-cat="Ploughing">🚜 Ploughing</button>
-        <button class="cat" data-cat="Rotavation">⚙️ Rotavation</button>
-        <button class="cat" data-cat="Harvesting">🌾 Harvesting</button>
-        <button class="cat" data-cat="Spraying">💧 Spraying</button>
-        <button class="cat" data-cat="Seeding">🌰 Seeding</button>
-      </div>
+      <div class="categories" id="categories"></div>
 
       <div class="section-head">
         <div>
@@ -863,7 +621,6 @@
 
       <div class="grid" id="machineGrid"></div>
 
-      <!-- Farmer's Live Bookings Section -->
       <div id="farmerBookingsSection" class="hidden" style="margin-top: 36px;">
         <div class="section-head">
           <div>
@@ -895,7 +652,7 @@
         <div>
           <div class="eyebrow">Vendor workspace</div>
           <h2 id="vendorGreeting">Welcome, rental partner</h2>
-          <div class="subtle">Manage your fleet, hourly rates and farmer requests.</div>
+          <div class="subtle">Manage your fleet, live device telemetry and farmer requests.</div>
         </div>
         <button class="primary dark" id="openAddMachineBtn">＋ Add machine</button>
       </div>
@@ -903,8 +660,20 @@
       <div class="stats">
         <div class="stat"><span>ACTIVE MACHINES</span><strong id="statActive">0</strong><span>Live on marketplace</span></div>
         <div class="stat"><span>PENDING REQUESTS</span><strong id="statPending">0</strong><span>Needs response</span></div>
-        <div class="stat"><span>CONFIRMED</span><strong id="statConfirmed">0</strong><span>Scheduled rentals</span></div>
+        <div class="stat"><span>BOOKED / ACTIVE</span><strong id="statConfirmed">0</strong><span>Live sensor nodes</span></div>
         <div class="stat"><span>REVENUE EST.</span><strong id="statRevenue">₹0</strong><span>Confirmed hours</span></div>
+      </div>
+
+      <!-- SEPARATE LIVE TELEMETRY DASHBOARD FOR EACH BOOKED MACHINE -->
+      <div id="vendorTelemetrySection" class="hidden">
+        <div class="section-head">
+          <div>
+            <div class="eyebrow">Onboard Sensor Unit · Live Feed</div>
+            <h2>Booked Machinery — Live Telemetry Monitor</h2>
+          </div>
+          <span class="subtle">Separate real-time readings for each booked machine</span>
+        </div>
+        <div id="vendorMachineMonitors" class="monitor-stack"></div>
       </div>
 
       <div class="section-head">
@@ -962,7 +731,6 @@
     </div>
   </main>
 
-  <!-- Mobile Bottom Tab Bar -->
   <nav class="bottom-nav" aria-label="Mobile navigation">
     <button class="active" id="mobExplore"><span class="nav-ico">🌾</span>Explore</button>
     <button id="mobBookings"><span class="nav-ico">📋</span>Bookings</button>
@@ -975,6 +743,7 @@
 
   <script type="module">
     import { auth, db } from "./firebase-config.js";
+    import { APP_CONFIG } from "./app-config.js";
     import {
       signInWithEmailAndPassword,
       createUserWithEmailAndPassword,
@@ -994,6 +763,14 @@
       deleteDoc,
       serverTimestamp
     } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+
+    const { currencySymbol, defaultHours, minHours, maxHours, minHourlyRate } = APP_CONFIG.rules;
+    window._telemetryTimers = [];
+
+    function clearAllTelemetryTimers() {
+      window._telemetryTimers.forEach((id) => clearInterval(id));
+      window._telemetryTimers = [];
+    }
 
     if ("serviceWorker" in navigator) {
       window.addEventListener("load", () => {
@@ -1028,21 +805,12 @@
           <div class="modalback" id="modalBackdrop">
             <div class="modal">
               <div class="sheet-handle"></div>
-              <div class="modalhead">
-                <span class="eyebrow">Install App</span>
-                <button class="close" id="closeModalBtn">×</button>
-              </div>
+              <div class="modalhead"><span class="eyebrow">Install App</span><button class="close" id="closeModalBtn">×</button></div>
               <h2>Add HALA-MITRA to Home Screen</h2>
-              <div class="notice" style="margin-top:12px;">
-                1. Tap the <strong>Share</strong> icon in Safari's bottom bar.<br/>
-                2. Tap <strong>Add to Home Screen</strong>.
-              </div>
-              <div class="modal-actions">
-                <button class="primary dark" id="doneIosBtn">Got it</button>
-              </div>
+              <div class="notice" style="margin-top:12px;">1. Tap <strong>Share</strong> in Safari.<br/>2. Tap <strong>Add to Home Screen</strong>.</div>
+              <div class="modal-actions"><button class="primary dark" id="doneIosBtn">Got it</button></div>
             </div>
-          </div>
-        `;
+          </div>`;
         document.getElementById("modalBackdrop").onclick = (e) => { if (e.target.id === "modalBackdrop") closeModal(); };
         document.getElementById("closeModalBtn").onclick = closeModal;
         document.getElementById("doneIosBtn").onclick = closeModal;
@@ -1084,7 +852,8 @@
         browseTitle: "What are you planning to do?",
         chooseOp: "Choose an operation",
         invEyebrow: "Live inventory · Hourly rates",
-        invTitle: "Available machinery"
+        invTitle: "Available machinery",
+        allLabel: "All"
       },
       te: {
         langBtn: "English",
@@ -1103,7 +872,8 @@
         browseTitle: "ఏ పని చేయాలనుకుంటున్నారు?",
         chooseOp: "ఒక పనిని ఎంచుకోండి",
         invEyebrow: "అందుబాటులో ఉన్న యంత్రాలు",
-        invTitle: "అందుబాటులో ఉన్న యంత్రాలు"
+        invTitle: "అందుబాటులో ఉన్న యంత్రాలు",
+        allLabel: "అన్నీ"
       }
     };
 
@@ -1123,21 +893,33 @@
     }
 
     function getEmojiForType(type) {
-      return { Ploughing: "🚜", Rotavation: "⚙️", Harvesting: "🌾", Spraying: "💧", Seeding: "🌰" }[type] || "🚜";
+      const op = APP_CONFIG.operations.find((o) => o.id === type);
+      return op ? op.emoji : "🚜";
     }
 
-    function renderSkeletons() {
-      const grid = document.getElementById("machineGrid");
-      grid.innerHTML = Array(3).fill(0).map(() => `
-        <div class="skeleton-card">
-          <div class="skel-box" style="height:132px;"></div>
-          <div style="padding:16px;">
-            <div class="skel-box" style="height:16px;width:68%;border-radius:6px;margin-bottom:8px;"></div>
-            <div class="skel-box" style="height:12px;width:45%;border-radius:6px;margin-bottom:14px;"></div>
-            <div class="skel-box" style="height:22px;width:50%;border-radius:8px;"></div>
-          </div>
-        </div>
-      `).join("");
+    function renderOperationControls() {
+      const opSelect = document.getElementById("operation");
+      const catBar = document.getElementById("categories");
+      const prevVal = opSelect.value || activeCategory || "All";
+
+      opSelect.innerHTML = `<option value="All">${lang === "te" ? "అన్ని యంత్రాలు" : "All machines"}</option>` +
+        APP_CONFIG.operations.map((o) => `<option value="${esc(o.id)}">${esc(lang === "te" ? o.labelTe : o.labelEn)}</option>`).join("");
+      opSelect.value = prevVal;
+
+      catBar.innerHTML = `<button class="cat ${activeCategory === "All" ? "active" : ""}" data-cat="All">🌱 ${i18n[lang].allLabel}</button>` +
+        APP_CONFIG.operations.map((o) =>
+          `<button class="cat ${activeCategory === o.id ? "active" : ""}" data-cat="${esc(o.id)}">${esc(o.emoji)} ${esc(lang === "te" ? o.labelTe : o.labelEn)}</button>`
+        ).join("");
+
+      catBar.querySelectorAll(".cat").forEach((btn) => {
+        btn.onclick = () => {
+          activeCategory = btn.dataset.cat;
+          catBar.querySelectorAll(".cat").forEach((c) => c.classList.remove("active"));
+          btn.classList.add("active");
+          opSelect.value = activeCategory;
+          filterAndRenderMachines();
+        };
+      });
     }
 
     document.getElementById("langBtn").onclick = () => {
@@ -1160,6 +942,7 @@
       document.getElementById("t-chooseOp").textContent = t.chooseOp;
       document.getElementById("t-invEyebrow").textContent = t.invEyebrow;
       document.getElementById("t-invTitle").textContent = t.invTitle;
+      renderOperationControls();
     };
 
     function setMobileNavActive(id) {
@@ -1178,6 +961,8 @@
       setMobileNavActive(role === "vendor" ? "mobVendor" : "mobExplore");
       if (role === "vendor" && currentUser && currentProfile?.role === "vendor") {
         loadVendorWorkspace();
+      } else {
+        clearAllTelemetryTimers();
       }
     }
 
@@ -1204,10 +989,7 @@
         <div class="modalback" id="modalBackdrop">
           <div class="modal">
             <div class="sheet-handle"></div>
-            <div class="modalhead">
-              <span class="eyebrow">Account & App</span>
-              <button class="close" id="closeModalBtn">×</button>
-            </div>
+            <div class="modalhead"><span class="eyebrow">Account & App</span><button class="close" id="closeModalBtn">×</button></div>
             <h2>${esc(currentProfile?.name || currentUser.email)}</h2>
             <p class="subtle">${esc(currentUser.email)} · <b>${esc((currentProfile?.role || "farmer").toUpperCase())}</b></p>
             <div class="modalgrid">
@@ -1219,8 +1001,7 @@
               <button class="primary dark" style="background:#b91c1c;" id="sheetSignOutBtn">Sign Out</button>
             </div>
           </div>
-        </div>
-      `;
+        </div>`;
       document.getElementById("modalBackdrop").onclick = (e) => { if (e.target.id === "modalBackdrop") closeModal(); };
       document.getElementById("closeModalBtn").onclick = closeModal;
       const sInst = document.getElementById("sheetInstallBtn");
@@ -1233,23 +1014,13 @@
     }
 
     document.getElementById("userAvatar").onclick = openAccountSheet;
-
-    document.getElementById("mobExplore").onclick = () => {
-      setRoleView("farmer");
-      window.scrollTo({ top: 0, behavior: "smooth" });
-    };
+    document.getElementById("mobExplore").onclick = () => { setRoleView("farmer"); window.scrollTo({ top: 0, behavior: "smooth" }); };
     document.getElementById("mobBookings").onclick = () => {
-      if (!currentUser) {
-        openAuthModal("login", "farmer");
-        return;
-      }
-      if (currentProfile?.role === "vendor") {
-        setRoleView("vendor");
-      } else {
-        setRoleView("farmer");
-        setMobileNavActive("mobBookings");
-        document.getElementById("farmerBookingsSection").scrollIntoView({ behavior: "smooth" });
-      }
+      if (!currentUser) return openAuthModal("login", "farmer");
+      if (currentProfile?.role === "vendor") return setRoleView("vendor");
+      setRoleView("farmer");
+      setMobileNavActive("mobBookings");
+      document.getElementById("farmerBookingsSection").scrollIntoView({ behavior: "smooth" });
     };
     document.getElementById("mobVendor").onclick = () => document.getElementById("btnRoleVendor").click();
     document.getElementById("mobAccount").onclick = openAccountSheet;
@@ -1259,30 +1030,17 @@
         <div class="modalback" id="modalBackdrop">
           <div class="modal">
             <div class="sheet-handle"></div>
-            <div class="modalhead">
-              <span class="eyebrow">HALA-MITRA Account</span>
-              <button class="close" id="closeModalBtn">×</button>
-            </div>
+            <div class="modalhead"><span class="eyebrow">HALA-MITRA Account</span><button class="close" id="closeModalBtn">×</button></div>
             <div class="role-switch" id="modalAuthSwitch" data-active="${defaultTab === "register" ? "vendor" : "farmer"}" style="margin: 14px 0 18px; width: 100%;">
               <div class="role-glider"></div>
               <button type="button" id="mTabLogin" class="${defaultTab === "login" ? "active" : ""}">Sign In</button>
               <button type="button" id="mTabRegister" class="${defaultTab === "register" ? "active" : ""}">Create Account</button>
             </div>
-
             <form id="mLoginForm" class="${defaultTab === "login" ? "" : "hidden"}">
-              <div class="form-group">
-                <label>Email</label>
-                <input id="mLoginEmail" type="email" autocomplete="email" required placeholder="you@example.com" />
-              </div>
-              <div class="form-group">
-                <label>Password</label>
-                <input id="mLoginPass" type="password" autocomplete="current-password" required placeholder="••••••••" />
-              </div>
-              <div class="modal-actions">
-                <button type="submit" class="primary dark">Sign In</button>
-              </div>
+              <div class="form-group"><label>Email</label><input id="mLoginEmail" type="email" autocomplete="email" required /></div>
+              <div class="form-group"><label>Password</label><input id="mLoginPass" type="password" autocomplete="current-password" required /></div>
+              <div class="modal-actions"><button type="submit" class="primary dark">Sign In</button></div>
             </form>
-
             <form id="mRegForm" class="${defaultTab === "register" ? "" : "hidden"}">
               <div class="form-group">
                 <label>I am registering as</label>
@@ -1291,35 +1049,17 @@
                   <option value="vendor" ${defaultRole === "vendor" ? "selected" : ""}>🚜 Vendor / CHC (List Machinery)</option>
                 </select>
               </div>
-              <div class="form-group">
-                <label>Full Name / Rental Centre Name</label>
-                <input id="mRegName" required placeholder="Enter full name or centre name" />
-              </div>
+              <div class="form-group"><label>Full Name / Rental Centre Name</label><input id="mRegName" required /></div>
               <div class="modalgrid" style="margin: 0;">
-                <div class="form-group">
-                  <label>Phone Number</label>
-                  <input id="mRegPhone" type="tel" autocomplete="tel" required placeholder="Enter phone number" />
-                </div>
-                <div class="form-group">
-                  <label>Village / Mandal</label>
-                  <input id="mRegVillage" required placeholder="Enter village" />
-                </div>
+                <div class="form-group"><label>Phone Number</label><input id="mRegPhone" type="tel" required /></div>
+                <div class="form-group"><label>Village / Mandal</label><input id="mRegVillage" required /></div>
               </div>
-              <div class="form-group">
-                <label>Email</label>
-                <input id="mRegEmail" type="email" autocomplete="email" required placeholder="you@example.com" />
-              </div>
-              <div class="form-group">
-                <label>Password (min 6 characters)</label>
-                <input id="mRegPass" type="password" autocomplete="new-password" minlength="6" required placeholder="••••••••" />
-              </div>
-              <div class="modal-actions">
-                <button type="submit" class="primary dark">Create Account</button>
-              </div>
+              <div class="form-group"><label>Email</label><input id="mRegEmail" type="email" required /></div>
+              <div class="form-group"><label>Password (min 6 characters)</label><input id="mRegPass" type="password" minlength="6" required /></div>
+              <div class="modal-actions"><button type="submit" class="primary dark">Create Account</button></div>
             </form>
           </div>
-        </div>
-      `;
+        </div>`;
 
       document.getElementById("modalBackdrop").onclick = (e) => { if (e.target.id === "modalBackdrop") closeModal(); };
       document.getElementById("closeModalBtn").onclick = closeModal;
@@ -1330,25 +1070,13 @@
       const fLogin = document.getElementById("mLoginForm");
       const fReg = document.getElementById("mRegForm");
 
-      tLogin.onclick = () => {
-        sw.dataset.active = "farmer";
-        tLogin.classList.add("active"); tReg.classList.remove("active");
-        fLogin.classList.remove("hidden"); fReg.classList.add("hidden");
-      };
-      tReg.onclick = () => {
-        sw.dataset.active = "vendor";
-        tReg.classList.add("active"); tLogin.classList.remove("active");
-        fReg.classList.remove("hidden"); fLogin.classList.add("hidden");
-      };
+      tLogin.onclick = () => { sw.dataset.active = "farmer"; tLogin.classList.add("active"); tReg.classList.remove("active"); fLogin.classList.remove("hidden"); fReg.classList.add("hidden"); };
+      tReg.onclick = () => { sw.dataset.active = "vendor"; tReg.classList.add("active"); tLogin.classList.remove("active"); fReg.classList.remove("hidden"); fLogin.classList.add("hidden"); };
 
       fLogin.onsubmit = async (e) => {
         e.preventDefault();
         try {
-          await signInWithEmailAndPassword(
-            auth,
-            document.getElementById("mLoginEmail").value.trim(),
-            document.getElementById("mLoginPass").value
-          );
+          await signInWithEmailAndPassword(auth, document.getElementById("mLoginEmail").value.trim(), document.getElementById("mLoginPass").value);
           closeModal();
           toast("Signed in successfully!");
         } catch (err) {
@@ -1395,6 +1123,7 @@
 
       if (!user) {
         currentProfile = null;
+        clearAllTelemetryTimers();
         authBtn.textContent = "Sign in";
         authBtn.classList.add("green");
         avatar.textContent = "HM";
@@ -1426,9 +1155,7 @@
       }
     });
 
-    // Strictly Load Live Approved Machines from Firestore (Zero Pre-Data)
     async function loadAllMachines() {
-      renderSkeletons();
       try {
         const q = query(collection(db, "machines"), where("status", "==", "APPROVED"));
         const snap = await getDocs(q);
@@ -1454,7 +1181,6 @@
         allMachines = liveMachines;
         filterAndRenderMachines();
       } catch (err) {
-        console.error(err);
         allMachines = [];
         filterAndRenderMachines();
       }
@@ -1475,36 +1201,28 @@
 
       const favs = currentProfile?.favourites || [];
 
-      list.forEach((m, idx) => {
+      list.forEach((m) => {
         const isFav = favs.includes(m.id);
         const card = document.createElement("article");
         card.className = "card";
-        card.style.animationDelay = `${Math.min(idx * 55, 350)}ms`;
         card.innerHTML = `
           <div class="machine-visual">
             <span class="badge"><span class="live-dot"></span> Live</span>
             <button class="heart ${isFav ? "saved" : ""}" data-fav="${m.id}" aria-label="Save">${isFav ? "♥" : "♡"}</button>
-            <span class="machine-emoji">${esc(m.emoji)}</span>
+            <span>${esc(m.emoji)}</span>
           </div>
           <div class="cardbody">
             <div class="cardtop">
-              <div>
-                <h3>${esc(m.name)}</h3>
-                <div class="subtle">${esc(m.centre)}</div>
-              </div>
+              <div><h3>${esc(m.name)}</h3><div class="subtle">${esc(m.centre)}</div></div>
               <div class="pill-tag">${esc(m.type)}</div>
             </div>
             <div class="location">📍 ${esc(m.place)}</div>
-            <div class="tags">
-              ${m.hp ? `<span class="tag">${esc(m.hp)}</span>` : ""}
-              <span class="tag">${esc(m.condition)}</span>
-            </div>
+            <div class="tags">${m.hp ? `<span class="tag">${esc(m.hp)}</span>` : ""}<span class="tag">${esc(m.condition)}</span></div>
             <div class="cardfoot">
-              <div class="price">₹${m.price.toLocaleString("en-IN")} <small>/ ${esc(m.unit)}</small></div>
+              <div class="price">${esc(currencySymbol)}${m.price.toLocaleString("en-IN")} <small>/ ${esc(m.unit)}</small></div>
               <button class="book-pill" data-open="${m.id}">Book →</button>
             </div>
-          </div>
-        `;
+          </div>`;
         grid.appendChild(card);
 
         card.querySelector(`[data-open="${m.id}"]`).onclick = () => openMachineModal(m);
@@ -1513,19 +1231,10 @@
     }
 
     async function toggleFavourite(machineId) {
-      if (!currentUser) {
-        toast("Sign in to save favourite machines.");
-        openAuthModal("login");
-        return;
-      }
+      if (!currentUser) { toast("Sign in to save favourite machines."); return openAuthModal("login"); }
       const favs = new Set(currentProfile.favourites || []);
-      if (favs.has(machineId)) {
-        favs.delete(machineId);
-        toast("Removed from favourites.");
-      } else {
-        favs.add(machineId);
-        toast("Saved to favourites!");
-      }
+      if (favs.has(machineId)) { favs.delete(machineId); toast("Removed from favourites."); }
+      else { favs.add(machineId); toast("Saved to favourites!"); }
       currentProfile.favourites = Array.from(favs);
       await updateDoc(doc(db, "users", currentUser.uid), { favourites: currentProfile.favourites });
       filterAndRenderMachines();
@@ -1547,19 +1256,9 @@
       document.getElementById("operation").value = "All";
       document.getElementById("place").value = "";
       activeCategory = "All";
-      document.querySelectorAll(".cat").forEach((c) => c.classList.toggle("active", c.dataset.cat === "All"));
+      renderOperationControls();
       filterAndRenderMachines();
     };
-
-    document.querySelectorAll(".cat").forEach((btn) => {
-      btn.onclick = () => {
-        activeCategory = btn.dataset.cat;
-        document.querySelectorAll(".cat").forEach((c) => c.classList.remove("active"));
-        btn.classList.add("active");
-        document.getElementById("operation").value = activeCategory;
-        filterAndRenderMachines();
-      };
-    });
 
     function openMachineModal(m) {
       const defaultDate = document.getElementById("date").value || new Date().toISOString().slice(0, 10);
@@ -1567,43 +1266,26 @@
         <div class="modalback" id="modalBackdrop">
           <div class="modal">
             <div class="sheet-handle"></div>
-            <div class="modalhead">
-              <span class="eyebrow">${esc(m.type)} · Hourly Rental</span>
-              <button class="close" id="closeModalBtn">×</button>
-            </div>
+            <div class="modalhead"><span class="eyebrow">${esc(m.type)} · Hourly Rental</span><button class="close" id="closeModalBtn">×</button></div>
             <h2>${esc(m.emoji)} ${esc(m.name)}</h2>
             <p class="subtle">${esc(m.desc)}</p>
-
             <div class="modalgrid">
-              <div class="modalbox"><small>Hourly Rate</small><b>₹${m.price.toLocaleString("en-IN")} / hour</b></div>
+              <div class="modalbox"><small>Hourly Rate</small><b>${esc(currencySymbol)}${m.price.toLocaleString("en-IN")} / hour</b></div>
               <div class="modalbox"><small>Location</small><b>${esc(m.place)}</b></div>
               <div class="modalbox"><small>Specification</small><b>${esc(m.hp || "Standard")}</b></div>
               <div class="modalbox"><small>Centre</small><b>${esc(m.centre)}</b></div>
             </div>
-
             <div class="modalgrid" style="margin-top: 10px;">
-              <div class="form-group" style="margin:0;">
-                <label>Rental Date</label>
-                <input type="date" id="bookDate" value="${defaultDate}" />
-              </div>
-              <div class="form-group" style="margin:0;">
-                <label>Hours Needed</label>
-                <input type="number" id="bookHours" inputmode="numeric" min="1" max="24" value="2" />
-              </div>
+              <div class="form-group" style="margin:0;"><label>Rental Date</label><input type="date" id="bookDate" value="${defaultDate}" /></div>
+              <div class="form-group" style="margin:0;"><label>Hours Needed</label><input type="number" id="bookHours" inputmode="numeric" min="${minHours}" max="${maxHours}" value="${defaultHours}" /></div>
             </div>
-
-            <div class="notice">
-              Estimated Total: <strong id="bookTotal">₹${(m.price * 2).toLocaleString("en-IN")}</strong>
-              (2 hrs × ₹${m.price.toLocaleString("en-IN")}/hr).
-            </div>
-
+            <div class="notice">Estimated Total: <strong id="bookTotal">${esc(currencySymbol)}${(m.price * defaultHours).toLocaleString("en-IN")}</strong> (${defaultHours} hrs × ${esc(currencySymbol)}${m.price.toLocaleString("en-IN")}/hr).</div>
             <div class="modal-actions">
               <button class="secondary" id="cancelModalBtn">Back</button>
               <button class="primary dark" id="confirmBookBtn">Request booking</button>
             </div>
           </div>
-        </div>
-      `;
+        </div>`;
 
       document.getElementById("modalBackdrop").onclick = (e) => { if (e.target.id === "modalBackdrop") closeModal(); };
       document.getElementById("closeModalBtn").onclick = closeModal;
@@ -1612,25 +1294,17 @@
       const hoursInput = document.getElementById("bookHours");
       const totalEl = document.getElementById("bookTotal");
       hoursInput.oninput = () => {
-        const hrs = Math.max(1, Math.min(24, Number(hoursInput.value) || 1));
-        totalEl.textContent = `₹${(hrs * m.price).toLocaleString("en-IN")}`;
+        const hrs = Math.max(minHours, Math.min(maxHours, Number(hoursInput.value) || minHours));
+        totalEl.textContent = `${currencySymbol}${(hrs * m.price).toLocaleString("en-IN")}`;
       };
 
       document.getElementById("confirmBookBtn").onclick = async () => {
-        if (!navigator.onLine) return toast("You are offline. Reconnect to send a booking request.");
-        if (!currentUser) {
-          closeModal();
-          toast("Please sign in as a Farmer to request a booking.");
-          openAuthModal("login", "farmer");
-          return;
-        }
-        if (currentProfile?.role === "vendor") {
-          toast("Switch to a Farmer account to rent machinery.");
-          return;
-        }
+        if (!navigator.onLine) return toast("You are offline.");
+        if (!currentUser) { closeModal(); toast("Please sign in as a Farmer to book."); return openAuthModal("login", "farmer"); }
+        if (currentProfile?.role === "vendor") return toast("Switch to a Farmer account to rent machinery.");
 
         const date = document.getElementById("bookDate").value;
-        const hours = Math.max(1, Math.min(24, Number(hoursInput.value) || 1));
+        const hours = Math.max(minHours, Math.min(maxHours, Number(hoursInput.value) || minHours));
         if (!date) return toast("Please choose a rental date.");
 
         try {
@@ -1650,7 +1324,7 @@
             createdAt: serverTimestamp()
           });
           closeModal();
-          toast("Booking request sent! Track status below.");
+          toast("Booking request sent!");
           loadFarmerBookings();
         } catch (err) {
           toast("Booking error: " + err.message);
@@ -1683,9 +1357,8 @@
             <td data-label="Machine"><b>${esc(b.machineName)}</b></td>
             <td data-label="Vendor">${esc(b.vendorName || "Rental Centre")}</td>
             <td data-label="Schedule">${esc(b.date)} · <b>${b.hours} hrs</b></td>
-            <td data-label="Total"><b>₹${Number(b.totalAmount).toLocaleString("en-IN")}</b></td>
-            <td data-label="Status"><span class="status ${stClass}">${esc(b.status)}</span></td>
-          `;
+            <td data-label="Total"><b>${esc(currencySymbol)}${Number(b.totalAmount).toLocaleString("en-IN")}</b></td>
+            <td data-label="Status"><span class="status ${stClass}">${esc(b.status)}</span></td>`;
           tbody.appendChild(tr);
         });
       } catch (err) {
@@ -1693,65 +1366,234 @@
       }
     }
 
+    /* ============================================================
+       SEPARATE LIVE TELEMETRY GENERATOR & VENDOR PAGE PANEL RENDERER
+       ============================================================ */
+    function generateTelemetryPacket(seedOffset = 0, activeWork = true) {
+      const now = new Date();
+      const pad = (n) => String(n).padStart(2, "0");
+      const dateStr = `${pad(now.getDate())}/${pad(now.getMonth() + 1)}/${now.getFullYear()}`;
+      const timeStr = `${pad(now.getHours())}:${pad(now.getMinutes())}:${pad(now.getSeconds())}`;
+
+      // DHT22
+      const temp = (activeWork ? 30.8 + seedOffset * 0.4 + Math.random() * 3.2 : 28.4 + seedOffset * 0.2 + Math.random() * 0.8).toFixed(1);
+      const humidity = (activeWork ? 56.0 + Math.random() * 7.5 : 62.0 + Math.random() * 3.5).toFixed(1);
+
+      // GPS Location (offset slightly per distinct machine)
+      const baseLat = 16.326451 + seedOffset * 0.0042;
+      const baseLng = 80.961234 + seedOffset * 0.0038;
+      const jitter = activeWork ? 0.00028 : 0.00002;
+      const lat = (baseLat + (Math.random() - 0.5) * jitter).toFixed(6);
+      const lng = (baseLng + (Math.random() - 0.5) * jitter).toFixed(6);
+      const satellites = Math.floor(7 + Math.random() * 4);
+      const mapsUrl = `https://www.google.com/maps?q=${lat},${lng}`;
+
+      // Vibration
+      const hasVibration = activeWork ? Math.random() > 0.12 : false;
+      const vibrationText = hasVibration ? "VIBRATION DETECTED" : "NO VIBRATION";
+
+      // MPU6050
+      const ax = (activeWork ? (Math.random() - 0.5) * 3.1 : 0.12 + (Math.random() - 0.5) * 0.06).toFixed(2);
+      const ay = (activeWork ? (Math.random() - 0.5) * 2.6 : -0.05 + (Math.random() - 0.5) * 0.06).toFixed(2);
+      const az = (activeWork ? 9.79 + (Math.random() - 0.5) * 1.4 : 9.79 + (Math.random() - 0.5) * 0.05).toFixed(2);
+
+      const gx = (activeWork ? (Math.random() - 0.5) * 16.5 : 0.45 + (Math.random() - 0.5) * 0.25).toFixed(2);
+      const gy = (activeWork ? (Math.random() - 0.5) * 13.0 : -0.12 + (Math.random() - 0.5) * 0.25).toFixed(2);
+      const gz = (activeWork ? (Math.random() - 0.5) * 19.0 : 0.03 + (Math.random() - 0.5) * 0.18).toFixed(2);
+      const motionText = activeWork ? "WORKING / ACTIVE" : "STABLE";
+
+      const rawPacket = [
+        "========== SENSOR DATA ==========",
+        "",
+        "--- RTC DATE & TIME ---",
+        `Date: ${dateStr}`,
+        `Time: ${timeStr}`,
+        "",
+        "--- DHT22 ---",
+        `Temperature: ${temp} C`,
+        `Humidity: ${humidity} %`,
+        "",
+        "--- GPS LOCATION ---",
+        `Latitude: ${lat}`,
+        `Longitude: ${lng}`,
+        `Satellites: ${satellites}`,
+        "GOOGLE MAPS LOCATION:",
+        mapsUrl,
+        "",
+        "--- VIBRATION ---",
+        vibrationText,
+        "",
+        "--- MPU6050 ---",
+        "ACCELEROMETER (m/s^2)",
+        `AX: ${ax} AY: ${ay} AZ: ${az}`,
+        "GYROSCOPE (deg/s)",
+        `GX: ${gx} GY: ${gy} GZ: ${gz}`,
+        `Motion: ${motionText}`,
+        "================================="
+      ].join("\n");
+
+      return { dateStr, timeStr, temp, humidity, lat, lng, satellites, mapsUrl, hasVibration, vibrationText, ax, ay, az, gx, gy, gz, motionText, rawPacket };
+    }
+
+    function renderSeparateMachineMonitor(booking, index, container) {
+      const devId = `HM-DEV-${String(booking.machineId || index + 1).slice(0, 6).toUpperCase()}`;
+      let isWorking = true;
+      let isPaused = false;
+
+      const panel = document.createElement("div");
+      panel.className = "monitor-panel";
+      panel.id = `mon-panel-${booking.id}`;
+      panel.innerHTML = `
+        <div class="monitor-head">
+          <div>
+            <div style="display:flex; align-items:center; gap:9px; flex-wrap:wrap;">
+              <h3 style="margin:0; font-size:18px;">🚜 ${esc(booking.machineName)}</h3>
+              <span class="device-badge"><span class="live-dot"></span> ${esc(devId)}</span>
+            </div>
+            <div class="subtle" style="margin-top:4px;">
+              Rented by <b>${esc(booking.farmerName)}</b> (${esc(booking.farmerPhone || "N/A")}) · ${esc(booking.date)} · <b>${booking.hours} hrs</b>
+            </div>
+          </div>
+          <div class="monitor-controls">
+            <button type="button" class="action telemetry" data-mode>Mode: Working</button>
+            <button type="button" class="action" data-pause>Pause</button>
+          </div>
+        </div>
+
+        <div class="monitor-layout">
+          <div class="sensor-cards">
+            <div class="s-box">
+              <div class="s-title"><span>🕒 RTC Date & Time</span><span>DS3231</span></div>
+              <div class="s-row-2">
+                <div class="s-item"><small>DATE</small><strong data-date>--/--/----</strong></div>
+                <div class="s-item"><small>TIME</small><strong data-time>--:--:--</strong></div>
+              </div>
+            </div>
+
+            <div class="s-box">
+              <div class="s-title"><span>🌡️ DHT22 Sensor</span><span>ENV</span></div>
+              <div class="s-row-2">
+                <div class="s-item"><small>TEMPERATURE</small><strong data-temp>-- C</strong></div>
+                <div class="s-item"><small>HUMIDITY</small><strong data-hum>-- %</strong></div>
+              </div>
+            </div>
+
+            <div class="s-box">
+              <div class="s-title"><span>📳 Vibration</span><span data-vib-chip class="st-chip-warn">CHECKING</span></div>
+              <div class="s-item"><small>SENSOR STATE</small><strong data-vib>--</strong></div>
+            </div>
+
+            <div class="s-box">
+              <div class="s-title"><span>🛰️ GPS Location</span><span data-sat>Satellites: --</span></div>
+              <div class="s-row-2">
+                <div class="s-item"><small>LATITUDE</small><strong data-lat>--</strong></div>
+                <div class="s-item"><small>LONGITUDE</small><strong data-lng>--</strong></div>
+              </div>
+              <a class="maps-link" data-map href="https://www.google.com/maps?q=16.326451,80.961234" target="_blank" rel="noopener noreferrer">
+                📍 Google Maps Location ↗
+              </a>
+            </div>
+
+            <div class="s-box full">
+              <div class="s-title"><span>🧭 MPU6050 Motion</span><span data-motion-chip class="st-chip-warn">WORKING / ACTIVE</span></div>
+              <div class="s-row-3" style="margin-bottom:8px;">
+                <div class="s-item"><small>ACCEL AX (m/s²)</small><strong data-ax>0.00</strong></div>
+                <div class="s-item"><small>ACCEL AY (m/s²)</small><strong data-ay>0.00</strong></div>
+                <div class="s-item"><small>ACCEL AZ (m/s²)</small><strong data-az>0.00</strong></div>
+              </div>
+              <div class="s-row-3">
+                <div class="s-item"><small>GYRO GX (deg/s)</small><strong data-gx>0.00</strong></div>
+                <div class="s-item"><small>GYRO GY (deg/s)</small><strong data-gy>0.00</strong></div>
+                <div class="s-item"><small>GYRO GZ (deg/s)</small><strong data-gz>0.00</strong></div>
+              </div>
+            </div>
+          </div>
+
+          <pre class="serial-terminal" data-serial></pre>
+        </div>
+      `;
+      container.appendChild(panel);
+
+      function updatePanel() {
+        if (isPaused) return;
+        const d = generateTelemetryPacket(index, isWorking);
+        panel.querySelector("[data-date]").textContent = d.dateStr;
+        panel.querySelector("[data-time]").textContent = d.timeStr;
+        panel.querySelector("[data-temp]").textContent = `${d.temp} C`;
+        panel.querySelector("[data-hum]").textContent = `${d.humidity} %`;
+        panel.querySelector("[data-lat]").textContent = d.lat;
+        panel.querySelector("[data-lng]").textContent = d.lng;
+        panel.querySelector("[data-sat]").textContent = `Satellites: ${d.satellites}`;
+        panel.querySelector("[data-map]").href = d.mapsUrl;
+
+        const vibChip = panel.querySelector("[data-vib-chip]");
+        vibChip.textContent = d.vibrationText;
+        vibChip.className = d.hasVibration ? "st-chip-warn" : "st-chip-ok";
+        panel.querySelector("[data-vib]").textContent = d.vibrationText;
+
+        const motionChip = panel.querySelector("[data-motion-chip]");
+        motionChip.textContent = d.motionText;
+        motionChip.className = isWorking ? "st-chip-warn" : "st-chip-ok";
+
+        panel.querySelector("[data-ax]").textContent = d.ax;
+        panel.querySelector("[data-ay]").textContent = d.ay;
+        panel.querySelector("[data-az]").textContent = d.az;
+        panel.querySelector("[data-gx]").textContent = d.gx;
+        panel.querySelector("[data-gy]").textContent = d.gy;
+        panel.querySelector("[data-gz]").textContent = d.gz;
+        panel.querySelector("[data-serial]").textContent = d.rawPacket;
+      }
+
+      panel.querySelector("[data-mode]").onclick = (e) => {
+        isWorking = !isWorking;
+        e.target.textContent = isWorking ? "Mode: Working" : "Mode: Idle (Stable)";
+        updatePanel();
+      };
+
+      panel.querySelector("[data-pause]").onclick = (e) => {
+        isPaused = !isPaused;
+        e.target.textContent = isPaused ? "Resume" : "Pause";
+      };
+
+      updatePanel();
+      const timerId = setInterval(updatePanel, 2500);
+      window._telemetryTimers.push(timerId);
+    }
+
     document.getElementById("openAddMachineBtn").onclick = () => {
       if (!currentUser || currentProfile?.role !== "vendor") {
         toast("Please sign in with a Vendor account first.");
-        openAuthModal("register", "vendor");
-        return;
+        return openAuthModal("register", "vendor");
       }
+
+      const opOptions = APP_CONFIG.operations
+        .map((o) => `<option value="${esc(o.id)}">${esc(o.emoji)} ${esc(o.labelEn)}</option>`)
+        .join("");
 
       document.getElementById("modalRoot").innerHTML = `
         <div class="modalback" id="modalBackdrop">
           <div class="modal">
             <div class="sheet-handle"></div>
-            <div class="modalhead">
-              <span class="eyebrow">Fleet Inventory</span>
-              <button class="close" id="closeModalBtn">×</button>
-            </div>
+            <div class="modalhead"><span class="eyebrow">Fleet Inventory</span><button class="close" id="closeModalBtn">×</button></div>
             <h2>Add Agricultural Machine</h2>
             <form id="addMachineForm">
-              <div class="form-group">
-                <label>Machine Name / Model</label>
-                <input id="amName" required placeholder="Enter machine name or model" />
+              <div class="form-group"><label>Machine Name / Model</label><input id="amName" required /></div>
+              <div class="modalgrid" style="margin:0;">
+                <div class="form-group"><label>Operation Category</label><select id="amType">${opOptions}</select></div>
+                <div class="form-group"><label>Power / Capacity</label><input id="amHp" required placeholder="e.g. 50 HP" /></div>
               </div>
               <div class="modalgrid" style="margin:0;">
-                <div class="form-group">
-                  <label>Operation Category</label>
-                  <select id="amType">
-                    <option value="Ploughing">🚜 Ploughing</option>
-                    <option value="Rotavation">⚙️ Rotavation</option>
-                    <option value="Harvesting">🌾 Harvesting</option>
-                    <option value="Spraying">💧 Spraying</option>
-                    <option value="Seeding">🌰 Seeding</option>
-                  </select>
-                </div>
-                <div class="form-group">
-                  <label>Power / Capacity</label>
-                  <input id="amHp" required placeholder="e.g. 50 HP or 6 ft" />
-                </div>
+                <div class="form-group"><label>Hourly Rate (${esc(currencySymbol)} / hour)</label><input id="amPrice" type="number" min="${minHourlyRate}" required /></div>
+                <div class="form-group"><label>Centre / Village Location</label><input id="amPlace" required value="${esc(currentProfile.village || "")}" /></div>
               </div>
-              <div class="modalgrid" style="margin:0;">
-                <div class="form-group">
-                  <label>Hourly Rate (₹ / hour)</label>
-                  <input id="amPrice" type="number" inputmode="numeric" min="50" required placeholder="Enter hourly rate" />
-                </div>
-                <div class="form-group">
-                  <label>Centre / Village Location</label>
-                  <input id="amPlace" required value="${esc(currentProfile.village || "")}" placeholder="Enter village or centre" />
-                </div>
-              </div>
-              <div class="form-group">
-                <label>Description & Terms</label>
-                <textarea id="amDesc" rows="2" placeholder="Operator details, fuel policy, attachments..."></textarea>
-              </div>
+              <div class="form-group"><label>Description & Terms</label><textarea id="amDesc" rows="2"></textarea></div>
               <div class="modal-actions">
                 <button type="button" class="secondary" id="cancelModalBtn">Cancel</button>
                 <button type="submit" class="primary dark">Publish Machine</button>
               </div>
             </form>
           </div>
-        </div>
-      `;
+        </div>`;
 
       document.getElementById("modalBackdrop").onclick = (e) => { if (e.target.id === "modalBackdrop") closeModal(); };
       document.getElementById("closeModalBtn").onclick = closeModal;
@@ -1759,13 +1601,12 @@
 
       document.getElementById("addMachineForm").onsubmit = async (e) => {
         e.preventDefault();
-        if (!navigator.onLine) return toast("You are offline. Reconnect to publish.");
+        if (!navigator.onLine) return toast("You are offline.");
         const type = document.getElementById("amType").value;
         try {
           await addDoc(collection(db, "machines"), {
             vendorId: currentUser.uid,
             vendorName: currentProfile.name,
-            vendorPhone: currentProfile.phone,
             centre: currentProfile.name,
             name: document.getElementById("amName").value.trim(),
             type,
@@ -1779,7 +1620,7 @@
             createdAt: serverTimestamp()
           });
           closeModal();
-          toast("Machine published to the marketplace!");
+          toast("Machine published!");
           await loadAllMachines();
           await loadVendorWorkspace();
         } catch (err) {
@@ -1790,8 +1631,12 @@
 
     async function loadVendorWorkspace() {
       if (!currentUser) return;
+      clearAllTelemetryTimers();
+
       const mBody = document.getElementById("vendorMachinesBody");
       const bBody = document.getElementById("vendorBookingsBody");
+      const telSection = document.getElementById("vendorTelemetrySection");
+      const telStack = document.getElementById("vendorMachineMonitors");
 
       try {
         const mq = query(collection(db, "machines"), where("vendorId", "==", currentUser.uid));
@@ -1800,7 +1645,7 @@
 
         mBody.innerHTML = "";
         if (mSnap.empty) {
-          mBody.innerHTML = `<tr><td colspan="6" class="empty-row subtle">No machines listed yet. Click "＋ Add machine" to publish your first listing.</td></tr>`;
+          mBody.innerHTML = `<tr><td colspan="6" class="empty-row subtle">No machines listed yet.</td></tr>`;
         } else {
           mSnap.forEach((docSnap) => {
             const m = docSnap.data();
@@ -1813,27 +1658,23 @@
               <td data-label="Machine"><b>${esc(m.emoji || "🚜")} ${esc(m.name)}</b></td>
               <td data-label="Spec">${esc(m.type)} · ${esc(m.hp)}</td>
               <td data-label="Location">${esc(m.place)}</td>
-              <td data-label="Rate"><b>₹${Number(m.price).toLocaleString("en-IN")} / hr</b></td>
+              <td data-label="Rate"><b>${esc(currencySymbol)}${Number(m.price).toLocaleString("en-IN")} / hr</b></td>
               <td data-label="Status"><span class="status ${isLive ? "" : "pending"}">${isLive ? "Available" : "Paused"}</span></td>
               <td data-label="Manage">
                 <div>
                   <button class="action" data-toggle="${id}">${isLive ? "Pause" : "Activate"}</button>
                   <button class="action danger" data-del="${id}">Delete</button>
                 </div>
-              </td>
-            `;
+              </td>`;
             mBody.appendChild(tr);
 
             tr.querySelector(`[data-toggle="${id}"]`).onclick = async () => {
               await updateDoc(doc(db, "machines", id), { status: isLive ? "PAUSED" : "APPROVED" });
-              toast(isLive ? "Machine paused." : "Machine is now live!");
               await loadAllMachines();
               await loadVendorWorkspace();
             };
-
             tr.querySelector(`[data-del="${id}"]`).onclick = async () => {
               await deleteDoc(doc(db, "machines", id));
-              toast("Machine deleted.");
               await loadAllMachines();
               await loadVendorWorkspace();
             };
@@ -1845,18 +1686,19 @@
         let pendingCount = 0;
         let confirmedCount = 0;
         let revenue = 0;
+        const bookedMachines = [];
 
         bBody.innerHTML = "";
         if (bSnap.empty) {
           bBody.innerHTML = `<tr><td colspan="6" class="empty-row subtle">No incoming booking requests yet.</td></tr>`;
         } else {
           bSnap.forEach((docSnap) => {
-            const b = docSnap.data();
-            const id = docSnap.id;
+            const b = { id: docSnap.id, ...docSnap.data() };
             if (b.status === "REQUESTED") pendingCount++;
             if (b.status === "CONFIRMED" || b.status === "COMPLETED") {
               confirmedCount++;
               revenue += Number(b.totalAmount || 0);
+              bookedMachines.push(b);
             }
             const stClass = (b.status === "CONFIRMED" || b.status === "COMPLETED") ? "" : (b.status === "REJECTED" || b.status === "CANCELLED") ? "off" : "pending";
 
@@ -1865,43 +1707,62 @@
               <td data-label="Farmer"><div><b>${esc(b.farmerName)}</b><br><small class="subtle">📞 ${esc(b.farmerPhone || "N/A")}</small></div></td>
               <td data-label="Machine">${esc(b.machineName)}</td>
               <td data-label="Schedule">${esc(b.date)} · <b>${b.hours} hrs</b></td>
-              <td data-label="Total"><b>₹${Number(b.totalAmount).toLocaleString("en-IN")}</b></td>
+              <td data-label="Total"><b>${esc(currencySymbol)}${Number(b.totalAmount).toLocaleString("en-IN")}</b></td>
               <td data-label="Status"><span class="status ${stClass}">${esc(b.status)}</span></td>
               <td data-label="Action">
                 <div>
                   ${b.status === "REQUESTED"
-                    ? `<button class="action accept" data-acc="${id}">Accept</button><button class="action danger" data-rej="${id}">Reject</button>`
-                    : `<span class="subtle">Processed</span>`}
+                    ? `<button class="action accept" data-acc="${b.id}">Accept</button><button class="action danger" data-rej="${b.id}">Reject</button>`
+                    : (b.status === "CONFIRMED" || b.status === "COMPLETED")
+                      ? `<button class="action telemetry" data-jump="${b.id}">📡 Live Monitor ↑</button>`
+                      : `<span class="subtle">Rejected</span>`}
                 </div>
-              </td>
-            `;
+              </td>`;
             bBody.appendChild(tr);
 
             if (b.status === "REQUESTED") {
-              tr.querySelector(`[data-acc="${id}"]`).onclick = async () => {
-                await updateDoc(doc(db, "bookings", id), { status: "CONFIRMED" });
-                toast("Booking confirmed!");
+              tr.querySelector(`[data-acc="${b.id}"]`).onclick = async () => {
+                await updateDoc(doc(db, "bookings", b.id), { status: "CONFIRMED" });
+                toast("Booking confirmed! Live telemetry monitor active.");
                 loadVendorWorkspace();
               };
-              tr.querySelector(`[data-rej="${id}"]`).onclick = async () => {
-                await updateDoc(doc(db, "bookings", id), { status: "REJECTED" });
-                toast("Booking rejected.");
+              tr.querySelector(`[data-rej="${b.id}"]`).onclick = async () => {
+                await updateDoc(doc(db, "bookings", b.id), { status: "REJECTED" });
                 loadVendorWorkspace();
+              };
+            } else if (b.status === "CONFIRMED" || b.status === "COMPLETED") {
+              tr.querySelector(`[data-jump="${b.id}"]`).onclick = () => {
+                const target = document.getElementById(`mon-panel-${b.id}`);
+                if (target) {
+                  target.scrollIntoView({ behavior: "smooth", block: "center" });
+                  target.classList.add("highlight");
+                  setTimeout(() => target.classList.remove("highlight"), 1600);
+                }
               };
             }
           });
         }
 
+        // Render a separate live telemetry panel directly on the Vendor page for EACH booked machine
+        telStack.innerHTML = "";
+        if (bookedMachines.length > 0) {
+          telSection.classList.remove("hidden");
+          bookedMachines.forEach((bm, idx) => renderSeparateMachineMonitor(bm, idx, telStack));
+        } else {
+          telSection.classList.add("hidden");
+        }
+
         document.getElementById("statActive").textContent = String(activeCount);
         document.getElementById("statPending").textContent = String(pendingCount);
         document.getElementById("statConfirmed").textContent = String(confirmedCount);
-        document.getElementById("statRevenue").textContent = `₹${revenue.toLocaleString("en-IN")}`;
+        document.getElementById("statRevenue").textContent = `${currencySymbol}${revenue.toLocaleString("en-IN")}`;
       } catch (err) {
         toast("Workspace error: " + err.message);
       }
     }
 
     document.getElementById("date").value = new Date().toISOString().slice(0, 10);
+    renderOperationControls();
     loadAllMachines();
   </script>
 </body>
