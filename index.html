@@ -290,87 +290,247 @@
     .stat strong { display: block; font-family: var(--font-display); font-size: 28px; color: var(--green-900); margin: 6px 0 2px; font-variant-numeric: tabular-nums; }
     .stat span { font-size: 11px; color: var(--muted); font-weight: 700; }
 
-    /* Dedicated Separate Per-Machine Live Telemetry Dashboard View */
-    .monitor-panel {
-      background: var(--surface);
-      border: 1.5px solid rgba(20, 61, 41, 0.16);
-      border-radius: 24px;
-      padding: 24px;
-      box-shadow: var(--shadow-md);
-      margin-top: 14px;
+    /* ============================================================
+       PROFESSIONAL MOBILE-FIRST TELEMETRY DASHBOARD
+       ============================================================ */
+    .telemetry-shell {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      margin-top: 12px;
     }
-    .monitor-head {
+
+    .telemetry-banner {
+      background: linear-gradient(135deg, var(--green-950) 0%, var(--green-900) 65%, var(--green-800) 100%);
+      color: #fff;
+      border-radius: 24px;
+      padding: 22px 24px;
       display: flex;
       justify-content: space-between;
-      align-items: flex-start;
-      gap: 12px;
+      align-items: center;
+      gap: 16px;
       flex-wrap: wrap;
-      padding-bottom: 16px;
-      border-bottom: 1px solid var(--line);
-      margin-bottom: 18px;
+      box-shadow: var(--shadow-md);
     }
-    .device-badge {
+
+    .telemetry-banner-info h3 {
+      margin: 6px 0 4px;
+      font-size: 20px;
+      font-weight: 800;
+      letter-spacing: -0.3px;
+    }
+
+    .telemetry-meta {
+      font-size: 13px;
+      color: #cfe0d3;
+    }
+
+    .device-pill {
       display: inline-flex;
       align-items: center;
       gap: 7px;
-      background: var(--green-950);
+      background: rgba(255, 255, 255, 0.1);
+      border: 1px solid rgba(200, 235, 103, 0.35);
       color: var(--lime);
-      padding: 5px 12px;
+      padding: 4px 11px;
       border-radius: 99px;
       font-family: var(--font-mono);
       font-size: 11px;
       font-weight: 700;
+      letter-spacing: 0.4px;
     }
-    .monitor-controls { display: flex; gap: 8px; flex-wrap: wrap; }
-    .monitor-layout { display: grid; grid-template-columns: 1.35fr 0.95fr; gap: 16px; align-items: stretch; }
-    .sensor-cards { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
-    .s-box { background: var(--surface-soft); border: 1px solid var(--line); border-radius: 16px; padding: 14px 15px; }
-    .s-box.full { grid-column: 1 / -1; }
-    .s-title {
-      font-size: 10.5px;
+
+    .telemetry-actions {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .t-ctrl-btn {
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      background: rgba(255, 255, 255, 0.1);
+      color: #fff;
+      border-radius: 12px;
+      padding: 9px 15px;
+      min-height: 42px;
+      font-size: 12.5px;
+      font-weight: 700;
+    }
+
+    .t-ctrl-btn.active-mode {
+      background: var(--lime);
+      color: var(--green-950);
+      border-color: var(--lime);
       font-weight: 800;
-      text-transform: uppercase;
-      letter-spacing: 0.7px;
-      color: var(--green-700);
-      margin-bottom: 8px;
+    }
+
+    .telemetry-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px;
+    }
+
+    .t-card {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 22px;
+      padding: 18px 20px;
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .t-card.span-2 {
+      grid-column: 1 / -1;
+    }
+
+    .t-card-head {
       display: flex;
       justify-content: space-between;
       align-items: center;
+      gap: 8px;
+      margin-bottom: 14px;
     }
-    .s-row-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
-    .s-row-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; }
-    .s-item small { display: block; font-size: 10px; color: var(--muted); font-weight: 700; }
-    .s-item strong { display: block; font-family: var(--font-mono); font-size: 15px; color: var(--ink); margin-top: 2px; }
 
-    .st-chip-ok { background: #dcfce7; color: #166534; padding: 3px 9px; border-radius: 99px; font-family: var(--font-mono); font-size: 10.5px; font-weight: 800; }
-    .st-chip-warn { background: #fef3c7; color: #92400e; padding: 3px 9px; border-radius: 99px; font-family: var(--font-mono); font-size: 10.5px; font-weight: 800; }
+    .t-card-label {
+      font-size: 11px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.8px;
+      color: var(--green-700);
+    }
 
-    .maps-link {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
+    .t-sub-badge {
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      font-weight: 700;
+      color: var(--muted);
+      background: var(--surface-soft);
+      border: 1px solid var(--line);
+      padding: 3px 9px;
+      border-radius: 99px;
+    }
+
+    .t-metrics-2 {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    .t-metrics-3 {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 10px;
+    }
+
+    .t-tile {
+      background: var(--surface-soft);
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 12px 13px;
+    }
+
+    .t-tile small {
+      display: block;
+      font-size: 10px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      color: var(--muted);
+    }
+
+    .t-tile strong {
+      display: block;
+      font-family: var(--font-mono);
+      font-size: 17px;
+      font-weight: 700;
+      color: var(--ink);
+      margin-top: 4px;
+      font-variant-numeric: tabular-nums;
+      word-break: break-word;
+    }
+
+    .t-bar-track {
+      height: 6px;
+      background: #e5ece0;
+      border-radius: 99px;
+      overflow: hidden;
       margin-top: 9px;
-      padding: 7px 12px;
-      border-radius: 9px;
+    }
+
+    .t-bar-fill {
+      height: 100%;
+      border-radius: 99px;
+      background: var(--green-700);
+      transition: width 0.45s var(--spring);
+    }
+
+    .t-bar-fill.warm {
+      background: #d97706;
+    }
+
+    .status-pill-ok {
+      background: #dcfce7;
+      color: #166534;
+      padding: 4px 10px;
+      border-radius: 99px;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 0.3px;
+    }
+
+    .status-pill-active {
+      background: #fef3c7;
+      color: #92400e;
+      padding: 4px 10px;
+      border-radius: 99px;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 0.3px;
+    }
+
+    .maps-cta {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      width: 100%;
+      margin-top: 12px;
+      padding: 11px 16px;
+      min-height: 44px;
+      border-radius: 13px;
       background: var(--green-900);
       color: #fff;
-      font-size: 12px;
+      font-size: 13px;
       font-weight: 700;
       text-decoration: none;
+      transition: background-color 0.2s ease, transform 0.18s var(--spring);
     }
 
-    .serial-terminal {
-      background: #0b1912;
-      color: #a7f3d0;
-      font-family: var(--font-mono);
-      font-size: 11.5px;
-      line-height: 1.48;
-      padding: 16px;
-      border-radius: 16px;
-      margin: 0;
-      overflow-x: auto;
-      white-space: pre;
-      border: 1px solid #1e3b2c;
+    .maps-cta:hover {
+      background: var(--green-800);
+    }
+
+    .maps-cta:active {
+      transform: scale(0.98);
+    }
+
+    .imu-split {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px;
+    }
+
+    .imu-group-label {
+      font-size: 10.5px;
+      font-weight: 800;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 0.6px;
+      margin-bottom: 8px;
     }
 
     table { width: 100%; border-collapse: collapse; }
@@ -462,12 +622,13 @@
     .bottom-nav { display: none; }
 
     @media (max-width: 960px) {
-      .hero, .monitor-layout { grid-template-columns: 1fr; }
+      .hero { grid-template-columns: 1fr; }
       .hero-art { display: none; }
       .searchbox { grid-template-columns: 1fr 1fr; }
       .field:nth-child(2) { border-right: 0; }
       .grid { grid-template-columns: repeat(2, 1fr); }
       .stats { grid-template-columns: repeat(2, 1fr); }
+      .imu-split { grid-template-columns: 1fr; }
     }
 
     @media (max-width: 768px) {
@@ -487,11 +648,24 @@
       .field input, .field select, .form-group input, .form-group select, .form-group textarea { font-size: 16px; }
       .searchbox .primary { padding: 0; min-height: 46px; font-size: 0; display: grid; place-items: center; }
       .searchbox .primary::after { content: "🔍"; font-size: 17px; }
+      .section-head { margin: 18px 0 12px; }
       .section-head .eyebrow, #t-chooseOp { display: none; }
       .section-head h2 { font-size: 18px; margin: 0; }
-      .grid, .sensor-cards { grid-template-columns: 1fr; }
+      .grid { grid-template-columns: 1fr; }
       .stats { grid-template-columns: repeat(2, 1fr); gap: 10px; }
-      .monitor-panel { padding: 16px; border-radius: 18px; }
+
+      /* Mobile-Optimized Telemetry Dashboard */
+      .telemetry-banner { padding: 18px 16px; border-radius: 20px; }
+      .telemetry-banner-info h3 { font-size: 18px; }
+      .telemetry-actions { width: 100%; }
+      .t-ctrl-btn { flex: 1; text-align: center; }
+      .telemetry-grid { grid-template-columns: 1fr; gap: 12px; }
+      .t-card { padding: 16px; border-radius: 18px; }
+      .t-tile { padding: 10px 11px; }
+      .t-tile strong { font-size: 15px; }
+      .t-metrics-3 { gap: 7px; }
+      .t-metrics-3 .t-tile { padding: 9px 8px; }
+      .t-metrics-3 .t-tile strong { font-size: 13.5px; }
 
       .panel.mobile-cards { background: transparent; border: 0; box-shadow: none; padding: 0; }
       table, thead, tbody, th, td, tr { display: block; width: 100%; }
@@ -530,7 +704,7 @@
 </head>
 <body>
   <div id="offlineBanner" class="offline-bar hidden">
-    📡 Offline mode — reconnect to load live machinery or send booking requests.
+    Offline mode — reconnect to load live machinery or send booking requests.
   </div>
 
   <header class="topbar">
@@ -699,14 +873,14 @@
         </div>
       </div>
 
-      <!-- SEPARATE PER-MACHINE MONITORING DASHBOARD VIEW -->
+      <!-- SEPARATE PER-MACHINE TELEMETRY DASHBOARD VIEW -->
       <div id="vendorMonitorPane" class="hidden">
         <div class="section-head">
           <div>
-            <div class="eyebrow">Onboard Device Telemetry · Real-Time Feed</div>
-            <h2 id="monMachineTitle">Machine Telemetry Monitor</h2>
+            <div class="eyebrow">Onboard Device Telemetry</div>
+            <h2 id="monMachineTitle">Live Machine Telemetry</h2>
           </div>
-          <button type="button" class="pill" id="backToVendorBtn">← Back to Vendor Workspace</button>
+          <button type="button" class="pill" id="backToVendorBtn">← Back to Workspace</button>
         </div>
         <div id="singleMachineMonitorHost"></div>
       </div>
@@ -793,7 +967,7 @@
 
     if ("serviceWorker" in navigator) {
       window.addEventListener("load", () => {
-        navigator.serviceWorker.register("./sw.js?v=8").catch((err) => console.warn("SW registration failed:", err));
+        navigator.serviceWorker.register("./sw.js?v=9").catch((err) => console.warn("SW registration failed:", err));
       });
     }
 
@@ -1394,15 +1568,15 @@
       }
     }
 
-    /* Separate Per-Machine Live Sensor Telemetry Dashboard */
+    /* Clean Per-Machine Telemetry Generator (No Raw Serial Terminal) */
     function generateTelemetryPacket(seedOffset = 0, activeWork = true) {
       const now = new Date();
       const pad = (n) => String(n).padStart(2, "0");
       const dateStr = `${pad(now.getDate())}/${pad(now.getMonth() + 1)}/${now.getFullYear()}`;
       const timeStr = `${pad(now.getHours())}:${pad(now.getMinutes())}:${pad(now.getSeconds())}`;
 
-      const temp = (activeWork ? 30.8 + seedOffset * 0.4 + Math.random() * 3.2 : 28.4 + seedOffset * 0.2 + Math.random() * 0.8).toFixed(1);
-      const humidity = (activeWork ? 56.0 + Math.random() * 7.5 : 62.0 + Math.random() * 3.5).toFixed(1);
+      const tempNum = activeWork ? 30.8 + seedOffset * 0.4 + Math.random() * 3.2 : 28.4 + seedOffset * 0.2 + Math.random() * 0.8;
+      const humNum = activeWork ? 56.0 + Math.random() * 7.5 : 62.0 + Math.random() * 3.5;
 
       const baseLat = 16.326451 + seedOffset * 0.0042;
       const baseLng = 80.961234 + seedOffset * 0.0038;
@@ -1424,37 +1598,23 @@
       const gz = (activeWork ? (Math.random() - 0.5) * 19.0 : 0.03 + (Math.random() - 0.5) * 0.18).toFixed(2);
       const motionText = activeWork ? "WORKING / ACTIVE" : "STABLE";
 
-      const rawPacket = [
-        "========== SENSOR DATA ==========",
-        "",
-        "--- RTC DATE & TIME ---",
-        `Date: ${dateStr}`,
-        `Time: ${timeStr}`,
-        "",
-        "--- DHT22 ---",
-        `Temperature: ${temp} C`,
-        `Humidity: ${humidity} %`,
-        "",
-        "--- GPS LOCATION ---",
-        `Latitude: ${lat}`,
-        `Longitude: ${lng}`,
-        `Satellites: ${satellites}`,
-        "GOOGLE MAPS LOCATION:",
+      return {
+        dateStr,
+        timeStr,
+        temp: tempNum.toFixed(1),
+        tempPct: Math.min(100, Math.max(10, Math.round((tempNum / 50) * 100))),
+        humidity: humNum.toFixed(1),
+        humPct: Math.min(100, Math.max(10, Math.round(humNum))),
+        lat,
+        lng,
+        satellites,
         mapsUrl,
-        "",
-        "--- VIBRATION ---",
+        hasVibration,
         vibrationText,
-        "",
-        "--- MPU6050 ---",
-        "ACCELEROMETER (m/s^2)",
-        `AX: ${ax} AY: ${ay} AZ: ${az}`,
-        "GYROSCOPE (deg/s)",
-        `GX: ${gx} GY: ${gy} GZ: ${gz}`,
-        `Motion: ${motionText}`,
-        "================================="
-      ].join("\n");
-
-      return { dateStr, timeStr, temp, humidity, lat, lng, satellites, mapsUrl, hasVibration, vibrationText, ax, ay, az, gx, gy, gz, motionText, rawPacket };
+        ax, ay, az,
+        gx, gy, gz,
+        motionText
+      };
     }
 
     function openMachineMonitor(booking, seedOffset = 0) {
@@ -1462,7 +1622,7 @@
       document.getElementById("vendorOverviewPane").classList.add("hidden");
       const monitorPane = document.getElementById("vendorMonitorPane");
       monitorPane.classList.remove("hidden");
-      document.getElementById("monMachineTitle").textContent = `${booking.machineName} — Live Sensor Monitor`;
+      document.getElementById("monMachineTitle").textContent = `${booking.machineName} — Telemetry`;
 
       const host = document.getElementById("singleMachineMonitorHost");
       const devId = `HM-DEV-${String(booking.machineId || seedOffset + 1).slice(0, 6).toUpperCase()}`;
@@ -1470,73 +1630,128 @@
       let isPaused = false;
 
       host.innerHTML = `
-        <div class="monitor-panel">
-          <div class="monitor-head">
-            <div>
-              <div style="display:flex; align-items:center; gap:9px; flex-wrap:wrap;">
-                <h3 style="margin:0; font-size:19px;">🚜 ${esc(booking.machineName)}</h3>
-                <span class="device-badge"><span class="live-dot"></span> ${esc(devId)}</span>
-              </div>
-              <div class="subtle" style="margin-top:5px;">
-                Booked by <b>${esc(booking.farmerName)}</b> (${esc(booking.farmerPhone || "N/A")}) · ${esc(booking.date)} · <b>${booking.hours} hrs</b>
+        <div class="telemetry-shell">
+          <div class="telemetry-banner">
+            <div class="telemetry-banner-info">
+              <span class="device-pill"><span class="live-dot"></span> ${esc(devId)} · LIVE STREAM</span>
+              <h3>${esc(booking.machineName)}</h3>
+              <div class="telemetry-meta">
+                Farmer: <b>${esc(booking.farmerName)}</b> (${esc(booking.farmerPhone || "N/A")}) · ${esc(booking.date)} · <b>${booking.hours} hrs</b>
               </div>
             </div>
-            <div class="monitor-controls">
-              <button type="button" class="action monitor-btn" id="monModeBtn">Mode: Working</button>
-              <button type="button" class="action" id="monPauseBtn">Pause</button>
+            <div class="telemetry-actions">
+              <button type="button" class="t-ctrl-btn active-mode" id="monModeBtn">State: Working</button>
+              <button type="button" class="t-ctrl-btn" id="monPauseBtn">Pause</button>
             </div>
           </div>
 
-          <div class="monitor-layout">
-            <div class="sensor-cards">
-              <div class="s-box">
-                <div class="s-title"><span>🕒 RTC Date & Time</span><span>DS3231</span></div>
-                <div class="s-row-2">
-                  <div class="s-item"><small>DATE</small><strong id="m-date">--/--/----</strong></div>
-                  <div class="s-item"><small>TIME</small><strong id="m-time">--:--:--</strong></div>
-                </div>
+          <div class="telemetry-grid">
+            <!-- RTC Date & Time -->
+            <div class="t-card">
+              <div class="t-card-head">
+                <span class="t-card-label">RTC Date & Time</span>
+                <span class="t-sub-badge">DS3231 SYNCED</span>
               </div>
-
-              <div class="s-box">
-                <div class="s-title"><span>🌡️ DHT22 Sensor</span><span>ENV</span></div>
-                <div class="s-row-2">
-                  <div class="s-item"><small>TEMPERATURE</small><strong id="m-temp">-- C</strong></div>
-                  <div class="s-item"><small>HUMIDITY</small><strong id="m-hum">-- %</strong></div>
+              <div class="t-metrics-2">
+                <div class="t-tile">
+                  <small>Date</small>
+                  <strong id="m-date">--/--/----</strong>
                 </div>
-              </div>
-
-              <div class="s-box">
-                <div class="s-title"><span>📳 Vibration</span><span id="m-vib-chip" class="st-chip-warn">CHECKING</span></div>
-                <div class="s-item"><small>SENSOR STATE</small><strong id="m-vib">--</strong></div>
-              </div>
-
-              <div class="s-box">
-                <div class="s-title"><span>🛰️ GPS Location</span><span id="m-sat">Satellites: --</span></div>
-                <div class="s-row-2">
-                  <div class="s-item"><small>LATITUDE</small><strong id="m-lat">--</strong></div>
-                  <div class="s-item"><small>LONGITUDE</small><strong id="m-lng">--</strong></div>
-                </div>
-                <a class="maps-link" id="m-map" href="https://www.google.com/maps?q=16.326451,80.961234" target="_blank" rel="noopener noreferrer">
-                  📍 Google Maps Location ↗
-                </a>
-              </div>
-
-              <div class="s-box full">
-                <div class="s-title"><span>🧭 MPU6050 Motion</span><span id="m-motion-chip" class="st-chip-warn">WORKING / ACTIVE</span></div>
-                <div class="s-row-3" style="margin-bottom:8px;">
-                  <div class="s-item"><small>ACCEL AX (m/s²)</small><strong id="m-ax">0.00</strong></div>
-                  <div class="s-item"><small>ACCEL AY (m/s²)</small><strong id="m-ay">0.00</strong></div>
-                  <div class="s-item"><small>ACCEL AZ (m/s²)</small><strong id="m-az">0.00</strong></div>
-                </div>
-                <div class="s-row-3">
-                  <div class="s-item"><small>GYRO GX (deg/s)</small><strong id="m-gx">0.00</strong></div>
-                  <div class="s-item"><small>GYRO GY (deg/s)</small><strong id="m-gy">0.00</strong></div>
-                  <div class="s-item"><small>GYRO GZ (deg/s)</small><strong id="m-gz">0.00</strong></div>
+                <div class="t-tile">
+                  <small>Time</small>
+                  <strong id="m-time">--:--:--</strong>
                 </div>
               </div>
             </div>
 
-            <pre class="serial-terminal" id="m-serial"></pre>
+            <!-- DHT22 Environment -->
+            <div class="t-card">
+              <div class="t-card-head">
+                <span class="t-card-label">Environment</span>
+                <span class="t-sub-badge">DHT22</span>
+              </div>
+              <div class="t-metrics-2">
+                <div class="t-tile">
+                  <small>Temperature</small>
+                  <strong id="m-temp">-- °C</strong>
+                  <div class="t-bar-track"><div class="t-bar-fill warm" id="m-temp-bar" style="width:55%"></div></div>
+                </div>
+                <div class="t-tile">
+                  <small>Humidity</small>
+                  <strong id="m-hum">-- %</strong>
+                  <div class="t-bar-track"><div class="t-bar-fill" id="m-hum-bar" style="width:60%"></div></div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Vibration & Motion Status -->
+            <div class="t-card">
+              <div class="t-card-head">
+                <span class="t-card-label">Vibration & Activity</span>
+                <span id="m-vib-chip" class="status-pill-active">CHECKING</span>
+              </div>
+              <div class="t-metrics-2">
+                <div class="t-tile">
+                  <small>Vibration Sensor</small>
+                  <strong id="m-vib" style="font-size:13.5px;">--</strong>
+                </div>
+                <div class="t-tile">
+                  <small>Motion State</small>
+                  <strong id="m-motion-sub" style="font-size:13.5px;">--</strong>
+                </div>
+              </div>
+            </div>
+
+            <!-- GPS Location -->
+            <div class="t-card">
+              <div class="t-card-head">
+                <span class="t-card-label">GPS Positioning</span>
+                <span class="t-sub-badge" id="m-sat">Satellites: --</span>
+              </div>
+              <div class="t-metrics-3">
+                <div class="t-tile">
+                  <small>Latitude</small>
+                  <strong id="m-lat">--</strong>
+                </div>
+                <div class="t-tile">
+                  <small>Longitude</small>
+                  <strong id="m-lng">--</strong>
+                </div>
+                <div class="t-tile">
+                  <small>Satellites</small>
+                  <strong id="m-sat-val">--</strong>
+                </div>
+              </div>
+              <a class="maps-cta" id="m-map" href="https://www.google.com/maps?q=16.326451,80.961234" target="_blank" rel="noopener noreferrer">
+                Open Live Google Maps Location ↗
+              </a>
+            </div>
+
+            <!-- MPU6050 Accelerometer & Gyroscope -->
+            <div class="t-card span-2">
+              <div class="t-card-head">
+                <span class="t-card-label">MPU6050 Inertial Motion Unit</span>
+                <span id="m-motion-chip" class="status-pill-active">WORKING / ACTIVE</span>
+              </div>
+              <div class="imu-split">
+                <div>
+                  <div class="imu-group-label">Accelerometer (m/s²)</div>
+                  <div class="t-metrics-3">
+                    <div class="t-tile"><small>AX</small><strong id="m-ax">0.00</strong></div>
+                    <div class="t-tile"><small>AY</small><strong id="m-ay">0.00</strong></div>
+                    <div class="t-tile"><small>AZ</small><strong id="m-az">0.00</strong></div>
+                  </div>
+                </div>
+                <div>
+                  <div class="imu-group-label">Gyroscope (deg/s)</div>
+                  <div class="t-metrics-3">
+                    <div class="t-tile"><small>GX</small><strong id="m-gx">0.00</strong></div>
+                    <div class="t-tile"><small>GY</small><strong id="m-gy">0.00</strong></div>
+                    <div class="t-tile"><small>GZ</small><strong id="m-gz">0.00</strong></div>
+                  </div>
+                </div>
+              </div>
+            </div>
           </div>
         </div>
       `;
@@ -1546,21 +1761,26 @@
         const d = generateTelemetryPacket(seedOffset, isWorking);
         document.getElementById("m-date").textContent = d.dateStr;
         document.getElementById("m-time").textContent = d.timeStr;
-        document.getElementById("m-temp").textContent = `${d.temp} C`;
+        document.getElementById("m-temp").textContent = `${d.temp} °C`;
+        document.getElementById("m-temp-bar").style.width = `${d.tempPct}%`;
         document.getElementById("m-hum").textContent = `${d.humidity} %`;
+        document.getElementById("m-hum-bar").style.width = `${d.humPct}%`;
+
         document.getElementById("m-lat").textContent = d.lat;
         document.getElementById("m-lng").textContent = d.lng;
-        document.getElementById("m-sat").textContent = `Satellites: ${d.satellites}`;
+        document.getElementById("m-sat").textContent = `${d.satellites} Satellites`;
+        document.getElementById("m-sat-val").textContent = d.satellites;
         document.getElementById("m-map").href = d.mapsUrl;
 
         const vibChip = document.getElementById("m-vib-chip");
         vibChip.textContent = d.vibrationText;
-        vibChip.className = d.hasVibration ? "st-chip-warn" : "st-chip-ok";
+        vibChip.className = d.hasVibration ? "status-pill-active" : "status-pill-ok";
         document.getElementById("m-vib").textContent = d.vibrationText;
+        document.getElementById("m-motion-sub").textContent = d.motionText;
 
         const motionChip = document.getElementById("m-motion-chip");
         motionChip.textContent = d.motionText;
-        motionChip.className = isWorking ? "st-chip-warn" : "st-chip-ok";
+        motionChip.className = isWorking ? "status-pill-active" : "status-pill-ok";
 
         document.getElementById("m-ax").textContent = d.ax;
         document.getElementById("m-ay").textContent = d.ay;
@@ -1568,12 +1788,12 @@
         document.getElementById("m-gx").textContent = d.gx;
         document.getElementById("m-gy").textContent = d.gy;
         document.getElementById("m-gz").textContent = d.gz;
-        document.getElementById("m-serial").textContent = d.rawPacket;
       }
 
       document.getElementById("monModeBtn").onclick = (e) => {
         isWorking = !isWorking;
-        e.target.textContent = isWorking ? "Mode: Working" : "Mode: Idle (Stable)";
+        e.target.textContent = isWorking ? "State: Working" : "State: Idle (Stable)";
+        e.target.classList.toggle("active-mode", isWorking);
         updateTelemetry();
       };
 
