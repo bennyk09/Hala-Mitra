@@ -250,7 +250,10 @@
       border-radius: 50%;
       background: #16a34a;
       box-shadow: 0 0 0 3px rgba(22, 163, 74, 0.22);
+      animation: pulseDot 1.8s infinite;
     }
+    @keyframes pulseDot { 0%, 100% { opacity: 1; transform: scale(1); } 50% { opacity: 0.45; transform: scale(0.85); } }
+
     .idle-dot {
       width: 8px;
       height: 8px;
@@ -294,7 +297,7 @@
     .stat strong { display: block; font-family: var(--font-display); font-size: 28px; color: var(--green-900); margin: 6px 0 2px; font-variant-numeric: tabular-nums; }
     .stat span { font-size: 11px; color: var(--muted); font-weight: 700; }
 
-    /* Clean Per-Machine Tracking Dashboard (Blank State Ready for Hardware Integration) */
+    /* Live ESP8266 Tracking Dashboard */
     .monitor-panel {
       background: var(--surface);
       border: 1.5px solid rgba(20, 61, 41, 0.14);
@@ -326,19 +329,28 @@
       font-size: 11px;
       font-weight: 700;
     }
-    .await-banner {
-      background: var(--surface-soft);
-      border: 1px dashed rgba(20, 61, 41, 0.22);
-      border-radius: 14px;
-      padding: 12px 16px;
-      margin-bottom: 16px;
-      font-size: 13px;
-      color: var(--muted);
+    .device-badge.online {
+      background: var(--green-950);
+      color: var(--lime);
+      border-color: var(--green-950);
+    }
+    .node-bind {
       display: flex;
       align-items: center;
-      justify-content: space-between;
-      gap: 10px;
+      gap: 6px;
       flex-wrap: wrap;
+    }
+    .node-bind input {
+      padding: 8px 11px;
+      min-height: 38px;
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      background: var(--surface-soft);
+      font-family: var(--font-mono);
+      font-size: 12.5px;
+      font-weight: 700;
+      width: 120px;
+      color: var(--ink);
     }
 
     .tracking-grid {
@@ -762,11 +774,11 @@
         </div>
       </div>
 
-      <!-- PER-MACHINE LIVE TRACKING DASHBOARD (BLANK UNTIL HARDWARE CONNECTED) -->
+      <!-- PER-MACHINE LIVE TRACKING DASHBOARD (CONNECTED TO FIREBASE RTDB) -->
       <div id="vendorMonitorPane" class="hidden">
         <div class="section-head">
           <div>
-            <div class="eyebrow">Onboard Device Tracking</div>
+            <div class="eyebrow">Onboard Device Tracking · Live Stream</div>
             <h2 id="monMachineTitle">Machine Live Tracking</h2>
           </div>
           <button type="button" class="pill" id="backToVendorBtn">← Back to Workspace</button>
@@ -777,7 +789,7 @@
 
     <div class="footer">
       <span>© 2026 HALA-MITRA · Farm Machinery Rental</span>
-      <span>Firebase Auth & Cloud Firestore</span>
+      <span>Firebase Auth · Cloud Firestore · Realtime Telemetry</span>
     </div>
   </main>
 
@@ -814,11 +826,18 @@
       deleteDoc,
       serverTimestamp
     } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+    import {
+      getDatabase,
+      ref,
+      onValue,
+      off
+    } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-database.js";
 
     const APP_CONFIG = {
       firebase: {
         apiKey: "AIzaSyDtsZntx30ISr2mQGJEWWgsAXTnLRqP3eQ",
         authDomain: "church-wifi-prank.firebaseapp.com",
+        databaseURL: "https://church-wifi-prank-default-rtdb.firebaseio.com",
         projectId: "church-wifi-prank",
         storageBucket: "church-wifi-prank.firebasestorage.app",
         messagingSenderId: "638083084268",
@@ -830,7 +849,8 @@
         defaultHours: 2,
         minHours: 1,
         maxHours: 24,
-        minHourlyRate: 50
+        minHourlyRate: 50,
+        defaultDeviceId: "node_1"
       },
       operations: [
         { id: "Ploughing", emoji: "🚜", labelEn: "Ploughing", labelTe: "దున్నడం" },
@@ -844,11 +864,20 @@
     const app = initializeApp(APP_CONFIG.firebase);
     const auth = getAuth(app);
     const db = getFirestore(app);
-    const { currencySymbol, defaultHours, minHours, maxHours, minHourlyRate } = APP_CONFIG.rules;
+    const rtdb = getDatabase(app);
+    const { currencySymbol, defaultHours, minHours, maxHours, minHourlyRate, defaultDeviceId } = APP_CONFIG.rules;
+
+    let activeRtdbRef = null;
+    function detachTelemetryListener() {
+      if (activeRtdbRef) {
+        off(activeRtdbRef);
+        activeRtdbRef = null;
+      }
+    }
 
     if ("serviceWorker" in navigator) {
       window.addEventListener("load", () => {
-        navigator.serviceWorker.register("./sw.js?v=10").catch((err) => console.warn("SW registration failed:", err));
+        navigator.serviceWorker.register("./sw.js?v=11").catch((err) => console.warn("SW registration failed:", err));
       });
     }
 
@@ -1026,6 +1055,7 @@
     }
 
     function showVendorOverview() {
+      detachTelemetryListener();
       document.getElementById("vendorMonitorPane").classList.add("hidden");
       document.getElementById("vendorOverviewPane").classList.remove("hidden");
     }
@@ -1043,6 +1073,8 @@
       if (role === "vendor" && currentUser && currentProfile?.role === "vendor") {
         showVendorOverview();
         loadVendorWorkspace();
+      } else {
+        detachTelemetryListener();
       }
     }
 
@@ -1203,6 +1235,7 @@
 
       if (!user) {
         currentProfile = null;
+        detachTelemetryListener();
         authBtn.textContent = "Sign in";
         authBtn.classList.add("green");
         avatar.textContent = "HM";
@@ -1446,33 +1479,35 @@
     }
 
     /* ============================================================
-       BLANK PER-MACHINE TRACKING DASHBOARD (READY FOR HARDWARE HOOKUP)
+       REAL-TIME ESP8266 TELEMETRY MONITOR (FIREBASE RTDB STREAM)
        ============================================================ */
     function openMachineMonitor(booking) {
+      detachTelemetryListener();
       document.getElementById("vendorOverviewPane").classList.add("hidden");
       const monitorPane = document.getElementById("vendorMonitorPane");
       monitorPane.classList.remove("hidden");
       document.getElementById("monMachineTitle").textContent = `${booking.machineName} — Live Tracking`;
 
-      const host = document.getElementById("singleMachineMonitorHost");
-      const devId = `HM-DEV-${String(booking.machineId || "000").slice(0, 6).toUpperCase()}`;
+      const storageKey = `hm_node_${booking.machineId || booking.id}`;
+      let boundDeviceId = localStorage.getItem(storageKey) || defaultDeviceId;
 
+      const host = document.getElementById("singleMachineMonitorHost");
       host.innerHTML = `
         <div class="monitor-panel">
           <div class="monitor-head">
             <div>
               <div style="display:flex; align-items:center; gap:9px; flex-wrap:wrap;">
                 <h3 style="margin:0; font-size:19px;">🚜 ${esc(booking.machineName)}</h3>
-                <span class="device-badge"><span class="idle-dot" id="m-conn-dot"></span> <span id="m-conn-text">${esc(devId)} · Offline</span></span>
+                <span class="device-badge" id="m-conn-badge"><span class="idle-dot" id="m-conn-dot"></span> <span id="m-conn-text">Waiting for ${esc(boundDeviceId)}</span></span>
               </div>
               <div class="subtle" style="margin-top:5px;">
                 Farmer: <b>${esc(booking.farmerName)}</b> · ${esc(booking.date)} · <b>${booking.hours} hrs</b>
               </div>
             </div>
-          </div>
-
-          <div class="await-banner">
-            <span>📡 <b>Awaiting device telemetry</b> — connect external hardware feed to populate live sensor readings.</span>
+            <div class="node-bind">
+              <input id="m-device-input" value="${esc(boundDeviceId)}" placeholder="node_1" title="ESP8266 DEVICE_ID" />
+              <button type="button" class="action monitor-btn" id="m-bind-btn" style="margin:0;">Connect Node</button>
+            </div>
           </div>
 
           <div class="tracking-grid">
@@ -1534,11 +1569,136 @@
         </div>
       `;
 
+      function resetFieldsToBlank(nodeLabel) {
+        const badge = document.getElementById("m-conn-badge");
+        const dot = document.getElementById("m-conn-dot");
+        const txt = document.getElementById("m-conn-text");
+        if (badge) badge.classList.remove("online");
+        if (dot) dot.className = "idle-dot";
+        if (txt) txt.textContent = `Waiting for ${nodeLabel}`;
+
+        document.getElementById("m-date").textContent = "--/--/----";
+        document.getElementById("m-time").textContent = "--:--:--";
+        document.getElementById("m-temp").textContent = "-- °C";
+        document.getElementById("m-hum").textContent = "-- %";
+        document.getElementById("m-lat").textContent = "--";
+        document.getElementById("m-lng").textContent = "--";
+        document.getElementById("m-sat").textContent = "Satellites: --";
+        document.getElementById("m-sat").className = "st-chip-idle";
+
+        const mapLink = document.getElementById("m-map");
+        mapLink.href = "#";
+        mapLink.classList.add("disabled");
+
+        document.getElementById("m-vib").textContent = "--";
+        const vibChip = document.getElementById("m-vib-chip");
+        vibChip.textContent = "NO DATA";
+        vibChip.className = "st-chip-idle";
+
+        const motionChip = document.getElementById("m-motion-chip");
+        motionChip.textContent = "NO DATA";
+        motionChip.className = "st-chip-idle";
+
+        ["m-ax", "m-ay", "m-az", "m-gx", "m-gy", "m-gz"].forEach((id) => {
+          document.getElementById(id).textContent = "--";
+        });
+      }
+
+      function subscribeToNode(nodeId) {
+        detachTelemetryListener();
+        resetFieldsToBlank(nodeId);
+
+        activeRtdbRef = ref(rtdb, `telemetry/${nodeId}`);
+        onValue(
+          activeRtdbRef,
+          (snapshot) => {
+            const d = snapshot.val();
+            if (!d) {
+              resetFieldsToBlank(nodeId);
+              return;
+            }
+
+            // Update Connection Badge
+            document.getElementById("m-conn-badge").classList.add("online");
+            document.getElementById("m-conn-dot").className = "live-dot";
+            document.getElementById("m-conn-text").textContent = `${nodeId} · Connected`;
+
+            // RTC
+            document.getElementById("m-date").textContent = d.date || "--/--/----";
+            document.getElementById("m-time").textContent = d.time || "--:--:--";
+
+            // DHT22
+            document.getElementById("m-temp").textContent = d.temperature !== null && d.temperature !== undefined ? `${Number(d.temperature).toFixed(1)} °C` : "-- °C";
+            document.getElementById("m-hum").textContent = d.humidity !== null && d.humidity !== undefined ? `${Number(d.humidity).toFixed(1)} %` : "-- %";
+
+            // GPS
+            const satChip = document.getElementById("m-sat");
+            satChip.textContent = `Satellites: ${d.satellites ?? "--"}`;
+            const mapLink = document.getElementById("m-map");
+
+            if (d.gpsFix && d.latitude !== null && d.longitude !== null) {
+              const latStr = Number(d.latitude).toFixed(6);
+              const lngStr = Number(d.longitude).toFixed(6);
+              document.getElementById("m-lat").textContent = latStr;
+              document.getElementById("m-lng").textContent = lngStr;
+              satChip.className = "st-chip-ok";
+              mapLink.href = d.mapsUrl || `https://www.google.com/maps?q=${latStr},${lngStr}`;
+              mapLink.classList.remove("disabled");
+            } else {
+              document.getElementById("m-lat").textContent = "Waiting for fix";
+              document.getElementById("m-lng").textContent = "Waiting for fix";
+              satChip.className = "st-chip-idle";
+              mapLink.href = "#";
+              mapLink.classList.add("disabled");
+            }
+
+            // Vibration
+            const vibDetected = Boolean(d.vibration);
+            const vibText = d.vibrationText || (vibDetected ? "VIBRATION DETECTED" : "NO VIBRATION");
+            document.getElementById("m-vib").textContent = vibText;
+            const vibChip = document.getElementById("m-vib-chip");
+            vibChip.textContent = vibText;
+            vibChip.className = vibDetected ? "st-chip-warn" : "st-chip-ok";
+
+            // MPU6050
+            const motionText = d.motion || (d.mpuReady ? "STABLE" : "NOT CONNECTED");
+            const motionChip = document.getElementById("m-motion-chip");
+            motionChip.textContent = motionText;
+            motionChip.className = motionText.includes("ACTIVE") ? "st-chip-warn" : (d.mpuReady ? "st-chip-ok" : "st-chip-idle");
+
+            if (d.mpuReady) {
+              document.getElementById("m-ax").textContent = Number(d.ax ?? 0).toFixed(2);
+              document.getElementById("m-ay").textContent = Number(d.ay ?? 0).toFixed(2);
+              document.getElementById("m-az").textContent = Number(d.az ?? 0).toFixed(2);
+              document.getElementById("m-gx").textContent = Number(d.gx ?? 0).toFixed(2);
+              document.getElementById("m-gy").textContent = Number(d.gy ?? 0).toFixed(2);
+              document.getElementById("m-gz").textContent = Number(d.gz ?? 0).toFixed(2);
+            } else {
+              ["m-ax", "m-ay", "m-az", "m-gx", "m-gy", "m-gz"].forEach((id) => {
+                document.getElementById(id).textContent = "--";
+              });
+            }
+          },
+          (err) => {
+            toast("Telemetry stream error: " + err.message);
+          }
+        );
+      }
+
+      document.getElementById("m-bind-btn").onclick = () => {
+        const cleanId = document.getElementById("m-device-input").value.trim().replace(/[^a-zA-Z0-9_-]/g, "");
+        if (!cleanId) return toast("Enter a valid Device ID (e.g. node_1)");
+        boundDeviceId = cleanId;
+        localStorage.setItem(storageKey, cleanId);
+        subscribeToNode(cleanId);
+        toast(`Listening to hardware node: ${cleanId}`);
+      };
+
       document.getElementById("m-copy-gps").onclick = async () => {
         const lat = document.getElementById("m-lat").textContent;
         const lng = document.getElementById("m-lng").textContent;
-        if (lat === "--" || lng === "--") {
-          return toast("No GPS coordinates received from device yet.");
+        if (!lat || lat === "--" || lat.startsWith("Waiting")) {
+          return toast("No valid GPS fix received from device yet.");
         }
         try {
           await navigator.clipboard.writeText(`${lat}, ${lng}`);
@@ -1548,6 +1708,7 @@
         }
       };
 
+      subscribeToNode(boundDeviceId);
       window.scrollTo({ top: 0, behavior: "smooth" });
     }
 
